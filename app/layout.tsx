@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#030612",
+  themeColor: "#070911",
   colorScheme: "dark",
 };
 
@@ -41,7 +41,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="id">
       <body>
-        <div className="starfield" aria-hidden="true" />
         <a className="skip-link" href="#main">
           Lewati ke konten
         </a>

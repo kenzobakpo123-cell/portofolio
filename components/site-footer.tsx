@@ -11,8 +11,7 @@ export function SiteFooter() {
             <span aria-hidden="true">K.</span> {site.name.toUpperCase()}
           </p>
           <p className="footer-note">
-            Dibuat sebagai catatan kerja: repo GitHub, sertifikat, magang, dan gambar asli.
-            Tidak ada metrik atau screenshot rekaan.
+            Portofolio ini merangkum repo GitHub, sertifikat, magang, dan aset visual yang benar-benar tersedia.
           </p>
         </div>
         <div className="footer-links">
@@ -21,12 +20,10 @@ export function SiteFooter() {
               {item.label} ↗
             </a>
           ))}
-          <Link href="/#karya">Lihat karya</Link>
+          <Link href="/#kerja">Lihat proyek</Link>
         </div>
         <div className="footer-meta">
-          <a href={site.previousUrl} target="_blank" rel="noreferrer">
-            Portofolio sebelumnya ↗
-          </a>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
           <p>© {new Date().getFullYear()} {site.shortName} · Dibuat dengan rasa ingin tahu.</p>
         </div>
       </div>
