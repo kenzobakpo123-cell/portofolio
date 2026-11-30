@@ -2,6 +2,7 @@
 /.next
 /out
 /build
+/images
 .DS_Store
 *.pem
 *.log
