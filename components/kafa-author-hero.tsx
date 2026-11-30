@@ -70,8 +70,8 @@ const props: EliasProps = {
     src: profilePhoto,
     spotlightSrc: profileSpotlight,
     alt: `Foto profil ${site.name}`,
-    width: 936,
-    height: 1404,
+    width: 1872,
+    height: 2808,
   },
   books,
   bookCard: {
