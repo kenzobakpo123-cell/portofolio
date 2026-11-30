@@ -1,133 +1,220 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { CopyEmail } from "@/components/copy-email";
+import { IntroLoader } from "@/components/intro-loader";
 import { LensToggle } from "@/components/lens-toggle";
+import { MusicCard } from "@/components/music-card";
 import { ProjectCard } from "@/components/project-card";
+import { RecordTabs } from "@/components/record-tabs";
 import { SectionHeading } from "@/components/section-heading";
+import { SocialRow } from "@/components/social-row";
+import { TypingLine } from "@/components/typing-line";
 import { VisualGallery } from "@/components/visual-gallery";
 import { profilePhoto } from "@/lib/media";
+import { internships, schools, certifications, socials } from "@/lib/profile";
 import { archiveProjects, projects, totalLiveProjects } from "@/lib/projects";
 import { site } from "@/lib/site";
 
 const facts = [
   { label: "Nama", value: site.name },
-  { label: "Handle", value: site.handle },
+  { label: "Panggilan", value: site.shortName },
   { label: "Peran", value: site.role },
   { label: "Lokasi", value: site.location },
+  { label: "Pendidikan", value: site.education },
   { label: "Fokus", value: site.focus },
   { label: "Bahasa", value: site.languages },
   { label: "Status", value: site.availability },
 ];
 
-const principles = [
-  {
-    number: "01",
-    title: "Sumber dulu, baru kode",
-    body: "Data resmi, README, dan repo jadi pintu masuk. Kalau tidak ada buktinya, saya tidak mengarang angka atau gambar.",
-  },
-  {
-    number: "02",
-    title: "Bangun untuk dipakai",
-    body: "Alur pengguna, batas akses, dan model data beres lebih dulu. Tampilan menyusul, bukan menggantikan fungsi.",
-  },
-  {
-    number: "03",
-    title: "Sampai ke produksi",
-    body: "Lint, typecheck, build, health check, dan deployment. Proyek selesai ketika orang lain benar-benar bisa membukanya.",
-  },
-];
-
 export default function HomePage() {
   return (
     <>
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-grain" aria-hidden="true" />
+      <IntroLoader />
+
+      <section className="hero" id="beranda" aria-labelledby="hero-title">
         <div className="shell hero-grid">
-          <div className="hero-copy">
-            <p className="hero-kicker">
-              <span>Portofolio kerja</span>
-              <span>2026 — {site.location}</span>
+          <div className="hero-copy reveal">
+            <p className="eyebrow hero-eyebrow">
+              <span className="status-pulse" aria-hidden="true" />
+              WEB DEVELOPMENT · IT SUPPORT
             </p>
             <h1 id="hero-title">
-              Aku bikin produk digital yang <em>sanggup dipakai orang sungguhan.</em>
+              Ide yang <span>jadi nyata.</span>
             </h1>
-            <p className="hero-lead">
-              Aku {site.name}, {site.handle}. Full-stack developer yang mengerjakan aplikasi pasar,
-              buku resep, kasir UMKM, keuangan pribadi, sampai alat internal. Semuanya punya repo,
-              sebagian sudah live, dan semua keputusannya bisa aku jelaskan.
+            <TypingLine />
+            <p className="hero-description">
+              Saya {site.name} ({site.shortName}), lulusan S1 Teknik Informatika Universitas Dian
+              Nuswantoro. Saya sedang mencari kesempatan magang di bidang web development atau IT
+              support dan terbuka untuk terus belajar.
             </p>
             <div className="hero-actions">
-              <Link className="button button-light" href="#kerja">
-                Lihat karya <span aria-hidden="true">↘</span>
+              <Link className="button button-primary" href="#karya">
+                Lihat proyek <span aria-hidden="true">↗</span>
               </Link>
-              <a className="button button-ghost" href={site.github} target="_blank" rel="noreferrer">
-                GitHub <span aria-hidden="true">↗</span>
-              </a>
-              <a className="text-link text-link-light" href={`mailto:${site.email}`}>
-                {site.email}
-              </a>
+              <Link className="button button-outline" href="#kontak">
+                Hubungi aku <span aria-hidden="true">→</span>
+              </Link>
             </div>
-            <p className="hero-footnote">
-              <span aria-hidden="true">✳</span> {site.motto} Tidak ada metrik atau screenshot rekaan di halaman ini.
-            </p>
+            <SocialRow />
           </div>
 
-          <div className="hero-portrait">
-            <div className="portrait-frame">
+          <div className="hero-visual">
+            <div className="portrait-halo" aria-hidden="true" />
+            <div className="hero-portrait">
               <Image
                 src={profilePhoto}
                 alt={`Foto profil ${site.name}`}
                 fill
                 priority
-                sizes="(max-width: 920px) 90vw, 38vw"
-                style={{ objectFit: "cover", objectPosition: "center 22%" }}
+                sizes="(max-width: 900px) 90vw, 38vw"
+                style={{ objectFit: "cover", objectPosition: "center 20%" }}
               />
             </div>
-            <div className="portrait-card">
+            <div className="portrait-badge">
               <span>Saat ini</span>
               <strong>{site.availability}</strong>
-              <small>{site.location}</small>
+              <small>{site.base}</small>
             </div>
-            <div className="portrait-index" aria-hidden="true">
+            <span className="portrait-index" aria-hidden="true">
               01 / 09
-            </div>
+            </span>
+            <MusicCard />
           </div>
         </div>
+
         <div className="shell hero-bottom">
           <span>Scroll untuk melihat bukti</span>
           <span aria-hidden="true">↓</span>
         </div>
       </section>
 
-      <section className="proof-strip" aria-label="Ringkasan portofolio">
+      <section className="proof-strip" aria-label="Ringkasan profil">
         <div className="shell proof-grid">
           <div>
+            <span className="stat-icon" aria-hidden="true">‹›</span>
             <strong>{projects.length}</strong>
-            <span>repo publik</span>
+            <span>repo GitHub publik</span>
           </div>
           <div>
+            <span className="stat-icon" aria-hidden="true">↗</span>
             <strong>{totalLiveProjects}</strong>
             <span>aplikasi live</span>
           </div>
           <div>
-            <strong>54</strong>
-            <span>pasar resmi Semarang</span>
+            <span className="stat-icon" aria-hidden="true">♙</span>
+            <strong>{certifications.length}</strong>
+            <span>sertifikat dibagikan</span>
           </div>
           <div>
-            <strong>14</strong>
-            <span>komoditas SIHARPA</span>
+            <span className="stat-icon" aria-hidden="true">♜</span>
+            <strong>{internships.length}</strong>
+            <span>pengalaman magang</span>
           </div>
         </div>
       </section>
 
-      <section className="section work-section" id="kerja" aria-labelledby="kerja-title">
+      <section className="section about-section" id="tentang" aria-labelledby="tentang-title">
         <div className="shell">
           <SectionHeading
-            eyebrow="01 — Karya pilihan"
-            id="kerja-title"
+            eyebrow="01 — Tentang saya"
+            id="tentang-title"
             title={
               <>
-                Empat proyek yang <em>paling bisa aku pertanggungjawabkan.</em>
+                Halo, saya <em>{site.shortName}.</em>
+              </>
+            }
+            description="Web developer dan IT support yang suka memecahkan masalah secara runtut, lalu menjelaskan solusinya dengan bahasa yang mudah dipahami."
+          />
+
+          <div className="about-grid">
+            <div className="about-portrait">
+              <div className="about-photo">
+                <Image
+                  src={profilePhoto}
+                  alt={`Foto ${site.name} saat membangun proyek`}
+                  fill
+                  sizes="(max-width: 900px) 90vw, 32vw"
+                  style={{ objectFit: "cover", objectPosition: "center 18%" }}
+                />
+              </div>
+              <p className="about-quote">“{site.motto}”</p>
+              <p className="about-location">
+                <span aria-hidden="true" /> {site.location}
+              </p>
+            </div>
+
+            <div className="about-content">
+              <p className="about-lead">
+                Saya {site.name}, biasa dipanggil {site.shortName}. Saya lulusan S1 Teknik
+                Informatika Universitas Dian Nuswantoro Semarang dan sedang mencari kesempatan
+                magang di bidang web development atau IT support.
+              </p>
+              <p className="about-lead">
+                Saya belajar membangun aplikasi Android dengan Kotlin dan Java, serta website
+                menggunakan Laravel, Bootstrap, PHP, JavaScript, HTML, CSS, SQL, dan Git. Skripsi
+                saya adalah sistem pemantauan cold storage ikan berbasis IoT untuk memantau suhu
+                dan kelembapan secara real-time, terhubung dengan aplikasi Android dan website
+                untuk monitoring serta pengaturan sistem.
+              </p>
+              <p className="about-lead">
+                Saya juga terbiasa menangani perangkat dan jaringan, instalasi software, serta
+                membantu pengguna mengatasi kendala teknis. Saya senang belajar dan bekerja
+                mandiri maupun dalam tim.
+              </p>
+
+              <dl className="fact-list">
+                {facts.map((fact) => (
+                  <div key={fact.label}>
+                    <dt>{fact.label}</dt>
+                    <dd>{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div className="education-block">
+                <h3>Pendidikan</h3>
+                <div className="education-list">
+                  {schools.map((school) => (
+                    <article className="education-card" key={school.name}>
+                      <span className="institution-mark">
+                        {school.logo ? (
+                          <Image src={school.logo} alt="" fill sizes="44px" style={{ objectFit: "contain" }} unoptimized />
+                        ) : (
+                          <span>{school.mark}</span>
+                        )}
+                      </span>
+                      <div>
+                        <strong>{school.name}</strong>
+                        <p>{school.detail}</p>
+                        <small>{school.period}</small>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+
+                <div className="internship-peek">
+                  <h3>Dua tempat magang</h3>
+                  <p>
+                    {internships[0].place} · {internships[0].period.split("·")[0].trim()} dan{" "}
+                    {internships[1].place} · {internships[1].period}.
+                  </p>
+                  <Link href="#bukti">Lihat sertifikat dan detailnya ↗</Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section work-section" id="karya" aria-labelledby="karya-title">
+        <div className="shell">
+          <SectionHeading
+            eyebrow="02 — Karya pilihan"
+            id="karya-title"
+            title={
+              <>
+                Empat proyek GitHub yang <em>paling bisa aku pertanggungjawabkan.</em>
               </>
             }
             description="Diurutkan dari yang paling dekat dengan kebutuhan publik. Sisanya tetap ada di arsip, tidak saya sembunyikan."
@@ -139,7 +226,7 @@ export default function HomePage() {
       <section className="section gallery-section" id="galeri" aria-labelledby="galeri-title">
         <div className="shell">
           <SectionHeading
-            eyebrow="02 — Bukti visual"
+            eyebrow="03 — Bukti visual"
             id="galeri-title"
             title={
               <>
@@ -152,82 +239,26 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section principles-section" id="proses" aria-labelledby="prinsip-title">
-        <div className="shell principles-grid">
-          <div className="principles-intro">
-            <p className="eyebrow">03 — Cara kerja</p>
-            <h2 id="prinsip-title">
-              Rapi itu <em>bukan gaya.</em> Itu kebiasaan.
-            </h2>
-            <p>
-              Aku tidak memulai dari template. Aku memulai dari pertanyaan: masalah siapa, datanya
-              dari mana, dan siapa yang akan membuka hasilnya besok pagi.
-            </p>
-          </div>
-          <ol className="principles-list">
-            {principles.map((item) => (
-              <li key={item.number}>
-                <span aria-hidden="true">{item.number}</span>
-                <div>
-                  <h3>{item.title}</h3>
-                  <p>{item.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="section about-section" id="tentang" aria-labelledby="tentang-title">
-        <div className="shell about-grid">
-          <div className="about-portrait">
-            <div className="about-photo">
-              <Image
-                src={profilePhoto}
-                alt={`Foto ${site.name} saat membangun proyek`}
-                fill
-                sizes="(max-width: 900px) 90vw, 32vw"
-                style={{ objectFit: "cover", objectPosition: "center 18%" }}
-              />
-            </div>
-            <p>“{site.motto}”</p>
-          </div>
-          <div className="about-content">
-            <SectionHeading
-              eyebrow="04 — Tentang aku"
-              id="tentang-title"
-              title={
-                <>
-                  Belajar lewat <em>pekerjaan yang nyata.</em>
-                </>
-              }
-            />
-            <p className="about-lead">
-              Aku {site.name}. Hari ini fokus membangun aplikasi web yang bisa dibuka publik,
-              dengan data yang jelas dan alur yang masuk akal. Proyek terakhirku, Harga Pasar,
-              berangkat dari kebutuhan warga Semarang yang ingin membandingkan harga bahan pokok.
-            </p>
-            <p className="about-lead">
-              Aku tidak mengejar jumlah proyek. Yang aku kejar adalah aplikasi yang bisa dipakai
-              orang lain, tautan live yang benar-benar berfungsi, dan keputusan yang bisa aku
-              jelaskan ketika ditanya HRD, tech lead, atau product.
-            </p>
-            <dl className="fact-list">
-              {facts.map((fact) => (
-                <div key={fact.label}>
-                  <dt>{fact.label}</dt>
-                  <dd>{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+      <section className="section record-section" id="bukti" aria-labelledby="bukti-title">
+        <div className="shell">
+          <SectionHeading
+            eyebrow="04 — Catatan & bukti"
+            id="bukti-title"
+            title={
+              <>
+                Proyek lama, sertifikat, magang, <em>dan keahlian.</em>
+              </>
+            }
+            description="Diambil dari portofolio sebelumnya di portokafa.netlify.app. Tautan sertifikat langsung membuka gambar asli; tidak ada dokumen yang saya reka."
+          />
+          <RecordTabs />
         </div>
       </section>
 
       <section className="section archive-section" id="arsip" aria-labelledby="arsip-title">
         <div className="shell">
           <SectionHeading
-            eyebrow="05 — Arsip"
+            eyebrow="05 — Arsip GitHub"
             id="arsip-title"
             title={
               <>
@@ -251,20 +282,36 @@ export default function HomePage() {
             <h2 id="kontak-title">
               Kalau butuh orang yang <em>menyelesaikan sampai live,</em> aku siap ngobrol.
             </h2>
-            <p>
-              {site.availability}. Kirim email atau buka GitHub untuk melihat kode langsung.
-            </p>
+            <p>{site.availability}. Kirim email atau buka profil sosial untuk melihat jejak kerja lengkapnya.</p>
           </div>
+
           <div className="contact-actions">
-            <a className="button button-light" href={`mailto:${site.email}`}>
+            <a className="button button-primary" href={`mailto:${site.email}`}>
               Kirim email ↗
             </a>
-            <a className="button button-ghost" href={site.github} target="_blank" rel="noreferrer">
-              Lihat GitHub ↗
+            <a className="button button-outline" href={site.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn ↗
             </a>
+            <a className="button button-outline" href={site.instagram} target="_blank" rel="noreferrer">
+              Instagram ↗
+            </a>
+            <a className="button button-outline" href={site.github} target="_blank" rel="noreferrer">
+              GitHub ↗
+            </a>
+            <span className="contact-email" style={{ "--accent": "#3e86ff" } as CSSProperties}>
+              {site.email}
+            </span>
             <CopyEmail />
-            <small>{site.email}</small>
           </div>
+        </div>
+
+        <div className="shell contact-social-line">
+          <span>Atau temukan aku di</span>
+          {socials.map((item) => (
+            <a key={item.kind} href={item.href} target="_blank" rel="noreferrer">
+              {item.label} — {item.handle} ↗
+            </a>
+          ))}
         </div>
       </section>
     </>

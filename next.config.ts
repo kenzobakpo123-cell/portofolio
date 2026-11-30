@@ -12,6 +12,7 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
   "img-src 'self' data: https:",
+  "frame-src https://open.spotify.com",
   "connect-src 'self'",
   "upgrade-insecure-requests",
 ].join("; ");

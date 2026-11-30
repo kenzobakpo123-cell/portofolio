@@ -7,39 +7,41 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.handle} — Portofolio kerja`,
-    template: `%s — ${site.handle}`,
+    default: `${site.name} | Portofolio`,
+    template: `%s — ${site.shortName}`,
   },
   description:
-    "Catatan proyek @kenzobakpo123-cell: aplikasi web, Android, dan alat internal yang benar-benar bisa dipakai. Dibaca oleh HRD, tech lead, dan product.",
-  applicationName: "Portofolio Kerja",
+    "Portofolio Muhammad Noer Kafabik — Web Developer & IT Support. Proyek GitHub, sertifikat BNSP, pengalaman magang, dan bukti visual aslinya.",
+  applicationName: "Portofolio Muhammad Noer Kafabik",
   authors: [{ name: site.name, url: site.github }],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "id_ID",
     url: site.url,
-    siteName: "Portofolio Kerja",
-    title: `${site.handle} — Portofolio kerja`,
-    description: "Sembilan repo GitHub, empat di antaranya sudah live. Bukan sekadar daftar tools.",
+    siteName: "Portofolio Muhammad Noer Kafabik",
+    title: `${site.name} | Portofolio`,
+    description:
+      "Sembilan repo GitHub, enam sertifikat, dua pengalaman magang, dan galeri aset asli dari repo.",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.handle} — Portofolio kerja`,
-    description: "Aplikasi yang bisa dipakai, bukan cuma jalan di localhost.",
+    title: `${site.name} | Portofolio`,
+    description: "Web Developer & IT Support yang menyelesaikan pekerjaan sampai bisa dipakai.",
   },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#171612",
-  colorScheme: "light",
+  themeColor: "#030612",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="id">
       <body>
+        <div className="starfield" aria-hidden="true" />
         <a className="skip-link" href="#main">
           Lewati ke konten
         </a>

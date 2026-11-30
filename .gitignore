@@ -3,6 +3,7 @@
 /out
 /build
 /images
+/references
 .DS_Store
 *.pem
 *.log
