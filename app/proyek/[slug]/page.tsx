@@ -1,0 +1,160 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import { notFound } from "next/navigation";
+import { getProject, lensLabels, projects, type LensKey } from "@/lib/projects";
+import { site } from "@/lib/site";
+
+type PageProps = {
+  params: Promise<{ slug: string }>;
+};
+
+const lensOrder: LensKey[] = ["hrd", "teknis", "produk"];
+
+export function generateStaticParams() {
+  return projects.map((project) => ({ slug: project.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProject(slug);
+  if (!project) return { title: "Proyek tidak ditemukan" };
+
+  return {
+    title: project.name,
+    description: project.tagline,
+    alternates: { canonical: `/proyek/${project.slug}` },
+    openGraph: {
+      title: `${project.name} — ${site.handle}`,
+      description: project.tagline,
+      url: `${site.url}/proyek/${project.slug}`,
+    },
+  };
+}
+
+export default async function ProjectPage({ params }: PageProps) {
+  const { slug } = await params;
+  const project = getProject(slug);
+  if (!project) notFound();
+
+  const index = projects.findIndex((item) => item.slug === project.slug);
+  const previous = projects[index - 1];
+  const next = projects[index + 1];
+
+  return (
+    <article className="case-page" style={{ "--accent": project.accent } as CSSProperties}>
+      <div className="shell">
+        <Link className="back-link" href="/#kerja">
+          ← Kembali ke pilihan kerja
+        </Link>
+
+        <header className="case-hero">
+          <div className="case-hero-copy">
+            <p className="eyebrow">
+              {project.category} · {project.updated}
+            </p>
+            <h1>{project.name}</h1>
+            <p className="case-hero-tagline">{project.tagline}</p>
+            <div className="case-hero-actions">
+              {project.live ? (
+                <a className="button button-dark" href={project.live} target="_blank" rel="noreferrer">
+                  {project.liveLabel ?? "Buka aplikasi"} ↗
+                </a>
+              ) : null}
+              <a className="button button-line" href={project.repo} target="_blank" rel="noreferrer">
+                Lihat kode ↗
+              </a>
+            </div>
+          </div>
+          <div className="case-hero-cover" aria-hidden="true">
+            <span>{project.monogram}</span>
+            <small>{project.repoName}</small>
+          </div>
+        </header>
+
+        <div className="case-metrics">
+          {project.metrics.map((metric) => (
+            <div key={metric.label}>
+              <strong>{metric.value}</strong>
+              <small>{metric.label}</small>
+            </div>
+          ))}
+        </div>
+
+        <div className="case-content">
+          <section className="case-block case-lead">
+            <p className="eyebrow">Masalah</p>
+            <p>{project.problem}</p>
+          </section>
+
+          <section className="case-block">
+            <p className="eyebrow">Peran saya</p>
+            <h2>{project.role}</h2>
+            <p className="muted">Yang saya kerjakan bukan hanya menulis kode, tetapi memastikan keputusannya masuk akal.</p>
+          </section>
+
+          <section className="case-block">
+            <p className="eyebrow">Keputusan</p>
+            <ul className="decision-list">
+              {project.approach.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="case-block">
+            <p className="eyebrow">Hasil</p>
+            <ul className="result-list">
+              {project.result.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        <section className="case-lenses" aria-labelledby="lens-title">
+          <p className="eyebrow">Dibaca dari tiga sisi</p>
+          <h2 id="lens-title">Satu proyek, tiga kepentingan.</h2>
+          <div className="case-lens-grid">
+            {lensOrder.map((lens) => (
+              <div key={lens}>
+                <h3>{lensLabels[lens]}</h3>
+                <p>{project.lenses[lens]}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="case-stack" aria-labelledby="stack-title">
+          <p className="eyebrow">Stack di repo ini</p>
+          <h2 id="stack-title">Alat yang dipakai.</h2>
+          <div className="stack-chips">
+            {project.stack.map((item) => (
+              <span key={item}>{item}</span>
+            ))}
+          </div>
+          {project.note ? <p className="case-note">Catatan: {project.note}</p> : null}
+        </section>
+
+        <nav className="case-nav" aria-label="Navigasi antar proyek">
+          {previous ? (
+            <Link href={`/proyek/${previous.slug}`}>
+              <small>Proyek sebelumnya</small>
+              <strong>← {previous.name}</strong>
+            </Link>
+          ) : (
+            <span />
+          )}
+          {next ? (
+            <Link href={`/proyek/${next.slug}`}>
+              <small>Proyek berikutnya</small>
+              <strong>{next.name} →</strong>
+            </Link>
+          ) : (
+            <span />
+          )}
+        </nav>
+      </div>
+    </article>
+  );
+}

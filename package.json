@@ -1,0 +1,30 @@
+{
+  "name": "portofolio-kenzobakpo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portofolio kerja@k4f — catatan proyek yang bisa dipakai, bukan cuma demo.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "3.3.7",
+    "@types/node": "24.19.2",
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "typescript": "5"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}
