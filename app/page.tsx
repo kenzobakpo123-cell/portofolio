@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { CopyEmail } from "@/components/copy-email";
+import { KafaAuthorHero } from "@/components/kafa-author-hero";
 import { ProjectCard } from "@/components/project-card";
 import { SocialRow } from "@/components/social-row";
 import { VisualGallery } from "@/components/visual-gallery";
@@ -149,46 +150,13 @@ function CasePanel({ project, index }: { project: (typeof featuredProjects)[numb
 
 export default function HomePage() {
   return (
-    <div className="board">
-      <Panel id="beranda">
-        <div className="panel-inner hero-inner">
-          <h1 className="hero-creative">
-            Creative<span>.</span>
-          </h1>
-          <div className="hero-wordmark">PORTOFOLIO</div>
+    <>
+      <div id="beranda">
+        <KafaAuthorHero />
+      </div>
 
-          <div className="hero-profile">
-            <div className="hero-photo">
-              <Image
-                src={profilePhoto}
-                alt={`Foto profil ${site.name}`}
-                fill
-                priority
-                sizes="(max-width: 900px) 60vw, 260px"
-                style={{ objectFit: "cover", objectPosition: "center 16%" }}
-              />
-            </div>
-            <div>
-              <p className="mono-label">Profil · 2026</p>
-              <h2>{site.name}</h2>
-              <p className="hero-role">{site.role}</p>
-              <p className="hero-school">
-                S1 Teknik Informatika
-                <br />
-                Universitas Dian Nuswantoro
-              </p>
-              <p className="hero-note">“{site.motto}”</p>
-            </div>
-          </div>
-
-          <div className="hero-bottom">
-            <p className="hero-tagline">{site.availability}.</p>
-            <SocialRow />
-          </div>
-        </div>
-      </Panel>
-
-      <Panel id="tentang" size="panel-wide">
+      <div className="board">
+        <Panel id="tentang" size="panel-wide">
         <div className="panel-inner wide">
           <Heading
             eyebrow="01 — About Me"
@@ -511,6 +479,7 @@ export default function HomePage() {
       <div className="scroll-hint" aria-hidden="true">
         Geser untuk menjelajah <span>→</span>
       </div>
-    </div>
+      </div>
+    </>
   );
 }

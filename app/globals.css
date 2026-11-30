@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 :root {
   color-scheme: dark;
   --ink: #070911;
@@ -118,6 +120,10 @@ a {
 
 /* Header */
 
+body:has([data-slot="elias"]) .site-header {
+  display: none;
+}
+
 .site-header {
   position: fixed;
   z-index: 80;
@@ -229,6 +235,10 @@ a {
 }
 
 /* Horizontal board */
+
+body:has([data-slot="elias"]) .board {
+  padding-top: 0;
+}
 
 .board {
   display: flex;
