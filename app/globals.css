@@ -2558,6 +2558,62 @@ body:has([data-slot="elias"]) .board {
   background: color-mix(in srgb, var(--accent) 14%, var(--ink));
 }
 
+.live-slide-window {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.live-window-bar {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex: 0 0 30px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line-strong);
+  background: #0b1220;
+}
+
+.live-window-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.live-window-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff7b72;
+}
+
+.live-window-dots i:nth-child(2) {
+  background: #f7c75b;
+}
+
+.live-window-dots i:nth-child(3) {
+  background: #7bd88f;
+}
+
+.live-window-address {
+  overflow: hidden;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.live-window-view {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
 .live-slide-shot {
   object-fit: cover;
   object-position: top center;
@@ -2567,25 +2623,25 @@ body:has([data-slot="elias"]) .board {
 .live-slide-visual::after {
   content: "";
   position: absolute;
-  z-index: 1;
-  inset: 0;
-  background: linear-gradient(180deg, rgb(7 9 17 / 6%) 35%, rgb(7 9 17 / 82%));
+  z-index: 3;
+  inset: 30px 0 0;
+  background: linear-gradient(180deg, rgb(7 9 17 / 4%) 38%, rgb(7 9 17 / 72%));
 }
 
 .live-slide-visual::before {
   content: "";
   position: absolute;
-  z-index: 3;
-  inset: 0;
-  background: linear-gradient(105deg, transparent 34%, rgb(255 255 255 / 12%) 50%, transparent 66%);
+  z-index: 5;
+  inset: 30px 0 0;
+  background: linear-gradient(105deg, transparent 34%, rgb(255 255 255 / 10%) 50%, transparent 66%);
   transform: translateX(-100%);
   animation: shine 6s ease-in-out infinite;
 }
 
 .live-slide-badge {
   position: absolute;
-  z-index: 4;
-  top: 12px;
+  z-index: 6;
+  top: 42px;
   left: 12px;
   display: inline-flex;
   align-items: center;

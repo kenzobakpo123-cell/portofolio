@@ -13,8 +13,8 @@ export type MediaItem = {
   group: MediaGroup;
 };
 
-export const profilePhoto = "/images/profile/foto-1-cutout.webp";
-export const profileSpotlight = "/images/profile/foto-1-devmode.webp";
+export const profilePhoto = "/images/profile/foto-1-clean.webp";
+export const profileSpotlight = "/images/profile/foto-1-clean.webp";
 
 export const liveShots: Record<string, string> = {
   "harga-pasar": "/images/live/harga-pasar.webp",

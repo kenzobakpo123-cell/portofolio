@@ -3360,6 +3360,46 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   box-shadow: inset 3px 0 0 var(--ea-spine, var(--color-ea-accent));
 }
 
+/* Clean dev composition: the portrait sits in its own card and the name steps back */
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  [data-slot='elias'] .ea-canvas {
+    --ea-last-top: calc(var(--ea-top) + 190 * var(--ea-u));
+    --ea-last-base: calc(var(--ea-top) + 300 * var(--ea-u));
+  }
+
+  [data-slot='elias'] .ea-canvas::before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    top: calc(var(--ea-top) - 18 * var(--ea-u));
+    left: calc(var(--ea-portrait-left) - 18 * var(--ea-u));
+    width: calc(var(--ea-portrait-h) * 0.667 + 36 * var(--ea-u));
+    height: calc(100% - var(--ea-top) + 18 * var(--ea-u));
+    border: 1px solid rgb(95 208 230 / 18%);
+    border-radius: 28px;
+    background: linear-gradient(155deg, rgb(18 28 47 / 94%), rgb(7 9 17 / 90%));
+    box-shadow:
+      0 24px 70px -34px rgb(0 0 0 / 90%),
+      inset 0 1px 0 rgb(255 255 255 / 5%);
+  }
+
+  [data-slot='elias'] .ea-name-first {
+    font-size: calc(230 * var(--ea-u));
+  }
+
+  [data-slot='elias'] .ea-name-last {
+    font-size: calc(170 * var(--ea-u));
+  }
+
+  [data-slot='elias'] .ea-portrait {
+    filter: saturate(1.04) contrast(1.03) drop-shadow(0 20px 38px rgb(0 0 0 / 48%));
+  }
+
+  [data-slot='elias'] .ea-intro {
+    top: calc(var(--ea-last-top) + 44 * var(--ea-u));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-slot='elias'] .ea-hero {
     animation: none;

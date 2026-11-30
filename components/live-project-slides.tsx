@@ -39,6 +39,7 @@ export function LiveProjectSlides() {
 
   const project = featuredProjects[index];
   const shot = liveShots[project.slug] ?? liveShots["harga-pasar"];
+  const host = project.live ? new URL(project.live).host : "portofolio-kafa10.vercel.app";
   const number = (value: number) => String(value).padStart(2, "0");
 
   return (
@@ -71,14 +72,26 @@ export function LiveProjectSlides() {
         </div>
 
         <div className="live-slide-visual">
-          <Image
-            className="live-slide-shot"
-            src={shot}
-            alt={`Tampilan halaman depan ${project.name}`}
-            fill
-            sizes="(max-width: 900px) 100vw, 42vw"
-            priority
-          />
+          <div className="live-slide-window">
+            <div className="live-window-bar" aria-hidden="true">
+              <span className="live-window-dots">
+                <i />
+                <i />
+                <i />
+              </span>
+              <span className="live-window-address">{host}</span>
+            </div>
+            <div className="live-window-view">
+              <Image
+                className="live-slide-shot"
+                src={shot}
+                alt={`Tampilan halaman depan ${project.name}`}
+                fill
+                sizes="(max-width: 900px) 100vw, 42vw"
+                preload
+              />
+            </div>
+          </div>
           <span className="live-slide-badge">
             <i /> Tampilan asli
           </span>
