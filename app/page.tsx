@@ -1,29 +1,29 @@
 import Image from "next/image";
-import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
+import { BoardSlides } from "@/components/board-slides";
 import { CopyEmail } from "@/components/copy-email";
 import { KafaAuthorHero } from "@/components/kafa-author-hero";
-import { ProjectCard } from "@/components/project-card";
+import { LiveProjectSlides } from "@/components/live-project-slides";
 import { SocialRow } from "@/components/social-row";
-import { VisualGallery } from "@/components/visual-gallery";
-import { isVector, mediaForSlug, profilePhoto, projectCovers } from "@/lib/media";
-import {
-  certifications,
-  internships,
-  languageSkills,
-  legacyProjects,
-  schools,
-  skills,
-  socials,
-} from "@/lib/profile";
-import { archiveProjects, featuredProjects, projects, totalLiveProjects } from "@/lib/projects";
+import { certifications, internships, schools, skills, socials } from "@/lib/profile";
+import { projects } from "@/lib/projects";
 import { site } from "@/lib/site";
 
-const technologies = Array.from(new Set(projects.flatMap((project) => project.stack))).slice(0, 24);
+const technologies = Array.from(new Set(projects.flatMap((project) => project.stack))).slice(0, 10);
 
-function Panel({ id, size = "", children }: { id?: string; size?: string; children: ReactNode }) {
+function Panel({
+  id,
+  size = "",
+  className = "",
+  children,
+}: {
+  id?: string;
+  size?: string;
+  className?: string;
+  children: ReactNode;
+}) {
   return (
-    <section id={id} className={`panel ${size}`.trim()}>
+    <section id={id} className={`panel ${size} ${className}`.trim()}>
       {children}
     </section>
   );
@@ -47,124 +47,22 @@ function Heading({
   );
 }
 
-function CasePanel({ project, index }: { project: (typeof featuredProjects)[number]; index: number }) {
-  const cover = projectCovers[project.slug];
-  const docs = mediaForSlug(project.slug).slice(0, 4);
-
-  return (
-    <Panel id={index === 0 ? "kerja" : undefined} size="panel-wide">
-      <div
-        className="panel-inner wide project-panel"
-        style={{ "--accent": project.accent } as CSSProperties}
-      >
-        <div className="project-panel-bar">
-          <p className="eyebrow">
-            03 — Selected Project · {String(index + 1).padStart(2, "0")}
-          </p>
-          <span>{project.category} · {project.updated}</span>
-        </div>
-
-        <div className="project-panel-head">
-          <div>
-            <h2 className="project-panel-title">{project.name}</h2>
-            <p className="project-panel-subtitle">Judul : {project.tagline}</p>
-          </div>
-          <div className="project-panel-cover">
-            {cover ? (
-              <Image
-                src={cover}
-                alt={`Aset visual ${project.name}`}
-                fill
-                sizes="(max-width: 900px) 90vw, 320px"
-                style={{ objectFit: "cover" }}
-                unoptimized={isVector(cover)}
-              />
-            ) : (
-              <span>{project.monogram}</span>
-            )}
-          </div>
-        </div>
-
-        <div className="project-panel-grid">
-          <div className="project-column">
-            <h3>Ruang Lingkup</h3>
-            <ul className="project-list">
-              {project.approach.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-
-            <h3>Sumber &amp; Data</h3>
-            <div className="project-facts">
-              <span>{project.role}</span>
-              {project.metrics.map((metric) => (
-                <span key={metric.label}>
-                  <strong>{metric.value}</strong> {metric.label}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="project-column">
-            <h3>Hasil &amp; Dampak</h3>
-            <ul className="project-list is-result">
-              {project.result.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-
-            <h3>Dokumentasi</h3>
-            {docs.length > 0 ? (
-              <div className="project-docs">
-                {docs.map((item) => (
-                  <div className="project-doc" key={item.src}>
-                    <Image
-                      src={item.src}
-                      alt={item.alt}
-                      fill
-                      sizes="160px"
-                      style={{ objectFit: "cover" }}
-                      unoptimized={isVector(item.src)}
-                    />
-                    <small>{item.label}</small>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p className="project-empty">Dokumentasi visual dibahas di halaman catatan proyek.</p>
-            )}
-          </div>
-        </div>
-
-        <div className="project-panel-links">
-          <a href={project.repo} target="_blank" rel="noreferrer">Kode GitHub ↗</a>
-          {project.live ? (
-            <a href={project.live} target="_blank" rel="noreferrer">{project.liveLabel} ↗</a>
-          ) : null}
-          <Link href={`/proyek/${project.slug}`}>Catatan lengkap →</Link>
-        </div>
-      </div>
-    </Panel>
-  );
-}
-
 export default function HomePage() {
   return (
-    <>
-      <div id="beranda">
+    <BoardSlides>
+      <Panel id="beranda" className="hero-panel">
         <KafaAuthorHero />
-      </div>
+      </Panel>
 
-      <div className="board">
-        <Panel id="tentang" size="panel-wide">
+      <Panel id="tentang" size="panel-wide">
         <div className="panel-inner wide">
           <Heading
-            eyebrow="01 — About Me"
+            eyebrow="01 — Tentang"
             title={<>Halo, aku <em>Kafa.</em></>}
-            description="Web developer dan IT support yang suka memecahkan masalah secara runtut, lalu menjelaskan solusinya dengan bahasa yang mudah dipahami."
+            description="Web developer dan IT support. Saya bangun aplikasi, cek masalah, dan tulis catatannya supaya mudah dipakai ulang."
           />
 
-          <div className="about-grid">
+          <div className="about-grid about-grid-simple">
             <article className="about-block">
               <h3>Pendidikan</h3>
               {schools.map((school) => (
@@ -183,58 +81,52 @@ export default function HomePage() {
                   </div>
                 </div>
               ))}
+              <p className="about-note">Cari magang web development atau IT support.</p>
             </article>
 
             <article className="about-block">
-              <h3>Core Competencies</h3>
+              <h3>Keahlian</h3>
               <ul className="about-bullets">
-                {skills.slice(0, 4).map((skill) => (
-                  <li key={skill.name}>{skill.name} — {skill.note}</li>
+                {skills.slice(0, 6).map((skill) => (
+                  <li key={skill.name}>{skill.name}</li>
                 ))}
               </ul>
-            </article>
-
-            <article className="about-block">
-              <h3>Teknologi &amp; Alat</h3>
               <div className="chip-cloud chip-cloud-plain">
-                {technologies.slice(0, 14).map((technology) => (
+                {technologies.map((technology) => (
                   <span key={technology}>{technology}</span>
                 ))}
               </div>
             </article>
 
-            <article className="about-card">
-              <div className="about-card-photo">
-                <Image
-                  src={profilePhoto}
-                  alt={`Foto profil ${site.name}`}
-                  fill
-                  sizes="200px"
-                  style={{ objectFit: "cover", objectPosition: "center 16%" }}
-                />
-              </div>
-              <p className="mono-label">Curriculum vitae</p>
-              <strong>{site.name}</strong>
-              <p>{site.role}</p>
-              <small>{site.education}</small>
-              <div className="about-card-links">
-                <a href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
-                <a href={site.github} target="_blank" rel="noreferrer">GitHub ↗</a>
-              </div>
+            <article className="about-block certificate-list">
+              <h3>Sertifikat · {certifications.length}</h3>
+              {certifications.map((certificate) => (
+                <a
+                  className="cert-row"
+                  key={certificate.title}
+                  href={certificate.image}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <strong>{certificate.title}</strong>
+                  <small>{certificate.issuer}</small>
+                  <span>↗</span>
+                </a>
+              ))}
             </article>
           </div>
         </div>
       </Panel>
 
-      <Panel id="pengalaman" size="panel-xwide">
-        <div className="panel-inner extra-wide">
+      <Panel id="pengalaman" size="panel-wide">
+        <div className="panel-inner wide">
           <Heading
-            eyebrow="02 — Proffesional Experience"
-            title={<>Internship <em>Experience.</em></>}
-            description="Dua pengalaman magang dari portofolio sebelumnya. Fokusnya pada dukungan teknis, perangkat, jaringan, dan dokumentasi kerja."
+            eyebrow="02 — Pengalaman"
+            title={<>Dua pengalaman <em>magang.</em></>}
+            description="Sertifikatnya bisa dibuka langsung. Fokusnya pada dukungan teknis dan kerja lapangan."
           />
 
-          <div className="experience-grid">
+          <div className="experience-grid experience-grid-simple">
             {internships.map((item, index) => (
               <article className="experience-card" key={item.place}>
                 <div className="experience-top">
@@ -246,43 +138,21 @@ export default function HomePage() {
                     )}
                   </span>
                   <div>
-                    <p className="mono-label">{String(index + 1).padStart(2, "0")} · {item.detail}</p>
+                    <p className="mono-label">{item.detail}</p>
                     <h3>{item.place}</h3>
                     <span className="experience-period">{item.period}</span>
                   </div>
                 </div>
 
-                <div className="experience-body">
-                  <div>
-                    <h4>Role Overview</h4>
-                    <p>
-                      {index === 0
-                        ? "Berpartisipasi sebagai peserta magang dengan fokus pada penanganan perangkat, jaringan, instalasi software, dan bantuan teknis pengguna."
-                        : "Praktik kerja industri di bidang teknik kendaraan ringan, termasuk pemeriksaan komponen dan pendokumentasian pekerjaan bengkel."}
-                    </p>
-                  </div>
-                  <div>
-                    <h4>Result &amp; Impact</h4>
-                    <p>
-                      {index === 0
-                        ? "Sertifikat magang tersedia dan bisa dibuka langsung; pengalaman ini memperkuat sisi IT support dan kerja lapangan."
-                        : "Sertifikat praktik kerja industri tersedia, melengkapi kompetensi otomotif Level II yang juga bersertifikat BNSP."}
-                    </p>
-                  </div>
-                </div>
+                <p className="experience-summary">
+                  {index === 0
+                    ? "IT support: perangkat, jaringan, instalasi software, dan bantuan pengguna."
+                    : "Praktik bengkel: pemeriksaan komponen dan dokumentasi pekerjaan."}
+                </p>
 
                 {item.certificate ? (
-                  <a className="experience-cert" href={item.certificate} target="_blank" rel="noreferrer">
-                    <div className="experience-cert-image">
-                      <Image
-                        src={item.certificate}
-                        alt={`Sertifikat ${item.place}`}
-                        fill
-                        sizes="420px"
-                        style={{ objectFit: "cover", objectPosition: "center top" }}
-                      />
-                    </div>
-                    <span>Lihat sertifikat ↗</span>
+                  <a className="experience-cert-link" href={item.certificate} target="_blank" rel="noreferrer">
+                    Lihat sertifikat ↗
                   </a>
                 ) : null}
               </article>
@@ -291,163 +161,48 @@ export default function HomePage() {
         </div>
       </Panel>
 
-      {featuredProjects.map((project, index) => (
-        <CasePanel key={project.slug} project={project} index={index} />
-      ))}
+      <Panel id="kerja" size="panel-xwide">
+        <div className="panel-inner extra-wide">
+          <Heading
+            eyebrow="03 — Karya"
+            title={<>Empat aplikasi yang <em>bisa dibuka.</em></>}
+            description="Semua masih live. Slide berganti otomatis; tombol panah untuk memilih sendiri."
+          />
+          <LiveProjectSlides />
+        </div>
+      </Panel>
 
       <Panel id="arsip" size="panel-wide">
         <div className="panel-inner wide">
           <Heading
-            eyebrow="03 — Selected Project · Arsip"
-            title={<>Lima repo lain yang <em>tetap aku simpan.</em></>}
-            description={`Belum semuanya punya domain produksi. Total ${projects.length} repo GitHub dan ${totalLiveProjects} aplikasi live tetap aku tampilkan, bukan aku sembunyikan.`}
+            eyebrow="04 — Arsip"
+            title={<>Sembilan repo <em>GitHub.</em></>}
+            description="Empat di antaranya live. Sisanya tetap saya simpan sebagai catatan kerja."
           />
 
-          <div className="archive-grid">
-            {archiveProjects.map((project, index) => (
-              <ProjectCard key={project.slug} project={project} index={index} compact />
+          <div className="project-index" role="table" aria-label="Daftar proyek">
+            <div className="project-index-head" role="row">
+              <span>#</span>
+              <span>Proyek</span>
+              <span>Jenis</span>
+              <span>Status</span>
+              <span>Link</span>
+            </div>
+            {projects.map((project, index) => (
+              <div className="project-index-row" role="row" key={project.slug}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <strong>{project.name}</strong>
+                <span>{project.category}</span>
+                <span className={project.live ? "status-live" : "status-repo"}>
+                  {project.live ? "Live" : "Repo"}
+                </span>
+                <span className="project-index-links">
+                  {project.live ? <a href={project.live} target="_blank" rel="noreferrer">Aplikasi ↗</a> : null}
+                  <a href={project.repo} target="_blank" rel="noreferrer">GitHub ↗</a>
+                  <a href={`/proyek/${project.slug}`}>Catatan →</a>
+                </span>
+              </div>
             ))}
-          </div>
-
-          <div className="gallery-head">
-            <p className="eyebrow">Bukti visual</p>
-            <h3>Gambar aslinya, ditampilkan semua.</h3>
-            <p>
-              Foto pasar, ilustrasi Saji, poster acara, dan aset aplikasi diambil langsung dari repo GitHub.
-              Pilih filter untuk melihat per proyek, atau klik gambar untuk memperbesar.
-            </p>
-          </div>
-          <VisualGallery />
-        </div>
-      </Panel>
-
-      <Panel id="organisasi" size="panel-wide">
-        <div className="panel-inner wide">
-          <Heading
-            eyebrow="04 — Organizational"
-            title={<>Karya untuk <em>lembaga dan komunitas.</em></>}
-            description="Bagian ini berisi proyek yang dibangun untuk kebutuhan lembaga atau komunitas. Ilustrasi pada kartu adalah konsep, bukan tangkapan layar."
-          />
-
-          <div className="org-grid">
-            {legacyProjects.map((project) => (
-              <article className="org-card" key={project.name}>
-                <div className="org-visual">
-                  <Image
-                    src={project.image}
-                    alt={`Ilustrasi konsep ${project.name}`}
-                    fill
-                    sizes="(max-width: 900px) 90vw, 420px"
-                    style={{ objectFit: "cover" }}
-                    unoptimized
-                  />
-                </div>
-                <div className="org-body">
-                  <p className="mono-label">{project.type}</p>
-                  <h3>{project.name}</h3>
-                  <p>{project.description}</p>
-                  <small>{project.note}</small>
-                  <a href={project.href} target="_blank" rel="noreferrer">{project.label} ↗</a>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </Panel>
-
-      <Panel id="prestasi" size="panel-wide">
-        <div className="panel-inner wide">
-          <Heading
-            eyebrow="05 — Achievements"
-            title={<>Sertifikat yang <em>bisa ditunjukkan.</em></>}
-            description="Enam sertifikat dari portofolio sebelumnya. Tautan langsung membuka gambar asli; tidak ada dokumen yang saya reka."
-          />
-
-          <div className="certificate-grid">
-            {certifications.map((certificate) => (
-              <a
-                className={`certificate-card tone-${certificate.tone}`}
-                key={certificate.title}
-                href={certificate.image}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`Buka gambar ${certificate.title}`}
-              >
-                <div className="certificate-image">
-                  <Image
-                    src={certificate.image}
-                    alt={certificate.alt}
-                    fill
-                    sizes="(max-width: 900px) 90vw, 380px"
-                    style={{ objectFit: "cover", objectPosition: "center top" }}
-                  />
-                  <span className="certificate-zoom">Perbesar ↗</span>
-                </div>
-                <div className="certificate-copy">
-                  <p className="mono-label">{certificate.issuer}</p>
-                  <strong>{certificate.title}</strong>
-                  <small>{certificate.date}</small>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-      </Panel>
-
-      <Panel id="pelatihan" size="panel-wide">
-        <div className="panel-inner wide">
-          <Heading
-            eyebrow="06 — Technical Training"
-            title={<>Keahlian dan <em>alat yang dipakai.</em></>}
-            description="Kompetensi tercantum di portofolio sebelumnya; teknologi diambil dari stack yang benar-benar ada di sembilan repo GitHub."
-          />
-
-          <div className="training-grid">
-            <article className="training-card">
-              <div className="training-card-image">
-                <Image
-                  src={certifications[0].image}
-                  alt={certifications[0].alt}
-                  fill
-                  sizes="340px"
-                  style={{ objectFit: "cover", objectPosition: "center top" }}
-                />
-              </div>
-              <p className="mono-label">{certifications[0].issuer}</p>
-              <h3>{certifications[0].title}</h3>
-              <small>{certifications[0].date}</small>
-            </article>
-
-            <article className="training-card">
-              <p className="mono-label">Core Competencies</p>
-              <div className="skill-grid">
-                {skills.map((skill) => (
-                  <div className="skill-card" key={skill.name}>
-                    <span>{skill.mark}</span>
-                    <strong>{skill.name}</strong>
-                    <small>{skill.note}</small>
-                  </div>
-                ))}
-              </div>
-            </article>
-
-            <article className="training-card">
-              <p className="mono-label">Bahasa</p>
-              <div className="language-list">
-                {languageSkills.map((language) => (
-                  <div key={language.name}>
-                    <h3>{language.name}</h3>
-                    <p>{language.level}</p>
-                  </div>
-                ))}
-              </div>
-              <p className="mono-label">Teknologi di repo</p>
-              <div className="chip-cloud chip-cloud-plain">
-                {technologies.map((technology) => (
-                  <span key={technology}>{technology}</span>
-                ))}
-              </div>
-            </article>
           </div>
         </div>
       </Panel>
@@ -455,16 +210,18 @@ export default function HomePage() {
       <Panel id="kontak">
         <div className="panel-inner contact-inner">
           <div className="contact-main">
-            <p className="eyebrow">07 — Kontak</p>
+            <p className="eyebrow">05 — Kontak</p>
             <h2 className="contact-title">
-              Let&apos;s Work <em>Together!</em>
+              Mau kerja <em>bareng?</em>
             </h2>
-            <p className="contact-lead">{site.availability}. Kirim email atau buka profil sosial untuk melihat jejak kerja lengkapnya.</p>
+            <p className="contact-lead">
+              {site.availability}. Kirim email saja, atau lewat LinkedIn dan GitHub.
+            </p>
             <SocialRow />
           </div>
 
           <div className="contact-info">
-            <p className="mono-label">Contact Information :</p>
+            <p className="mono-label">Kontak</p>
             <a className="contact-line" href={`mailto:${site.email}`}>{site.email} ↗</a>
             {socials.map((item) => (
               <a className="contact-line" key={item.kind} href={item.href} target="_blank" rel="noreferrer">
@@ -475,11 +232,6 @@ export default function HomePage() {
           </div>
         </div>
       </Panel>
-
-      <div className="scroll-hint" aria-hidden="true">
-        Geser untuk menjelajah <span>→</span>
-      </div>
-      </div>
-    </>
+    </BoardSlides>
   );
 }

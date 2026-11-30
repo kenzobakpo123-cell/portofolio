@@ -1,6 +1,6 @@
 import Elias from "@/components/ui/elias-author-hero";
 import type { EliasProps } from "@/components/ui/elias-author-hero";
-import { profilePhoto } from "@/lib/media";
+import { profilePhoto, profileSpotlight } from "@/lib/media";
 import { featuredProjects } from "@/lib/projects";
 import { site } from "@/lib/site";
 
@@ -25,16 +25,23 @@ const coverArt: Record<string, NonNullable<EliasProps["books"]>[number]["art"]> 
   finwise: "days",
 };
 
-const books: NonNullable<EliasProps["books"]> = featuredProjects.map((project, index) => ({
-  label: index === 0 ? "Proyek pilihan" : "Juga dari Kafa",
+const bookNotes: Record<string, string> = {
+  "harga-pasar": "54 pasar dan 14 komoditas. Data resmi, laporan warga, dan moderasi admin.",
+  saji: "Takaran mengikuti porsi. Mode masak satu langkah, tanpa login.",
+  kasirku: "Kasir, stok, dan member dalam satu dashboard untuk banyak toko.",
+  finwise: "Catatan keuangan PWA dengan backup terenkripsi dan CI otomatis.",
+};
+
+const books: NonNullable<EliasProps["books"]> = featuredProjects.map((project) => ({
+  label: "Aplikasi live",
   title: project.name,
   coverLines: coverLines[project.slug] ?? [project.name],
   topics: project.stack.slice(0, 3),
   art: coverArt[project.slug] ?? "days",
   colors: coverColors[project.slug] ?? coverColors["harga-pasar"],
-  chapter: "Catatan proyek",
-  chapterTitle: project.tagline,
-  text: project.lenses.hrd,
+  chapter: "Ringkasan",
+  chapterTitle: project.name,
+  text: bookNotes[project.slug] ?? project.tagline,
 }));
 
 const props: EliasProps = {
@@ -55,35 +62,36 @@ const props: EliasProps = {
   name: { first: "Muhammad", last: "Kafabik" },
   intro: {
     roles: ["Web Developer", "IT Support"],
-    headline: ["Bangun yang rapi,", "jelaskan dengan jelas,", "dan serahkan yang bisa dipakai."],
+    headline: ["Saya bangun aplikasi.", "Saya cek sampai jalan.", "Lalu saya serahkan."],
     description:
-      "Aku Kafa dari Pati. Fokus pada aplikasi web, Android, IT support, dan monitoring real-time—dengan bukti proyek yang bisa dibaca ulang.",
+      `Kafa, dari ${site.location.split(",")[0]}. Cari magang web development atau IT support. Empat aplikasi di sini bisa langsung dibuka.`,
   },
   portrait: {
     src: profilePhoto,
+    spotlightSrc: profileSpotlight,
     alt: `Foto profil ${site.name}`,
-    width: 933,
-    height: 1400,
+    width: 936,
+    height: 1404,
   },
   books,
   bookCard: {
     href: "#kerja",
-    open: "Buka",
-    close: "Tutup dan lihat proyek berikutnya",
+    open: "Buka proyek",
+    close: "Tutup",
     folio: "1",
   },
   letter: {
-    eyebrow: "Catatan kerja Kafa",
-    greeting: "Untuk pekerjaan berikutnya,",
-    stamp: "Tutup & kirim",
+    eyebrow: "Catatan Kafa",
+    greeting: "Halo,",
+    stamp: "Selesai",
     postmark: "Kafa",
     seal: "K",
-    sealing: "Catatan terkirim",
+    sealing: "Terkirim",
     messages: [
+      "Cari magang web development atau IT support.",
+      "Empat aplikasi bisa dibuka sekarang.",
+      "Sertifikat dan catatan kerja ada di sini.",
       site.motto,
-      site.availability,
-      `Fokus: ${site.focus}.`,
-      "Setiap proyek punya catatan supaya bisa dipakai ulang.",
     ],
     counter: "Catatan",
   },
@@ -95,7 +103,7 @@ const props: EliasProps = {
   ],
   motion: {
     cursor: { readLabel: "Buka" },
-    bookCycle: 4,
+    bookCycle: 5,
   },
 };
 

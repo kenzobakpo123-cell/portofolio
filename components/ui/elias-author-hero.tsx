@@ -134,7 +134,7 @@ export interface EliasProps {
   /** Roles, the hand-broken headline lines and the description under them. Default: empty */
   intro?: { roles: string[]; headline: string[]; description: string }
   /** The cut-out portrait (transparent, cropped at the waist); omit to render without one */
-  portrait?: { src: string; alt: string; width: number; height: number }
+  portrait?: { src: string; spotlightSrc?: string; alt: string; width: number; height: number }
   /** Books shown one at a time in the book card; omit to hide the card. Default: none */
   books?: EliasBook[]
   /** Link and labels shared by the book card. Default: empty */
@@ -194,7 +194,7 @@ interface EliasContextValue {
   NAV_STATUS: { label: string; detail: string }
   NAME: { first: string; last: string }
   INTRO: { roles: string[]; headline: string[]; description: string }
-  IMAGES: { portrait: { src: string; alt: string; width: number; height: number } | undefined }
+  IMAGES: { portrait: { src: string; spotlightSrc?: string; alt: string; width: number; height: number } | undefined }
   BOOKS: EliasBook[]
   BOOK_CARD: { href: string; open: string; close: string; folio: string }
   LETTER: EliasLetter
@@ -1791,12 +1791,12 @@ const HeroSection = () => {
               {spotActive && IMAGES.portrait && (
                 <div aria-hidden className='ea-layer ea-layer-portrait ea-layer-ink'>
                   <m.img
-                    src={IMAGES.portrait.src}
+                    src={IMAGES.portrait.spotlightSrc ?? IMAGES.portrait.src}
                     alt=''
                     width={IMAGES.portrait.width}
                     height={IMAGES.portrait.height}
                     decoding='async'
-                    className='ea-portrait ea-ink-portrait'
+                    className={cn('ea-portrait', IMAGES.portrait.spotlightSrc ? 'ea-scan-portrait' : 'ea-ink-portrait')}
                     style={{ x: portraitX }}
                   />
                 </div>
@@ -2272,6 +2272,10 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 .ea-ink-portrait {
   filter: url(#ea-ink-duotone);
+}
+
+.ea-scan-portrait {
+  filter: contrast(1.08) saturate(1.05);
 }
 
 .ea-name {
