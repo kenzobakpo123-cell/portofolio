@@ -12,10 +12,10 @@ const coverLines: Record<string, string[]> = {
 };
 
 const coverColors: Record<string, { cover: string; type: string; spine: string }> = {
-  "harga-pasar": { cover: "#121c2f", type: "#e3e1d4", spine: "#caba50" },
-  saji: { cover: "#121c2f", type: "#e3e1d4", spine: "#caba50" },
-  kasirku: { cover: "#121c2f", type: "#e3e1d4", spine: "#caba50" },
-  finwise: { cover: "#121c2f", type: "#e3e1d4", spine: "#caba50" },
+  "harga-pasar": { cover: "#121c2f", type: "#e3e1d4", spine: "#ff9f80" },
+  saji: { cover: "#121c2f", type: "#e3e1d4", spine: "#b8842f" },
+  kasirku: { cover: "#121c2f", type: "#e3e1d4", spine: "#5fd0e6" },
+  finwise: { cover: "#121c2f", type: "#e3e1d4", spine: "#b39cff" },
 };
 
 const coverArt: Record<string, NonNullable<EliasProps["books"]>[number]["art"]> = {
@@ -26,10 +26,10 @@ const coverArt: Record<string, NonNullable<EliasProps["books"]>[number]["art"]> 
 };
 
 const bookNotes: Record<string, string> = {
-  "harga-pasar": "54 pasar dan 14 komoditas. Data resmi, laporan warga, dan moderasi admin.",
-  saji: "Takaran mengikuti porsi. Mode masak satu langkah, tanpa login.",
-  kasirku: "Kasir, stok, dan member dalam satu dashboard untuk banyak toko.",
-  finwise: "Catatan keuangan PWA dengan backup terenkripsi dan CI otomatis.",
+  "harga-pasar": "Cek harga dulu sebelum belanja. Ada data resmi dan laporan warga.",
+  saji: "Takaran ikut porsi. Mode masak satu langkah, tanpa login.",
+  kasirku: "Kasir, stok, dan member di satu dashboard. Jadi rapi tanpa spreadsheet.",
+  finwise: "Catatan uang harian. Backup aman, jalan terus pakai GitHub Actions.",
 };
 
 const books: NonNullable<EliasProps["books"]> = featuredProjects.map((project) => ({
@@ -62,9 +62,9 @@ const props: EliasProps = {
   name: { first: "Muhammad", last: "Kafabik" },
   intro: {
     roles: ["Web Developer", "IT Support"],
-    headline: ["Saya bangun aplikasi.", "Saya cek sampai jalan.", "Lalu saya serahkan."],
+    headline: ["Aku bikin aplikasi.", "Aku cek sampai jalan.", "Lalu aku serahin."],
     description:
-      `Kafa, dari ${site.location.split(",")[0]}. Cari magang web development atau IT support. Empat aplikasi di sini bisa langsung dibuka.`,
+      `Kafa dari ${site.location.split(",")[0]}. Cari magang web development atau IT support. Empat aplikasi di sini bisa langsung dicoba.`,
   },
   portrait: {
     src: profilePhoto,
@@ -89,8 +89,8 @@ const props: EliasProps = {
     sealing: "Terkirim",
     messages: [
       "Cari magang web development atau IT support.",
-      "Empat aplikasi bisa dibuka sekarang.",
-      "Sertifikat dan catatan kerja ada di sini.",
+      "Empat aplikasi bisa langsung dicoba.",
+      "Sertifikat dan catatan kerjaku ada di sini.",
       site.motto,
     ],
     counter: "Catatan",

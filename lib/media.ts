@@ -14,7 +14,14 @@ export type MediaItem = {
 };
 
 export const profilePhoto = "/images/profile/foto-1-cutout.webp";
-export const profileSpotlight = "/images/profile/foto-1-spider.webp";
+export const profileSpotlight = "/images/profile/foto-1-devmode.webp";
+
+export const liveShots: Record<string, string> = {
+  "harga-pasar": "/images/live/harga-pasar.webp",
+  saji: "/images/live/saji.webp",
+  kasirku: "/images/live/kasirku.webp",
+  finwise: "/images/live/finwise.webp",
+};
 
 export const groupLabels: Record<MediaGroup, string> = {
   "harga-pasar": "Harga Pasar",

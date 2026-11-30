@@ -1,21 +1,16 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const SLIDE_MS = 7000;
 
+const accents = ["#caba50", "#5fd0e6", "#b39cff", "#7bd88f", "#ff9f80", "#9dbce8"];
+
 export function BoardSlides({ children }: { children: ReactNode }) {
   const boardRef = useRef<HTMLDivElement>(null);
-  const pausedRef = useRef(false);
   const [index, setIndex] = useState(0);
   const [count, setCount] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  const setPausedState = useCallback((next: boolean) => {
-    pausedRef.current = next;
-    setPaused(next);
-  }, []);
 
   const goTo = useCallback((next: number) => {
     const board = boardRef.current;
@@ -57,26 +52,25 @@ export function BoardSlides({ children }: { children: ReactNode }) {
   }, [children]);
 
   useEffect(() => {
-    if (paused || !count) return;
+    if (!count) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timer = window.setInterval(() => {
-      if (!pausedRef.current && !document.hidden) goTo(index + 1);
+      if (!document.hidden) goTo(index + 1);
     }, SLIDE_MS);
 
     return () => window.clearInterval(timer);
-  }, [count, goTo, index, paused]);
+  }, [count, goTo, index]);
 
-  const pause = () => setPausedState(true);
+  const accent = accents[index % accents.length];
 
   return (
     <>
       <div
         ref={boardRef}
         className="board"
-        onPointerDown={pause}
-        onWheel={pause}
-        onTouchStart={pause}
+        data-active={index}
+        style={{ "--slide-accent": accent } as CSSProperties}
         onKeyDown={(event) => {
           if (event.key === "ArrowRight") goTo(index + 1);
           if (event.key === "ArrowLeft") goTo(index - 1);
@@ -86,7 +80,7 @@ export function BoardSlides({ children }: { children: ReactNode }) {
       </div>
 
       {count > 0 ? (
-        <div className="slide-controls" aria-label="Navigasi slide">
+        <div className="slide-controls" aria-label="Navigasi slide otomatis">
           <button type="button" onClick={() => goTo(index - 1)} aria-label="Slide sebelumnya">
             ←
           </button>
@@ -106,22 +100,12 @@ export function BoardSlides({ children }: { children: ReactNode }) {
           <button type="button" onClick={() => goTo(index + 1)} aria-label="Slide berikutnya">
             →
           </button>
-          <button
-            type="button"
-            className="slide-play"
-            onClick={() => setPausedState(!paused)}
-            aria-label={paused ? "Putar slide otomatis" : "Jeda slide otomatis"}
-          >
-            {paused ? "Putar" : "Jeda"}
-          </button>
           <span className="slide-count">
             {index + 1}/{count}
           </span>
+          <span className="slide-auto">Auto</span>
           <span className="slide-progress" aria-hidden="true">
-            <span
-              key={`${index}:${paused}`}
-              style={{ animationPlayState: paused ? "paused" : "running" }}
-            />
+            <span key={index} />
           </span>
         </div>
       ) : null}

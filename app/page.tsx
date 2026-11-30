@@ -59,7 +59,7 @@ export default function HomePage() {
           <Heading
             eyebrow="01 — Tentang"
             title={<>Halo, aku <em>Kafa.</em></>}
-            description="Web developer dan IT support. Saya bangun aplikasi, cek masalah, dan tulis catatannya supaya mudah dipakai ulang."
+            description="Aku web developer dan IT support. Aku bikin aplikasi, beresin masalah, dan nulis catatan biar gampang dipakai ulang."
           />
 
           <div className="about-grid about-grid-simple">
@@ -81,7 +81,7 @@ export default function HomePage() {
                   </div>
                 </div>
               ))}
-              <p className="about-note">Cari magang web development atau IT support.</p>
+              <p className="about-note">Cari magang web development atau IT support. Kalau ada project menarik, aku siap ikut.</p>
             </article>
 
             <article className="about-block">
@@ -123,7 +123,7 @@ export default function HomePage() {
           <Heading
             eyebrow="02 — Pengalaman"
             title={<>Dua pengalaman <em>magang.</em></>}
-            description="Sertifikatnya bisa dibuka langsung. Fokusnya pada dukungan teknis dan kerja lapangan."
+            description="Dua magang, dua situasi beda. Sertifikatnya bisa dibuka kok."
           />
 
           <div className="experience-grid experience-grid-simple">
@@ -146,8 +146,8 @@ export default function HomePage() {
 
                 <p className="experience-summary">
                   {index === 0
-                    ? "IT support: perangkat, jaringan, instalasi software, dan bantuan pengguna."
-                    : "Praktik bengkel: pemeriksaan komponen dan dokumentasi pekerjaan."}
+                    ? "Jagain perangkat, jaringan, instalasi software, dan bantu pengguna yang lagi kesulitan."
+                    : "Cek komponen di bengkel, lalu catat hasilnya supaya rapi."}
                 </p>
 
                 {item.certificate ? (
@@ -166,7 +166,7 @@ export default function HomePage() {
           <Heading
             eyebrow="03 — Karya"
             title={<>Empat aplikasi yang <em>bisa dibuka.</em></>}
-            description="Semua masih live. Slide berganti otomatis; tombol panah untuk memilih sendiri."
+            description="Empat aplikasi yang masih live. Slide-nya jalan sendiri, tapi bisa juga dipilih manual."
           />
           <LiveProjectSlides />
         </div>
@@ -177,7 +177,7 @@ export default function HomePage() {
           <Heading
             eyebrow="04 — Arsip"
             title={<>Sembilan repo <em>GitHub.</em></>}
-            description="Empat di antaranya live. Sisanya tetap saya simpan sebagai catatan kerja."
+            description="Empat di antaranya bisa dibuka langsung. Sisanya tetap kusimpan sebagai catatan kerja."
           />
 
           <div className="project-index" role="table" aria-label="Daftar proyek">
@@ -215,7 +215,7 @@ export default function HomePage() {
               Mau kerja <em>bareng?</em>
             </h2>
             <p className="contact-lead">
-              {site.availability}. Kirim email saja, atau lewat LinkedIn dan GitHub.
+              Cari magang web development atau IT support. Kirim email aja, atau lewat LinkedIn dan GitHub.
             </p>
             <SocialRow />
           </div>

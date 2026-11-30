@@ -3273,7 +3273,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   }
 }
 
-/* Kafa dark theme: one palette across the hero, board and case pages */
+/* Kafa theme: one dark base, with calm colour moving through every slide */
 [data-slot='elias'],
 .ea-hero {
   --color-ea-page: #070911;
@@ -3286,8 +3286,25 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   --font-ea-mono: 'DM Mono', 'Segoe UI', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
+[data-slot='elias'] .ea-hero {
+  background:
+    radial-gradient(circle at 16% 12%, rgb(95 208 230 / 16%), transparent 34%),
+    radial-gradient(circle at 84% 76%, rgb(179 156 255 / 14%), transparent 38%),
+    radial-gradient(circle at 50% 100%, rgb(202 186 80 / 9%), transparent 42%),
+    #070911 !important;
+  animation: ea-aurora 18s ease-in-out infinite alternate;
+}
+
+@keyframes ea-aurora {
+  from { background-position: 0 0, 0 0, 0 0; }
+  to { background-position: 8% 6%, -8% -4%, 0 -6%; }
+}
+
 [data-slot='elias'] .ea-splash {
-  background: #070911 !important;
+  background:
+    radial-gradient(circle at 20% 20%, rgb(95 208 230 / 14%), transparent 34%),
+    radial-gradient(circle at 80% 80%, rgb(202 186 80 / 12%), transparent 38%),
+    #070911 !important;
 }
 
 [data-slot='elias'] .ea-splash [class*='text-ea-page'] {
@@ -3336,11 +3353,17 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 }
 
 [data-slot='elias'] .ea-book-art {
-  filter: grayscale(1) brightness(0.72);
+  filter: saturate(1.08) brightness(0.92);
 }
 
 [data-slot='elias'] .ea-book-spine {
-  box-shadow: inset 3px 0 0 rgb(227 225 212 / 18%);
+  box-shadow: inset 3px 0 0 var(--ea-spine, var(--color-ea-accent));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot='elias'] .ea-hero {
+    animation: none;
+  }
 }
 `
 
