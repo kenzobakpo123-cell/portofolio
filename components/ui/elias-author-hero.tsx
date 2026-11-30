@@ -786,7 +786,7 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
             <text x={500} y={255} fontSize={300} letterSpacing='0.02em' fill='var(--color-ea-accent)'>
               {NAME.first.toUpperCase()}
             </text>
-            <text x={500} y={424} fontSize={196} letterSpacing='0.02em' fill='var(--color-ea-page)'>
+            <text x={500} y={424} fontSize={196} letterSpacing='0.02em' fill='var(--color-ea-ink)'>
               {NAME.last.toUpperCase()}
             </text>
           </g>
@@ -795,7 +795,7 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
             <text x={500} y={255} fontSize={300} letterSpacing='0.02em' fill='var(--color-ea-accent)'>
               {NAME.first.toUpperCase()}
             </text>
-            <text x={500} y={424} fontSize={196} letterSpacing='0.02em' fill='var(--color-ea-page)'>
+            <text x={500} y={424} fontSize={196} letterSpacing='0.02em' fill='var(--color-ea-ink)'>
               {NAME.last.toUpperCase()}
             </text>
           </g>
@@ -3271,6 +3271,76 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   .ea-letter-caret {
     animation: none;
   }
+}
+
+/* Kafa dark theme: one palette across the hero, board and case pages */
+[data-slot='elias'],
+.ea-hero {
+  --color-ea-page: #070911;
+  --color-ea-accent: #caba50;
+  --color-ea-ink: #e3e1d4;
+  --color-ea-muted: #8d98ab;
+  --color-ea-paper: #121c2f;
+  --font-ea-display: 'Inter', 'Segoe UI', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ea-sans: 'Inter', 'Segoe UI', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ea-mono: 'DM Mono', 'Segoe UI', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+[data-slot='elias'] .ea-splash {
+  background: #070911 !important;
+}
+
+[data-slot='elias'] .ea-splash [class*='text-ea-page'] {
+  color: rgb(227 225 212 / 70%) !important;
+}
+
+[data-slot='elias'] .ea-cta {
+  border-color: rgb(227 225 212 / 22%);
+}
+
+[data-slot='elias'] .ea-letter-sheet,
+[data-slot='elias'] .ea-book-cover-inside {
+  background: #121c2f;
+  box-shadow: 0 18px 40px -18px rgb(0 0 0 / 55%);
+}
+
+[data-slot='elias'] .ea-envelope {
+  background: #18263e;
+  box-shadow:
+    0 22px 40px -22px rgb(0 0 0 / 65%),
+    0 2px 6px -2px rgb(0 0 0 / 35%);
+}
+
+[data-slot='elias'] .ea-envelope-letter {
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 9cqw, rgb(227 225 212 / 18%) 9cqw 9.6cqw) 12% 22% / 62% 40% no-repeat,
+    #121c2f;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 35%);
+}
+
+[data-slot='elias'] .ea-envelope-side {
+  background: #20304c;
+}
+
+[data-slot='elias'] .ea-envelope-bottom {
+  background: #18263e;
+}
+
+[data-slot='elias'] .ea-envelope-flap-shape {
+  background: linear-gradient(to bottom, #20304c, #18263e);
+}
+
+[data-slot='elias'] .ea-wax-seal {
+  background: radial-gradient(circle at 35% 30%, #e8d66a, var(--color-ea-accent) 55%, #8f8133);
+  color: #070911;
+}
+
+[data-slot='elias'] .ea-book-art {
+  filter: grayscale(1) brightness(0.72);
+}
+
+[data-slot='elias'] .ea-book-spine {
+  box-shadow: inset 3px 0 0 rgb(227 225 212 / 18%);
 }
 `
 

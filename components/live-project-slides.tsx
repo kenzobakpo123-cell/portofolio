@@ -28,7 +28,7 @@ export function LiveProjectSlides() {
   };
 
   return (
-    <div className="live-slides" style={{ "--accent": project.accent } as CSSProperties}>
+    <div className="live-slides" style={{ "--accent": "#caba50" } as CSSProperties}>
       <article className="live-slide" key={project.slug}>
         <div className="live-slide-copy">
           <p className="eyebrow">

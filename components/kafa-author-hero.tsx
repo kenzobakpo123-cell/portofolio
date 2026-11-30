@@ -12,10 +12,10 @@ const coverLines: Record<string, string[]> = {
 };
 
 const coverColors: Record<string, { cover: string; type: string; spine: string }> = {
-  "harga-pasar": { cover: "#f8dccb", type: "#171412", spine: "#ff9f80" },
-  saji: { cover: "#d3e3d2", type: "#171412", spine: "#8fb59a" },
-  kasirku: { cover: "#e2daf0", type: "#171412", spine: "#b4a6d8" },
-  finwise: { cover: "#d3e6f1", type: "#171412", spine: "#a3c8de" },
+  "harga-pasar": { cover: "#121c2f", type: "#e3e1d4", spine: "#caba50" },
+  saji: { cover: "#121c2f", type: "#e3e1d4", spine: "#caba50" },
+  kasirku: { cover: "#121c2f", type: "#e3e1d4", spine: "#caba50" },
+  finwise: { cover: "#121c2f", type: "#e3e1d4", spine: "#caba50" },
 };
 
 const coverArt: Record<string, NonNullable<EliasProps["books"]>[number]["art"]> = {
