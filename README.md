@@ -1,6 +1,6 @@
 # Portofolio Kerja — @kenzobakpo123-cell
 
-Portofolio berbentuk **catatan kerja**, bukan sekadar daftar tools. Semua proyek diambil dari repo GitHub publik `kenzobakpo123-cell`; empat di antaranya ditampilkan lebih dulu karena sudah live atau punya keputusan teknis yang menarik.
+Portofolio berbentuk **studio portofolio**: foto profil, tipografi besar, kartu proyek berbasis gambar, dan galeri aset asli dari repo. Semua proyek diambil dari repo GitHub publik `kenzobakpo123-cell`; empat di antaranya ditampilkan lebih dulu karena sudah live atau punya keputusan teknis yang menarik. Tidak ada metrik, foto, atau screenshot rekaan.
 
 - **Live:** https://portofolio-kafa10.vercel.app
 - **GitHub:** https://github.com/kenzobakpo123-cell/portofolio
@@ -10,17 +10,18 @@ Portofolio berbentuk **catatan kerja**, bukan sekadar daftar tools. Semua proyek
 
 | bagian | isi |
 | --- | --- |
-| Hero | siapa, peran, 3 angka bukti, dan status terbuka |
-| Pilihan kerja | 4 proyek unggulan dengan toggle sudut pandang HRD / Tech Lead / Product |
-| Proses | riset → bangun → uji & deploy |
-| Stack | alat yang benar-benar dipakai di repo |
+| Hero | foto profil, identitas, peran, status terbuka, dan 4 angka bukti |
+| Pilihan kerja | 4 proyek unggulan dengan gambar asli + toggle sudut pandang HRD / Tech Lead / Product |
+| Galeri visual | 45 aset dari repo, bisa difilter per proyek dan diperbesar |
+| Cara kerja | tiga prinsip: sumber dulu, bangun untuk dipakai, sampai produksi |
+| Tentang | foto, data diri, fokus, dan bahasa |
 | Arsip | 5 proyek lain termasuk latihan dan yang belum punya domain produksi |
-| Studi kasus | halaman `/proyek/[slug]` untuk kesembilan proyek |
+| Studi kasus | halaman `/proyek/[slug]` untuk kesembilan proyek, lengkap dengan aset visual yang tersedia |
 | Kontak | email, GitHub, dan tombol salin email |
 
 ## Stack
 
-Next.js 16 App Router, React 19, TypeScript, ESLint 9, dan CSS global tanpa framework UI. Tidak ada database: seluruh konten proyek berada di `lib/projects.ts` sehingga halaman bisa dirender statis dan cepat.
+Next.js 16 App Router, React 19, TypeScript, ESLint 9, `next/image`, dan CSS global tanpa framework UI. Tidak ada database: konten proyek ada di `lib/projects.ts`, daftar aset visual ada di `lib/media.ts`, sehingga halaman bisa dirender statis dan cepat. Foto profil dan aset proyek disimpan lokal di `public/images/`.
 
 ## Jalankan lokal
 
@@ -53,7 +54,7 @@ Edit `lib/projects.ts`. Setiap entri punya:
 
 ## Identitas & kontak
 
-Nama tampilan, email, GitHub, dan lokasi ada di `lib/site.ts`. Nilai awal memakai username GitHub dan email yang terpasang di git lokal. Sesuaikan sebelum membagikan ke HRD jika diperlukan.
+Nama tampilan (`kafabik`), handle GitHub, peran, lokasi, fokus, bahasa, status, dan email ada di `lib/site.ts`. Foto profil ada di `public/images/profile/foto.jpg` dan dirujuk dari `lib/media.ts`. Sesuaikan jika data diri yang lebih lengkap sudah tersedia.
 
 ## Keamanan & metadata
 

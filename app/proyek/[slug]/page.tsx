@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
+import { isVector, mediaForSlug, projectCovers } from "@/lib/media";
 import { getProject, lensLabels, projects, type LensKey } from "@/lib/projects";
 import { site } from "@/lib/site";
 
@@ -40,18 +42,20 @@ export default async function ProjectPage({ params }: PageProps) {
   const index = projects.findIndex((item) => item.slug === project.slug);
   const previous = projects[index - 1];
   const next = projects[index + 1];
+  const cover = projectCovers[project.slug];
+  const gallery = mediaForSlug(project.slug);
 
   return (
     <article className="case-page" style={{ "--accent": project.accent } as CSSProperties}>
       <div className="shell">
         <Link className="back-link" href="/#kerja">
-          ← Kembali ke pilihan kerja
+          ← Kembali ke karya
         </Link>
 
         <header className="case-hero">
           <div className="case-hero-copy">
             <p className="eyebrow">
-              {project.category} · {project.updated}
+              Studi kasus · {project.category} · {project.updated}
             </p>
             <h1>{project.name}</h1>
             <p className="case-hero-tagline">{project.tagline}</p>
@@ -66,9 +70,21 @@ export default async function ProjectPage({ params }: PageProps) {
               </a>
             </div>
           </div>
-          <div className="case-hero-cover" aria-hidden="true">
-            <span>{project.monogram}</span>
-            <small>{project.repoName}</small>
+
+          <div className="case-hero-visual">
+            {cover ? (
+              <Image
+                src={cover}
+                alt={`Aset visual proyek ${project.name}`}
+                fill
+                priority
+                sizes="(max-width: 900px) 100vw, 42vw"
+                style={{ objectFit: "cover" }}
+                unoptimized={isVector(cover)}
+              />
+            ) : (
+              <span aria-hidden="true">{project.monogram}</span>
+            )}
           </div>
         </header>
 
@@ -90,7 +106,9 @@ export default async function ProjectPage({ params }: PageProps) {
           <section className="case-block">
             <p className="eyebrow">Peran saya</p>
             <h2>{project.role}</h2>
-            <p className="muted">Yang saya kerjakan bukan hanya menulis kode, tetapi memastikan keputusannya masuk akal.</p>
+            <p className="muted">
+              Yang saya kerjakan bukan hanya menulis kode, tetapi memastikan keputusannya masuk akal.
+            </p>
           </section>
 
           <section className="case-block">
@@ -111,6 +129,38 @@ export default async function ProjectPage({ params }: PageProps) {
             </ul>
           </section>
         </div>
+
+        {gallery.length ? (
+          <section className="case-gallery" aria-labelledby="case-gallery-title">
+            <p className="eyebrow">Aset visual dari repo</p>
+            <h2 id="case-gallery-title">Gambar yang benar-benar ada di proyek ini.</h2>
+            <div className="case-gallery-grid">
+              {gallery.map((item) => (
+                <figure key={item.src}>
+                  <div>
+                    <Image
+                      src={item.src}
+                      alt={item.alt}
+                      fill
+                      sizes="(max-width: 700px) 50vw, 25vw"
+                      style={{ objectFit: "cover" }}
+                      unoptimized={isVector(item.src)}
+                    />
+                  </div>
+                  <figcaption>{item.label}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        ) : (
+          <section className="case-gallery is-empty">
+            <p className="eyebrow">Aset visual</p>
+            <p>
+              Repo ini tidak menyimpan gambar antarmuka. Bukti kerja proyek ini ada pada kode,
+              README, dan struktur aplikasi yang bisa kamu buka lewat tautan repo.
+            </p>
+          </section>
+        )}
 
         <section className="case-lenses" aria-labelledby="lens-title">
           <p className="eyebrow">Dibaca dari tiga sisi</p>

@@ -1,5 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { isVector, projectCovers } from "@/lib/media";
 import type { Project } from "@/lib/projects";
 
 type ProjectCardProps = {
@@ -9,13 +11,37 @@ type ProjectCardProps = {
   compact?: boolean;
 };
 
+function Visual({ project, compact = false }: { project: Project; compact?: boolean }) {
+  const cover = projectCovers[project.slug];
+  const className = compact ? "archive-visual" : "case-visual";
+
+  if (!cover) {
+    return (
+      <div className={`${className} is-fallback`} aria-hidden="true">
+        <span>{project.monogram}</span>
+      </div>
+    );
+  }
+
+  return (
+    <div className={className}>
+      <Image
+        src={cover}
+        alt={`Aset visual proyek ${project.name}`}
+        fill
+        sizes={compact ? "120px" : "(max-width: 1000px) 100vw, 50vw"}
+        style={{ objectFit: "cover" }}
+        unoptimized={isVector(cover)}
+      />
+    </div>
+  );
+}
+
 export function ProjectCard({ project, index = 0, lensNote, compact = false }: ProjectCardProps) {
   if (compact) {
     return (
-      <article className="archive-card">
-        <div className="archive-cover" style={{ "--accent": project.accent } as CSSProperties}>
-          <span aria-hidden="true">{project.monogram}</span>
-        </div>
+      <article className="archive-card" style={{ "--accent": project.accent } as CSSProperties}>
+        <Visual project={project} compact />
         <div className="archive-body">
           <div className="archive-meta">
             <span>{project.category}</span>
@@ -41,13 +67,13 @@ export function ProjectCard({ project, index = 0, lensNote, compact = false }: P
 
   return (
     <article className="case-card" style={{ "--accent": project.accent } as CSSProperties}>
-      <div className="case-cover" aria-hidden="true">
-        <div className="cover-top">
+      <div className="case-media">
+        <Visual project={project} />
+        <div className="case-media-bar">
           <span>{String(index + 1).padStart(2, "0")}</span>
           <span>{project.category}</span>
         </div>
-        <span className="cover-monogram">{project.monogram}</span>
-        <div className="cover-bottom">
+        <div className="case-media-foot">
           <span>{project.repoName}</span>
           <span>{project.updated}</span>
         </div>

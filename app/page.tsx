@@ -1,134 +1,176 @@
+import Image from "next/image";
 import Link from "next/link";
 import { CopyEmail } from "@/components/copy-email";
 import { LensToggle } from "@/components/lens-toggle";
 import { ProjectCard } from "@/components/project-card";
 import { SectionHeading } from "@/components/section-heading";
+import { VisualGallery } from "@/components/visual-gallery";
+import { profilePhoto } from "@/lib/media";
 import { archiveProjects, projects, totalLiveProjects } from "@/lib/projects";
 import { site } from "@/lib/site";
 
-const processSteps = [
+const facts = [
+  { label: "Nama", value: site.name },
+  { label: "Handle", value: site.handle },
+  { label: "Peran", value: site.role },
+  { label: "Lokasi", value: site.location },
+  { label: "Fokus", value: site.focus },
+  { label: "Bahasa", value: site.languages },
+  { label: "Status", value: site.availability },
+];
+
+const principles = [
   {
     number: "01",
-    title: "Riset dulu",
-    body: "Saya cari sumber aslinya: daftar resmi pemkot, data SIHARPA, atau README repo. Kalau tidak ada buktinya, saya tidak mengarang angka.",
+    title: "Sumber dulu, baru kode",
+    body: "Data resmi, README, dan repo jadi pintu masuk. Kalau tidak ada buktinya, saya tidak mengarang angka atau gambar.",
   },
   {
     number: "02",
-    title: "Bangun yang bisa dipakai",
-    body: "Schema, alur pengguna, dan batas akses dibuat sebelum tampilan dipoles. Fitur yang tidak jelas manfaatnya saya buang.",
+    title: "Bangun untuk dipakai",
+    body: "Alur pengguna, batas akses, dan model data beres lebih dulu. Tampilan menyusul, bukan menggantikan fungsi.",
   },
   {
     number: "03",
-    title: "Uji, deploy, pantau",
-    body: "Lint, typecheck, test, dan build dijalankan sebelum produksi. Setelah live, ada health check dan log untuk melihat apa yang terjadi.",
+    title: "Sampai ke produksi",
+    body: "Lint, typecheck, build, health check, dan deployment. Proyek selesai ketika orang lain benar-benar bisa membukanya.",
   },
-];
-
-const stackGroups = [
-  { label: "Antarmuka", items: ["Next.js", "React", "TypeScript", "Tailwind", "Jetpack Compose"] },
-  { label: "Data", items: ["Prisma", "MySQL", "PostgreSQL", "SQLAlchemy", "Flask"] },
-  { label: "Keamanan", items: ["Zod", "jose", "bcryptjs", "Arcjet", "CSRF & rate limit"] },
-  { label: "Operasional", items: ["Vercel", "GitHub Actions", "Docker", "Vitest", "PWA"] },
 ];
 
 export default function HomePage() {
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
+        <div className="hero-grain" aria-hidden="true" />
         <div className="shell hero-grid">
           <div className="hero-copy">
-            <p className="availability">
-              <span className="dot" aria-hidden="true" /> {site.availability}
+            <p className="hero-kicker">
+              <span>Portofolio kerja</span>
+              <span>2026 — {site.location}</span>
             </p>
             <h1 id="hero-title">
-              Saya bikin aplikasi yang <em>bisa dipakai orang lain</em>, bukan cuma jalan di
-              localhost.
+              Aku bikin produk digital yang <em>sanggup dipakai orang sungguhan.</em>
             </h1>
             <p className="hero-lead">
-              Saya {site.handle}, {site.role.toLowerCase()} dari {site.location}. Proyek terakhir
-              saya: <strong>Harga Pasar</strong> — perbandingan harga pokok di 54 pasar Semarang
-              dengan data resmi, foto nyata, dan alur moderasi yang jelas.
+              Aku {site.name}, {site.handle}. Full-stack developer yang mengerjakan aplikasi pasar,
+              buku resep, kasir UMKM, keuangan pribadi, sampai alat internal. Semuanya punya repo,
+              sebagian sudah live, dan semua keputusannya bisa aku jelaskan.
             </p>
             <div className="hero-actions">
-              <Link className="button button-dark" href="#kerja">
-                Lihat hasil kerja <span aria-hidden="true">↓</span>
+              <Link className="button button-light" href="#kerja">
+                Lihat karya <span aria-hidden="true">↘</span>
               </Link>
-              <a className="button button-line" href={site.github} target="_blank" rel="noreferrer">
+              <a className="button button-ghost" href={site.github} target="_blank" rel="noreferrer">
                 GitHub <span aria-hidden="true">↗</span>
               </a>
-              <a className="text-link" href={`mailto:${site.email}`}>
-                Email saya
+              <a className="text-link text-link-light" href={`mailto:${site.email}`}>
+                {site.email}
               </a>
             </div>
+            <p className="hero-footnote">
+              <span aria-hidden="true">✳</span> {site.motto} Tidak ada metrik atau screenshot rekaan di halaman ini.
+            </p>
           </div>
 
-          <aside className="hero-card" aria-label="Ringkasan portofolio">
-            <div className="hero-card-head">
-              <span>Catatan pembuka</span>
-              <span>2026</span>
+          <div className="hero-portrait">
+            <div className="portrait-frame">
+              <Image
+                src={profilePhoto}
+                alt={`Foto profil ${site.name}`}
+                fill
+                priority
+                sizes="(max-width: 920px) 90vw, 38vw"
+                style={{ objectFit: "cover", objectPosition: "center 22%" }}
+              />
             </div>
-            <p className="hero-card-quote">
-              “Bukti lebih penting dari klaim. Jadi saya tampilkan repo, tautan live, dan keputusan
-              di balik setiap proyek.”
-            </p>
-            <div className="hero-stats">
-              <div>
-                <strong>{projects.length}</strong>
-                <small>repo GitHub</small>
-              </div>
-              <div>
-                <strong>{totalLiveProjects}</strong>
-                <small>aplikasi live</small>
-              </div>
-              <div>
-                <strong>54</strong>
-                <small>pasar resmi</small>
-              </div>
-              <div>
-                <strong>2026</strong>
-                <small>tahun ini</small>
-              </div>
+            <div className="portrait-card">
+              <span>Saat ini</span>
+              <strong>{site.availability}</strong>
+              <small>{site.location}</small>
             </div>
-            <p className="hero-card-foot">Diperbarui November 2026 · {site.location}</p>
-          </aside>
+            <div className="portrait-index" aria-hidden="true">
+              01 / 09
+            </div>
+          </div>
+        </div>
+        <div className="shell hero-bottom">
+          <span>Scroll untuk melihat bukti</span>
+          <span aria-hidden="true">↓</span>
+        </div>
+      </section>
+
+      <section className="proof-strip" aria-label="Ringkasan portofolio">
+        <div className="shell proof-grid">
+          <div>
+            <strong>{projects.length}</strong>
+            <span>repo publik</span>
+          </div>
+          <div>
+            <strong>{totalLiveProjects}</strong>
+            <span>aplikasi live</span>
+          </div>
+          <div>
+            <strong>54</strong>
+            <span>pasar resmi Semarang</span>
+          </div>
+          <div>
+            <strong>14</strong>
+            <span>komoditas SIHARPA</span>
+          </div>
         </div>
       </section>
 
       <section className="section work-section" id="kerja" aria-labelledby="kerja-title">
         <div className="shell">
           <SectionHeading
-            eyebrow="Pilihan kerja"
+            eyebrow="01 — Karya pilihan"
             id="kerja-title"
             title={
               <>
-                Empat proyek yang paling{" "}
-                <em>bisa dipertanggungjawabkan.</em>
+                Empat proyek yang <em>paling bisa aku pertanggungjawabkan.</em>
               </>
             }
-            description="Saya tidak menyembunyikan proyek kecil. Empat di bawah ini saya tampilkan lebih dulu karena sudah punya pengguna, data nyata, atau keputusan yang menarik. Lima lainnya ada di arsip."
+            description="Diurutkan dari yang paling dekat dengan kebutuhan publik. Sisanya tetap ada di arsip, tidak saya sembunyikan."
           />
           <LensToggle />
-          <p className="section-footnote">
-            Ingin melihat semua catatan? Setiap kartu punya halaman studi kasus sendiri.
-          </p>
         </div>
       </section>
 
-      <section className="section process-section" id="proses" aria-labelledby="proses-title">
-        <div className="shell process-grid">
+      <section className="section gallery-section" id="galeri" aria-labelledby="galeri-title">
+        <div className="shell">
           <SectionHeading
-            eyebrow="Cara kerja"
-            id="proses-title"
-            title={<>Rapi, tapi tidak kaku.</>}
-            description="HRD sering bertanya apa yang saya lakukan sebelum kode ditulis. Ini jawabannya."
+            eyebrow="02 — Bukti visual"
+            id="galeri-title"
+            title={
+              <>
+                Gambar aslinya, <em>ditampilkan semua.</em>
+              </>
+            }
+            description="Foto pasar dan produk Harga Pasar, ilustrasi Saji, poster acara Ticketing, dan aset aplikasi lainnya semuanya diambil langsung dari repo GitHub. Pilih filter untuk melihat per proyek, atau klik gambar untuk memperbesar."
           />
-          <ol className="process-list">
-            {processSteps.map((step) => (
-              <li key={step.number}>
-                <span aria-hidden="true">{step.number}</span>
+          <VisualGallery />
+        </div>
+      </section>
+
+      <section className="section principles-section" aria-labelledby="prinsip-title">
+        <div className="shell principles-grid">
+          <div className="principles-intro">
+            <p className="eyebrow">03 — Cara kerja</p>
+            <h2 id="prinsip-title">
+              Rapi itu <em>bukan gaya.</em> Itu kebiasaan.
+            </h2>
+            <p>
+              Aku tidak memulai dari template. Aku memulai dari pertanyaan: masalah siapa, datanya
+              dari mana, dan siapa yang akan membuka hasilnya besok pagi.
+            </p>
+          </div>
+          <ol className="principles-list">
+            {principles.map((item) => (
+              <li key={item.number}>
+                <span aria-hidden="true">{item.number}</span>
                 <div>
-                  <h3>{step.title}</h3>
-                  <p>{step.body}</p>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
                 </div>
               </li>
             ))}
@@ -136,25 +178,48 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section stack-section" aria-labelledby="stack-title">
-        <div className="shell">
-          <SectionHeading
-            eyebrow="Alat kerja"
-            id="stack-title"
-            title={<>Yang benar-benar saya pakai.</>}
-            description="Bukan daftar untuk mengisi kuota. Ini alat yang muncul di repo-repo di halaman ini."
-          />
-          <div className="stack-grid">
-            {stackGroups.map((group) => (
-              <div className="stack-group" key={group.label}>
-                <h3>{group.label}</h3>
-                <ul>
-                  {group.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+      <section className="section about-section" id="tentang" aria-labelledby="tentang-title">
+        <div className="shell about-grid">
+          <div className="about-portrait">
+            <div className="about-photo">
+              <Image
+                src={profilePhoto}
+                alt={`Foto ${site.name} saat membangun proyek`}
+                fill
+                sizes="(max-width: 900px) 90vw, 32vw"
+                style={{ objectFit: "cover", objectPosition: "center 18%" }}
+              />
+            </div>
+            <p>“{site.motto}”</p>
+          </div>
+          <div className="about-content">
+            <SectionHeading
+              eyebrow="04 — Tentang aku"
+              id="tentang-title"
+              title={
+                <>
+                  Belajar lewat <em>pekerjaan yang nyata.</em>
+                </>
+              }
+            />
+            <p className="about-lead">
+              Aku {site.name}. Hari ini fokus membangun aplikasi web yang bisa dibuka publik,
+              dengan data yang jelas dan alur yang masuk akal. Proyek terakhirku, Harga Pasar,
+              berangkat dari kebutuhan warga Semarang yang ingin membandingkan harga bahan pokok.
+            </p>
+            <p className="about-lead">
+              Aku tidak mengejar jumlah proyek. Yang aku kejar adalah aplikasi yang bisa dipakai
+              orang lain, tautan live yang benar-benar berfungsi, dan keputusan yang bisa aku
+              jelaskan ketika ditanya HRD, tech lead, atau product.
+            </p>
+            <dl className="fact-list">
+              {facts.map((fact) => (
+                <div key={fact.label}>
+                  <dt>{fact.label}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </section>
@@ -162,10 +227,14 @@ export default function HomePage() {
       <section className="section archive-section" id="arsip" aria-labelledby="arsip-title">
         <div className="shell">
           <SectionHeading
-            eyebrow="Arsip & latihan"
+            eyebrow="05 — Arsip"
             id="arsip-title"
-            title={<>Lima proyek yang tetap saya simpan.</>}
-            description="Ada yang masih berupa latihan, ada yang belum punya domain produksi. Tetap saya tampilkan karena proses belajarnya tidak saya sembunyikan."
+            title={
+              <>
+                Latihan dan karya yang <em>tetap aku simpan.</em>
+              </>
+            }
+            description="Lima repo ini belum semuanya punya domain produksi. Tetap aku tampilkan karena proses belajarnya tidak aku buang."
           />
           <div className="archive-grid">
             {archiveProjects.map((project, index) => (
@@ -175,46 +244,22 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section about-section" aria-labelledby="tentang-title">
-        <div className="shell about-grid">
-          <SectionHeading
-            eyebrow="Tentang"
-            id="tentang-title"
-            title={<>Suka hal yang berguna, bukan yang cuma rapi.</>}
-          />
-          <div className="about-copy">
-            <p>
-              Saya belajar web dengan membangun aplikasi untuk kebutuhan di sekitar saya: resep yang
-              enak dipakai di dapur, harga bahan pokok di pasar Semarang, catatan keuangan, sampai
-              kasir untuk UMKM.
-            </p>
-            <p>
-              Saya tidak mengejar jumlah proyek. Yang saya kejar adalah aplikasi yang bisa dibuka orang
-              lain, datanya punya sumber, dan keputusannya bisa dijelaskan saat ditanya.
-            </p>
-            <div className="about-facts">
-              <span>Berbasis di {site.location}</span>
-              <span>Bahasa: Indonesia & English</span>
-              <span>Fokus: web, data, & produk</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="section contact-section" id="kontak" aria-labelledby="kontak-title">
         <div className="shell contact-card">
-          <div>
-            <p className="eyebrow">Kontak</p>
+          <div className="contact-copy">
+            <p className="eyebrow">06 — Kontak</p>
             <h2 id="kontak-title">
-              Kalau kamu butuh orang yang <em>menyelesaikan sampai live</em>, kita ngobrol.
+              Kalau butuh orang yang <em>menyelesaikan sampai live,</em> aku siap ngobrol.
             </h2>
-            <p>{site.availability}.</p>
+            <p>
+              {site.availability}. Kirim email atau buka GitHub untuk melihat kode langsung.
+            </p>
           </div>
           <div className="contact-actions">
-            <a className="button button-dark" href={`mailto:${site.email}`}>
+            <a className="button button-light" href={`mailto:${site.email}`}>
               Kirim email ↗
             </a>
-            <a className="button button-line" href={site.github} target="_blank" rel="noreferrer">
+            <a className="button button-ghost" href={site.github} target="_blank" rel="noreferrer">
               Lihat GitHub ↗
             </a>
             <CopyEmail />

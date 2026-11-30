@@ -12,7 +12,7 @@ export function LensToggle() {
   return (
     <div className="lens-wrap">
       <div className="lens-bar">
-        <span className="lens-label">Baca sebagai</span>
+        <span className="lens-label">Lihat dari sisi</span>
         <div className="lens-buttons" role="group" aria-label="Pilih sudut pandang">
           {lenses.map((lens) => (
             <button
