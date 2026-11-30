@@ -152,7 +152,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section principles-section" aria-labelledby="prinsip-title">
+      <section className="section principles-section" id="proses" aria-labelledby="prinsip-title">
         <div className="shell principles-grid">
           <div className="principles-intro">
             <p className="eyebrow">03 — Cara kerja</p>
