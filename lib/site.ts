@@ -6,7 +6,7 @@ export const site = {
   roleDetail: "Full-stack developer",
   location: "Pati, Jawa Tengah",
   base: "Semarang, Indonesia",
-  email: "gakroh297@gmail.com",
+  email: "muhammadkafabik25@gmail.com",
   github: "https://github.com/kenzobakpo123-cell",
   linkedin: "https://www.linkedin.com/in/muhammad-noer-kafabik-0a1130449",
   instagram: "https://www.instagram.com/kaffffffabik/",
