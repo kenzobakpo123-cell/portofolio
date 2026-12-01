@@ -14,7 +14,7 @@ export type MediaItem = {
 };
 
 export const profilePhoto = "/images/profile/foto-1-cutout.webp";
-export const profileSpotlight = "/images/profile/foto-1-spider.webp";
+export const profileSpotlight = "/images/profile/foto-1-reveal.webp";
 
 export const liveShots: Record<string, string> = {
   "harga-pasar": "/images/live/harga-pasar.webp",
