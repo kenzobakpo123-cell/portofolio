@@ -2464,6 +2464,17 @@ body:has([data-slot="elias"]) .board {
   animation: aurora 14s ease-in-out infinite alternate;
 }
 
+.panel::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, rgb(255 255 255 / 4%) 50%, transparent 62%);
+  transform: translateX(-110%);
+  animation: panel-sweep 16s ease-in-out infinite;
+}
+
 .eyebrow,
 .panel-title em,
 .contact-title em,
@@ -2472,6 +2483,21 @@ body:has([data-slot="elias"]) .board {
 .experience-cert-link {
   color: var(--slide-accent, var(--gold));
   transition: color 500ms ease;
+}
+
+.panel-title em,
+.contact-title em {
+  background: linear-gradient(
+    100deg,
+    var(--slide-accent, var(--gold)) 0%,
+    #5fd0e6 44%,
+    var(--slide-accent, var(--gold)) 100%
+  );
+  background-size: 220% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: accent-flow 7s linear infinite;
 }
 
 .cert-row:hover,
@@ -2768,8 +2794,22 @@ body:has([data-slot="elias"]) .board {
   85%, 100% { transform: translateX(100%); }
 }
 
+@keyframes panel-sweep {
+  0%, 18% { transform: translateX(-110%); opacity: 0; }
+  28% { opacity: 1; }
+  68%, 100% { transform: translateX(110%); opacity: 0; }
+}
+
+@keyframes accent-flow {
+  from { background-position: 0% 50%; }
+  to { background-position: 220% 50%; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .panel::before,
+  .panel::after,
+  .panel-title em,
+  .contact-title em,
   .chip-cloud span,
   .slide-auto::before,
   .live-slide-visual::before,

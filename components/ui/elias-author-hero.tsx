@@ -675,6 +675,10 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
 
   const wipeId = useId()
 
+  // The splash fits the real name instead of letting a long first name run off the viewBox.
+  const firstSize = 246
+  const lastSize = 196
+
   const open = useCallback(() => {
     if (openedRef.current) return
 
@@ -783,19 +787,51 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
 
           {/* Outlines come from the letters' silhouettes, so overlapping shapes inside a letter never show */}
           <g clipPath={`url(#${wipeId})`} filter='url(#ea-ink-outline)' textAnchor='middle'>
-            <text x={500} y={255} fontSize={300} letterSpacing='0.02em' fill='var(--color-ea-accent)'>
+            <text
+              x={500}
+              y={252}
+              fontSize={firstSize}
+              textLength={948}
+              lengthAdjust='spacingAndGlyphs'
+              letterSpacing='0.02em'
+              fill='var(--color-ea-accent)'
+            >
               {NAME.first.toUpperCase()}
             </text>
-            <text x={500} y={424} fontSize={196} letterSpacing='0.02em' fill='var(--color-ea-ink)'>
+            <text
+              x={500}
+              y={424}
+              fontSize={lastSize}
+              textLength={900}
+              lengthAdjust='spacingAndGlyphs'
+              letterSpacing='0.02em'
+              fill='var(--color-ea-ink)'
+            >
               {NAME.last.toUpperCase()}
             </text>
           </g>
 
           <g clipPath={`url(#${clipId})`} textAnchor='middle'>
-            <text x={500} y={255} fontSize={300} letterSpacing='0.02em' fill='var(--color-ea-accent)'>
+            <text
+              x={500}
+              y={252}
+              fontSize={firstSize}
+              textLength={948}
+              lengthAdjust='spacingAndGlyphs'
+              letterSpacing='0.02em'
+              fill='var(--color-ea-accent)'
+            >
               {NAME.first.toUpperCase()}
             </text>
-            <text x={500} y={424} fontSize={196} letterSpacing='0.02em' fill='var(--color-ea-ink)'>
+            <text
+              x={500}
+              y={424}
+              fontSize={lastSize}
+              textLength={900}
+              lengthAdjust='spacingAndGlyphs'
+              letterSpacing='0.02em'
+              fill='var(--color-ea-ink)'
+            >
               {NAME.last.toUpperCase()}
             </text>
           </g>
@@ -2310,13 +2346,13 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
  */
 
 .ea-name-first {
-  font-size: 27.4cqw;
+  font-size: 14.35cqw;
   margin-left: -0.039em;
 }
 
 .ea-name-last {
   align-self: flex-end;
-  font-size: 22.3cqw;
+  font-size: 21.4cqw;
   margin-right: -0.05em;
 }
 
@@ -2747,9 +2783,12 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     --ea-portrait-left: max(100cqw - 1070 * var(--ea-u), 221px);
     --ea-top: max(10 * var(--ea-u) + var(--ea-slack) * 0.15, 100cqh - var(--ea-portrait-max) - var(--ea-head));
     --ea-portrait-h: min(100cqh - var(--ea-top) - var(--ea-head), var(--ea-portrait-max));
-    /* The name's two lines: ELIAS's cap top, then MONROE's, then MONROE's baseline */
-    --ea-last-top: calc(var(--ea-top) + 242 * var(--ea-u));
-    --ea-last-base: calc(var(--ea-top) + 406 * var(--ea-u));
+    /* "Muhammad" is the long line, so its size follows the container instead of running past the right edge */
+    --ea-first-size: min(calc(302 * var(--ea-u)), 14.35cqw);
+    --ea-first-cap: calc(var(--ea-first-size) * 0.72);
+    /* The name's two lines: the first cap top, the first cap bottom, then the last baseline */
+    --ea-last-top: calc(var(--ea-top) + var(--ea-first-cap) + 20 * var(--ea-u));
+    --ea-last-base: calc(var(--ea-last-top) + 162 * var(--ea-u));
     position: absolute;
     inset: 0;
     display: block;
@@ -2824,7 +2863,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     top: calc(var(--ea-top) - 0.136em);
     left: -0.039em;
     margin: 0;
-    font-size: calc(302 * var(--ea-u));
+    font-size: var(--ea-first-size);
   }
 
   .ea-name-last {
@@ -3269,6 +3308,70 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 @media (prefers-reduced-motion: reduce) {
   .ea-nav-status-dot::after,
   .ea-letter-caret {
+    animation: none;
+  }
+}
+
+/* A little living light on the hero, kept subtle enough for a work portfolio */
+.ea-layer-base .ea-name-first {
+  filter: drop-shadow(0 0 16px rgb(202 186 80 / 18%));
+  animation: ea-name-glow 8s ease-in-out infinite alternate;
+}
+
+.ea-layer-base .ea-name-last {
+  filter: drop-shadow(0 0 15px rgb(95 208 230 / 11%));
+  animation: ea-name-glow-cool 9.5s ease-in-out infinite alternate;
+}
+
+.ea-portrait {
+  animation: ea-portrait-breathe 7s ease-in-out infinite alternate;
+}
+
+.ea-scan-portrait {
+  animation: ea-suit-pulse 5.5s ease-in-out infinite alternate;
+}
+
+@keyframes ea-name-glow {
+  from {
+    filter: drop-shadow(0 0 10px rgb(202 186 80 / 10%));
+  }
+  to {
+    filter: drop-shadow(0 0 28px rgb(202 186 80 / 28%));
+  }
+}
+
+@keyframes ea-name-glow-cool {
+  from {
+    filter: drop-shadow(0 0 10px rgb(95 208 230 / 7%));
+  }
+  to {
+    filter: drop-shadow(0 0 24px rgb(95 208 230 / 20%));
+  }
+}
+
+@keyframes ea-portrait-breathe {
+  from {
+    filter: drop-shadow(0 18px 34px rgb(0 0 0 / 45%)) brightness(1);
+  }
+  to {
+    filter: drop-shadow(0 24px 44px rgb(0 0 0 / 55%)) brightness(1.035);
+  }
+}
+
+@keyframes ea-suit-pulse {
+  from {
+    filter: contrast(1.08) saturate(1.04) drop-shadow(0 0 0 rgb(95 208 230 / 0%));
+  }
+  to {
+    filter: contrast(1.1) saturate(1.12) drop-shadow(0 0 16px rgb(95 208 230 / 22%));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ea-layer-base .ea-name-first,
+  .ea-layer-base .ea-name-last,
+  .ea-portrait,
+  .ea-scan-portrait {
     animation: none;
   }
 }
