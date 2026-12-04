@@ -1802,6 +1802,172 @@ body:has([data-slot="elias"]) .board {
   color: var(--gold);
 }
 
+/* Case pages carry the same editorial motion language as the home panels */
+
+.case-page .back-link,
+.case-hero .eyebrow,
+.case-hero h1,
+.case-hero-tagline,
+.case-hero-actions {
+  opacity: 0;
+  animation: case-rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.case-page .back-link { animation-delay: 0.04s; }
+.case-hero .eyebrow { animation-delay: 0.1s; }
+.case-hero h1 { animation-delay: 0.18s; }
+.case-hero-tagline { animation-delay: 0.28s; }
+.case-hero-actions { animation-delay: 0.38s; }
+
+.case-hero-visual {
+  animation: case-visual 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+}
+
+.case-metrics > div {
+  animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.case-metrics > div:nth-child(1) { animation-delay: 0.42s; }
+.case-metrics > div:nth-child(2) { animation-delay: 0.5s; }
+.case-metrics > div:nth-child(3) { animation-delay: 0.58s; }
+
+@keyframes case-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+    filter: blur(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes case-visual {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: scale(1.05);
+  }
+
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+
+.case-page .back-link,
+.case-nav a {
+  transition: color 240ms ease, transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.case-page .back-link:hover {
+  transform: translateX(4px);
+}
+
+.case-nav a:hover {
+  transform: translateY(-3px);
+}
+
+.case-gallery figure > div {
+  transition: border-color 300ms ease, box-shadow 420ms ease;
+}
+
+.case-gallery figure > div img {
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1), filter 500ms ease;
+}
+
+.case-gallery figure:hover > div {
+  border-color: color-mix(in srgb, var(--accent, var(--gold)) 60%, transparent);
+  box-shadow: 0 24px 50px -34px color-mix(in srgb, var(--accent, var(--gold)) 70%, black);
+}
+
+.case-gallery figure:hover > div img {
+  transform: scale(1.06);
+  filter: saturate(1.12);
+}
+
+.case-lens-grid > div {
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), border-color 320ms ease, box-shadow 320ms ease;
+}
+
+.case-lens-grid > div:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--accent, var(--gold)) 55%, transparent);
+  box-shadow: 0 26px 56px -38px color-mix(in srgb, var(--accent, var(--gold)) 72%, black);
+}
+
+.stack-chips span {
+  transition: transform 240ms ease, border-color 240ms ease, color 240ms ease;
+}
+
+.stack-chips span:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent, var(--gold));
+  color: var(--accent, var(--gold));
+}
+
+/* Below-the-fold case sections reveal as they enter, where the browser supports scroll timelines */
+@supports (animation-timeline: view()) {
+  .case-lead,
+  .case-block,
+  .case-gallery,
+  .case-lenses,
+  .case-stack,
+  .case-nav {
+    animation: case-view linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 80%;
+  }
+}
+
+@keyframes case-view {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+    filter: blur(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-page .back-link,
+  .case-hero .eyebrow,
+  .case-hero h1,
+  .case-hero-tagline,
+  .case-hero-actions,
+  .case-hero-visual,
+  .case-metrics > div,
+  .case-lead,
+  .case-block,
+  .case-gallery,
+  .case-lenses,
+  .case-stack,
+  .case-nav {
+    opacity: 1 !important;
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+
+  .case-page .back-link:hover,
+  .case-nav a:hover,
+  .case-gallery figure:hover > div img,
+  .case-lens-grid > div:hover,
+  .stack-chips span:hover {
+    transform: none !important;
+  }
+}
+
 /* States */
 
 .state-page,
