@@ -1,132 +1,323 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
-import { BoardSlides } from "@/components/board-slides";
+import type { CSSProperties, ReactNode } from "react";
 import { CopyEmail } from "@/components/copy-email";
 import { KafaAuthorHero } from "@/components/kafa-author-hero";
-import { LiveProjectSlides } from "@/components/live-project-slides";
+import { ProjectRail } from "@/components/project-rail";
+import { RevealObserver } from "@/components/reveal-observer";
 import { SocialRow } from "@/components/social-row";
+import { liveShots, profilePhoto } from "@/lib/media";
 import { certifications, internships, schools, skills, socials } from "@/lib/profile";
-import { projects } from "@/lib/projects";
+import { featuredProjects, projects, totalLiveProjects, type Project } from "@/lib/projects";
 import { site } from "@/lib/site";
 
 const technologies = Array.from(new Set(projects.flatMap((project) => project.stack))).slice(0, 10);
 
-function Panel({
-  id,
-  size = "",
-  className = "",
-  children,
-}: {
-  id?: string;
-  size?: string;
-  className?: string;
-  children: ReactNode;
-}) {
-  return (
-    <section id={id} className={`panel ${size} ${className}`.trim()}>
-      {children}
-    </section>
-  );
-}
-
-function Heading({
+function SectionHead({
+  index,
   eyebrow,
   title,
   description,
 }: {
+  index: string;
   eyebrow: string;
   title: ReactNode;
   description?: string;
 }) {
   return (
-    <div className="panel-heading">
-      <p className="eyebrow">{eyebrow}</p>
-      <h2 className="panel-title">{title}</h2>
-      {description ? <p className="panel-lead">{description}</p> : null}
-    </div>
+    <header className="pro-head" data-reveal>
+      <p className="eyebrow">
+        <span className="pro-index">{index}</span>
+        {eyebrow}
+      </p>
+      <h2 className="pro-title">{title}</h2>
+      {description ? <p className="pro-lead">{description}</p> : null}
+    </header>
+  );
+}
+
+function LiveAppCard({ project, index }: { project: Project; index: number }) {
+  const shot = liveShots[project.slug];
+  const host = project.live ? new URL(project.live).host : "";
+
+  return (
+    <a
+      className="bento-app"
+      href={project.live}
+      target="_blank"
+      rel="noreferrer"
+      style={{ "--app-accent": project.accent } as CSSProperties}
+    >
+      <span className="bento-app-window">
+        <span className="bento-app-bar" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+          <span>{host}</span>
+        </span>
+        <span className="bento-app-shot">
+          {shot ? (
+            <Image
+              src={shot}
+              alt={`Tampilan halaman depan ${project.name}`}
+              fill
+              sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 32vw"
+            />
+          ) : null}
+        </span>
+      </span>
+
+      <span className="bento-app-meta">
+        <span className="bento-app-num">{String(index + 1).padStart(2, "0")}</span>
+        <span className="bento-app-name">
+          <strong>{project.name}</strong>
+          <small>{project.category}</small>
+        </span>
+        <span className="bento-app-open" aria-hidden="true">
+          ↗
+        </span>
+      </span>
+    </a>
   );
 }
 
 export default function HomePage() {
   return (
-    <BoardSlides>
-      <Panel id="beranda" className="hero-panel">
-        <KafaAuthorHero />
-      </Panel>
+    <div className="pro-page">
+      <RevealObserver />
 
-      <Panel id="tentang" size="panel-wide">
-        <div className="panel-inner wide">
-          <Heading
-            eyebrow="01 — Tentang"
-            title={<>Halo, aku <em>Kafa.</em></>}
+      <div id="beranda" className="pro-hero-wrap">
+        <KafaAuthorHero />
+      </div>
+
+      <section
+        id="bukti"
+        className="pro-section pro-proof"
+        aria-labelledby="proof-title"
+        style={{ "--section-accent": "#caba50" } as CSSProperties}
+      >
+        <div className="shell">
+          <header className="pro-head" data-reveal>
+            <p className="eyebrow">
+              <span className="pro-index">00</span>
+              Bukti cepat
+            </p>
+            <h2 className="pro-title" id="proof-title">
+              Empat aplikasi yang <em>bisa langsung dicoba.</em>
+            </h2>
+            <p className="pro-lead">
+              Ini yang paling cepat dinilai: buka satu aplikasi, lihat alurnya, lalu cek kodenya. Semuanya masih live.
+            </p>
+          </header>
+
+          <div className="bento">
+            <div className="bento-apps" data-reveal style={{ "--reveal-delay": "0.08s" } as CSSProperties}>
+              {featuredProjects.map((project, index) => (
+                <LiveAppCard key={project.slug} project={project} index={index} />
+              ))}
+            </div>
+
+            <aside className="bento-aside" aria-label="Ringkasan cepat" data-reveal style={{ "--reveal-delay": "0.18s" } as CSSProperties}>
+              <article className="bento-card bento-status">
+                <p className="mono-label">Status</p>
+                <p className="bento-status-line">
+                  <span className="bento-dot" aria-hidden="true" />
+                  Terbuka untuk magang
+                </p>
+                <p className="bento-status-copy">
+                  Web development atau IT support. Aku siap belajar, ikut kerja tim, dan bantu sampai pekerjaannya jalan.
+                </p>
+                <a className="bento-link" href="#kontak">
+                  Kenalan dulu →
+                </a>
+              </article>
+
+              <article className="bento-card bento-stats" aria-label="Angka singkat">
+                <div>
+                  <strong>{String(projects.length).padStart(2, "0")}</strong>
+                  <small>repo GitHub</small>
+                </div>
+                <div>
+                  <strong>{String(totalLiveProjects).padStart(2, "0")}</strong>
+                  <small>aplikasi live</small>
+                </div>
+                <div>
+                  <strong>{String(certifications.length).padStart(2, "0")}</strong>
+                  <small>sertifikat</small>
+                </div>
+              </article>
+
+              <article className="bento-card bento-note">
+                <p className="mono-label">Sekilas</p>
+                <p>
+                  Mahasiswa Teknik Informatika UDINUS. Sudah magang di Akademi Kepolisian dan pernah praktik kerja di
+                  bengkel. Terbiasa beresin masalah dari sisi teknis maupun pengguna.
+                </p>
+                <a className="bento-link" href="#tentang">
+                  Baca tentang →
+                </a>
+              </article>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="tentang"
+        className="pro-section pro-about"
+        aria-labelledby="about-title"
+        style={{ "--section-accent": "#5fd0e6" } as CSSProperties}
+      >
+        <div className="shell">
+          <SectionHead
+            index="01"
+            eyebrow="Tentang"
+            title={
+              <>
+                Halo, aku <em>Kafa.</em>
+              </>
+            }
             description="Aku web developer dan IT support. Aku bikin aplikasi, beresin masalah, dan nulis catatan biar gampang dipakai ulang."
           />
 
-          <div className="about-grid about-grid-simple">
-            <article className="about-block">
-              <h3>Pendidikan</h3>
-              {schools.map((school) => (
-                <div className="about-education" key={school.name}>
-                  <span className="institution-mark">
-                    {school.logo ? (
-                      <Image src={school.logo} alt="" fill sizes="48px" style={{ objectFit: "contain" }} unoptimized />
-                    ) : (
-                      school.mark
-                    )}
-                  </span>
-                  <div>
-                    <strong>{school.name}</strong>
-                    <p>{school.detail}</p>
-                    <small>{school.period}</small>
-                  </div>
-                </div>
-              ))}
-              <p className="about-note">Cari magang web development atau IT support. Kalau ada project menarik, aku siap ikut.</p>
-            </article>
-
-            <article className="about-block">
-              <h3>Keahlian</h3>
-              <ul className="about-bullets">
-                {skills.slice(0, 6).map((skill) => (
-                  <li key={skill.name}>{skill.name}</li>
-                ))}
-              </ul>
-              <div className="chip-cloud chip-cloud-plain">
-                {technologies.map((technology) => (
-                  <span key={technology}>{technology}</span>
-                ))}
+          <div className="about-layout">
+            <aside
+              className="about-portrait"
+              aria-label="Foto profil"
+              data-reveal
+              style={{ "--reveal-delay": "0.06s" } as CSSProperties}
+            >
+              <div className="about-portrait-frame">
+                <span className="about-portrait-glow" aria-hidden="true" />
+                <Image
+                  src={profilePhoto}
+                  alt={`Foto ${site.name}`}
+                  fill
+                  sizes="(max-width: 900px) 80vw, 420px"
+                  style={{ objectFit: "contain", objectPosition: "bottom center" }}
+                />
+                <span className="about-portrait-tag">
+                  <i aria-hidden="true" /> Open to internship
+                </span>
               </div>
-            </article>
+              <p className="about-portrait-note">{site.base} · Siap belajar dan kerja tim.</p>
 
-            <article className="about-block certificate-list">
-              <h3>Sertifikat · {certifications.length}</h3>
-              {certifications.map((certificate) => (
-                <a
-                  className="cert-row"
-                  key={certificate.title}
-                  href={certificate.image}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <strong>{certificate.title}</strong>
-                  <small>{certificate.issuer}</small>
-                  <span>↗</span>
-                </a>
-              ))}
-            </article>
+              <blockquote className="about-quote">
+                <span aria-hidden="true">“</span>
+                {site.motto}
+              </blockquote>
+            </aside>
+
+            <div className="about-body" data-reveal style={{ "--reveal-delay": "0.14s" } as CSSProperties}>
+              <p className="about-lead">
+                Aku <strong>Muhammad Noer Kafabik</strong>, web developer dan IT support dari Semarang. Aku suka bikin
+                aplikasi yang langsung bisa dipakai: empat di antaranya masih live dan bisa kamu coba.
+              </p>
+              <p className="about-lead about-lead-small">
+                Selain ngoding, aku terbiasa beresin perangkat, jaringan, dan bantu pengguna yang lagi kesulitan. Buatku,
+                kerja rapi itu bukan cuma soal kode, tapi juga soal orang yang memakainya.
+              </p>
+
+              <div className="about-facts">
+                <div>
+                  <span className="mono-label">Lokasi</span>
+                  <strong>Semarang</strong>
+                  <small>Jawa Tengah</small>
+                </div>
+                <div>
+                  <span className="mono-label">Fokus</span>
+                  <strong>Web & IT</strong>
+                  <small>Next.js · Flask · support</small>
+                </div>
+                <div>
+                  <span className="mono-label">Sekarang</span>
+                  <strong>Cari magang</strong>
+                  <small>Web dev / IT support</small>
+                </div>
+              </div>
+
+              <div className="about-stack">
+                <p className="mono-label">Teknologi yang sering kupakai</p>
+                <div className="chip-cloud chip-cloud-plain">
+                  {technologies.map((technology) => (
+                    <span key={technology}>{technology}</span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="about-cards">
+                <article className="about-block">
+                  <h3>Pendidikan</h3>
+                  {schools.map((school) => (
+                    <div className="about-education" key={school.name}>
+                      <span className="institution-mark">
+                        {school.logo ? (
+                          <Image src={school.logo} alt="" fill sizes="48px" style={{ objectFit: "contain" }} unoptimized />
+                        ) : (
+                          school.mark
+                        )}
+                      </span>
+                      <div>
+                        <strong>{school.name}</strong>
+                        <p>{school.detail}</p>
+                        <small>{school.period}</small>
+                      </div>
+                    </div>
+                  ))}
+                  <p className="about-note">Cari magang web development atau IT support. Kalau ada project menarik, aku siap ikut.</p>
+                </article>
+
+                <article className="about-block">
+                  <h3>Keahlian</h3>
+                  <ul className="about-bullets">
+                    {skills.slice(0, 6).map((skill) => (
+                      <li key={skill.name}>{skill.name}</li>
+                    ))}
+                  </ul>
+                </article>
+              </div>
+
+              <article className="about-block certificate-panel">
+                <h3>Sertifikat · {certifications.length}</h3>
+                <div className="certificate-grid">
+                  {certifications.map((certificate) => (
+                    <a
+                      className="cert-row"
+                      key={certificate.title}
+                      href={certificate.image}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <strong>{certificate.title}</strong>
+                      <small>{certificate.issuer}</small>
+                      <span>↗</span>
+                    </a>
+                  ))}
+                </div>
+              </article>
+            </div>
           </div>
         </div>
-      </Panel>
+      </section>
 
-      <Panel id="pengalaman" size="panel-wide">
-        <div className="panel-inner wide">
-          <Heading
-            eyebrow="02 — Pengalaman"
-            title={<>Dua pengalaman <em>magang.</em></>}
-            description="Dua magang, dua situasi beda. Sertifikatnya bisa dibuka kok."
-          />
+      <section
+        id="pengalaman"
+        className="pro-section pro-experience"
+        aria-labelledby="experience-title"
+        style={{ "--section-accent": "#7bd88f" } as CSSProperties}
+      >
+        <div className="shell">
+          <header className="pro-head" data-reveal>
+            <p className="eyebrow">
+              <span className="pro-index">02</span>
+              Pengalaman
+            </p>
+            <h2 className="pro-title" id="experience-title">
+              Dua pengalaman <em>magang.</em>
+            </h2>
+            <p className="pro-lead">Dua magang, dua situasi beda. Sertifikatnya bisa dibuka kok.</p>
+          </header>
 
-          <div className="experience-grid experience-grid-simple">
+          <div className="experience-grid experience-grid-simple" data-reveal style={{ "--reveal-delay": "0.1s" } as CSSProperties}>
             {internships.map((item, index) => (
               <article className="experience-card" key={item.place}>
                 <div className="experience-top">
@@ -159,28 +350,60 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-      </Panel>
+      </section>
 
-      <Panel id="kerja" size="panel-xwide">
-        <div className="panel-inner extra-wide">
-          <Heading
-            eyebrow="03 — Karya"
-            title={<>Empat aplikasi yang <em>bisa dibuka.</em></>}
-            description="Empat aplikasi yang masih live. Slide-nya jalan sendiri, tapi bisa juga dipilih manual."
-          />
-          <LiveProjectSlides />
+      <section
+        id="kerja"
+        className="pro-section pro-work"
+        aria-labelledby="work-title"
+        style={{ "--section-accent": "#b39cff" } as CSSProperties}
+      >
+        <div className="shell">
+          <header className="pro-head" data-reveal>
+            <p className="eyebrow">
+              <span className="pro-index">03</span>
+              Karya
+            </p>
+            <h2 className="pro-title" id="work-title">
+              Sembilan repo, empat <em>bisa dibuka.</em>
+            </h2>
+            <p className="pro-lead">
+              Slide-nya jalan sendiri, tapi bisa juga digeser manual. Empat aplikasi live pakai screenshot asli; sisanya
+              catatan kerja di GitHub.
+            </p>
+          </header>
+
+          <div data-reveal style={{ "--reveal-delay": "0.1s" } as CSSProperties}>
+            <ProjectRail />
+          </div>
         </div>
-      </Panel>
+      </section>
 
-      <Panel id="arsip" size="panel-wide">
-        <div className="panel-inner wide">
-          <Heading
-            eyebrow="04 — Arsip"
-            title={<>Sembilan repo <em>GitHub.</em></>}
-            description="Empat di antaranya bisa dibuka langsung. Sisanya tetap kusimpan sebagai catatan kerja."
-          />
+      <section
+        id="arsip"
+        className="pro-section pro-archive"
+        aria-labelledby="archive-title"
+        style={{ "--section-accent": "#ff9f80" } as CSSProperties}
+      >
+        <div className="shell">
+          <header className="pro-head" data-reveal>
+            <p className="eyebrow">
+              <span className="pro-index">04</span>
+              Arsip
+            </p>
+            <h2 className="pro-title" id="archive-title">
+              Semua repo <em>GitHub.</em>
+            </h2>
+            <p className="pro-lead">Empat di antaranya bisa dibuka langsung. Sisanya tetap kusimpan sebagai catatan kerja.</p>
+          </header>
 
-          <div className="project-index" role="table" aria-label="Daftar proyek">
+          <div
+            className="project-index"
+            role="table"
+            aria-label="Daftar proyek"
+            data-reveal
+            style={{ "--reveal-delay": "0.1s" } as CSSProperties}
+          >
             <div className="project-index-head" role="row">
               <span>#</span>
               <span>Proyek</span>
@@ -205,33 +428,52 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-      </Panel>
+      </section>
 
-      <Panel id="kontak">
-        <div className="panel-inner contact-inner">
-          <div className="contact-main">
-            <p className="eyebrow">05 — Kontak</p>
-            <h2 className="contact-title">
-              Mau kerja <em>bareng?</em>
-            </h2>
-            <p className="contact-lead">
-              Cari magang web development atau IT support. Kirim email aja, atau lewat LinkedIn dan GitHub.
-            </p>
-            <SocialRow />
-          </div>
+      <section
+        id="kontak"
+        className="pro-section pro-contact"
+        aria-labelledby="contact-title"
+        style={{ "--section-accent": "#caba50" } as CSSProperties}
+      >
+        <div className="shell">
+          <div className="contact-inner pro-contact-inner">
+            <div className="contact-main" data-reveal>
+              <p className="eyebrow">
+                <span className="pro-index">05</span>
+                Kontak
+              </p>
+              <h2 className="contact-title" id="contact-title">
+                Mau kerja <em>bareng?</em>
+              </h2>
+              <p className="contact-lead">
+                Cari magang web development atau IT support. Kirim email aja, atau lewat LinkedIn dan GitHub.
+              </p>
+              <SocialRow />
+            </div>
 
-          <div className="contact-info">
-            <p className="mono-label">Kontak</p>
-            <a className="contact-line" href={`mailto:${site.email}`}>{site.email} ↗</a>
-            {socials.map((item) => (
-              <a className="contact-line" key={item.kind} href={item.href} target="_blank" rel="noreferrer">
-                {item.label} — {item.handle} ↗
+            <div className="contact-info" data-reveal style={{ "--reveal-delay": "0.12s" } as CSSProperties}>
+              <p className="mono-label">Kontak</p>
+              <a className="contact-line" href={`mailto:${site.email}`}>
+                {site.email} ↗
               </a>
-            ))}
-            <CopyEmail />
+              {socials.map((item) => (
+                <a className="contact-line" key={item.kind} href={item.href} target="_blank" rel="noreferrer">
+                  {item.label} — {item.handle} ↗
+                </a>
+              ))}
+              <CopyEmail />
+            </div>
           </div>
+
+          <footer className="pro-footer">
+            <span>
+              © {new Date().getFullYear()} {site.shortName} · Dibuat dengan rasa ingin tahu.
+            </span>
+            <a href="#beranda">Kembali ke atas ↑</a>
+          </footer>
         </div>
-      </Panel>
-    </BoardSlides>
+      </section>
+    </div>
   );
 }
