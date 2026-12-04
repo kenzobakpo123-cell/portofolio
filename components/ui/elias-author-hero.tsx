@@ -607,6 +607,21 @@ const InkCursor = () => {
 
   return (
     <div ref={rootRef} aria-hidden className='pointer-events-none absolute inset-0 z-[60] overflow-hidden'>
+      <m.div
+        className='absolute top-0 left-0 rounded-full'
+        style={{
+          x: trailX,
+          y: trailY,
+          opacity: visible,
+          width: ring * 1.9,
+          height: ring * 1.9,
+          marginLeft: -(ring * 1.9) / 2,
+          marginTop: -(ring * 1.9) / 2,
+          background: 'radial-gradient(circle, rgb(202 186 80 / 18%) 0%, rgb(95 208 230 / 10%) 42%, transparent 72%)',
+          filter: 'blur(8px)',
+        }}
+      />
+
       {/* The ring and the disc share the trailing position; only one is ever open */}
       <m.div className='absolute top-0 left-0' style={{ x: trailX, y: trailY, opacity: visible }}>
         <m.div
@@ -1626,6 +1641,9 @@ const DEPTH_SPRING = { stiffness: 50, damping: 18, mass: 0.9 }
 // Quick but soft, so the spotlight glides with the cursor rather than snapping to it
 const SPOT_SPRING = { stiffness: 380, damping: 36, mass: 0.6 }
 
+// Slower than the spotlight, so the soft glow trails behind it like light through ink
+const GLOW_SPRING = { stiffness: 90, damping: 24, mass: 0.8 }
+
 /**
  * Painted back to front: the giant name, the book and the letter to tomorrow, then the portrait. With a mouse, the portrait and
  * the name drift apart for depth, and an ink spotlight follows the cursor: inside it the name and portrait are
@@ -1669,9 +1687,13 @@ const HeroSection = () => {
   const spotRadius = useMotionValue(0)
   const spotCentreX = useSpring(spotX, SPOT_SPRING)
   const spotCentreY = useSpring(spotY, SPOT_SPRING)
+  const glowCentreX = useSpring(spotX, GLOW_SPRING)
+  const glowCentreY = useSpring(spotY, GLOW_SPRING)
   const spotXVar = useMotionTemplate`${spotCentreX}px`
   const spotYVar = useMotionTemplate`${spotCentreY}px`
   const spotRadiusVar = useMotionTemplate`${spotRadius}px`
+  const glowXVar = useMotionTemplate`${glowCentreX}px`
+  const glowYVar = useMotionTemplate`${glowCentreY}px`
 
   // Vars
   const { delays, spotlight } = MOTION
@@ -1685,7 +1707,13 @@ const HeroSection = () => {
   const cursorActive = finePointer && !prefersReduced
 
   // CSS variables the layer masks read; Motion writes them without re-rendering, though its types omit them
-  const spotStyle = { '--ea-spot-x': spotXVar, '--ea-spot-y': spotYVar, '--ea-spot-r': spotRadiusVar } as MotionStyle
+  const spotStyle = {
+    '--ea-spot-x': spotXVar,
+    '--ea-spot-y': spotYVar,
+    '--ea-spot-r': spotRadiusVar,
+    '--ea-glow-x': glowXVar,
+    '--ea-glow-y': glowYVar,
+  } as MotionStyle
 
   useEffect(() => {
     if (!started) return
@@ -1740,6 +1768,8 @@ const HeroSection = () => {
       if (spotRadius.get() < 1) {
         spotCentreX.jump(x)
         spotCentreY.jump(y)
+        glowCentreX.jump(x)
+        glowCentreY.jump(y)
       }
 
       animate(spotRadius, spotlight.radius, { duration: 0.6, ease: EASE })
@@ -1837,6 +1867,13 @@ const HeroSection = () => {
                   />
                 </div>
               )}
+
+              {spotActive && (
+                <div aria-hidden className='ea-spot-glow'>
+                  <span className='ea-spot-glow-core' />
+                  <span className='ea-spot-glow-ring' />
+                </div>
+              )}
             </div>
 
             <AuthorIntro />
@@ -1845,6 +1882,25 @@ const HeroSection = () => {
               {BOOKS.length > 0 && <FeaturedBook />}
             </OnScreenContext.Provider>
             <SocialLinks />
+
+            <m.a
+              href="#tentang"
+              className="ea-scroll-cue"
+              initial={{ opacity: 0, y: 16 }}
+              animate={started ? { opacity: 1, y: 0 } : undefined}
+              transition={reveal(reduceMotion, delays.portrait + 0.45, 0.8)}
+              onClick={(event) => {
+                const target = document.getElementById('tentang')
+                if (!target) return
+                event.preventDefault()
+                target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', inline: 'start', block: 'nearest' })
+              }}
+            >
+              <span className="ea-scroll-cue-line" aria-hidden="true">
+                <span />
+              </span>
+              <span className="ea-scroll-cue-label">Geser lihat karya</span>
+            </m.a>
           </m.div>
         </div>
       </IntroContext.Provider>
@@ -2840,6 +2896,92 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     -webkit-mask-image: var(--ea-spot);
   }
 
+  /* A quiet invitation on the right edge; the line draws itself then releases */
+  .ea-scroll-cue {
+    position: absolute;
+    z-index: 5;
+    right: 2.6%;
+    bottom: 3.2%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-ea-muted);
+    font-family: var(--font-ea-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.35s ease;
+  }
+
+  .ea-scroll-cue:hover {
+    color: var(--color-ea-accent);
+  }
+
+  .ea-scroll-cue-line {
+    display: block;
+    width: 58px;
+    height: 1px;
+    overflow: hidden;
+    background: rgb(202 186 80 / 22%);
+  }
+
+  .ea-scroll-cue-line span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, var(--color-ea-accent), transparent);
+    transform: translateX(-100%);
+    animation: ea-cue-line 2.8s ease-in-out infinite;
+  }
+
+  .ea-scroll-cue-label {
+    white-space: nowrap;
+  }
+
+  @keyframes ea-cue-line {
+    0% { transform: translateX(-100%); }
+    55%, 100% { transform: translateX(100%); }
+  }
+
+  /* A slow halo behind the crisp spotlight gives the cursor a soft, printable bloom */
+  .ea-spot-glow {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .ea-spot-glow-core,
+  .ea-spot-glow-ring {
+    position: absolute;
+    left: var(--ea-glow-x, -999px);
+    top: var(--ea-glow-y, -999px);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .ea-spot-glow-core {
+    width: calc(var(--ea-spot-r, 0px) * 2.35);
+    height: calc(var(--ea-spot-r, 0px) * 2.35);
+    background: radial-gradient(circle, rgb(95 208 230 / 14%) 0%, rgb(202 186 80 / 7%) 46%, transparent 72%);
+    filter: blur(14px);
+    animation: ea-glow-breathe 4.5s ease-in-out infinite alternate;
+  }
+
+  .ea-spot-glow-ring {
+    width: calc(var(--ea-spot-r, 0px) * 2.06);
+    height: calc(var(--ea-spot-r, 0px) * 2.06);
+    border: 1px solid rgb(202 186 80 / 22%);
+    box-shadow: 0 0 24px rgb(95 208 230 / 10%), inset 0 0 22px rgb(202 186 80 / 6%);
+  }
+
+  @keyframes ea-glow-breathe {
+    from { opacity: 0.72; transform: translate(-50%, -50%) scale(0.96); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+  }
+
   /* At a line height of 1 the capitals sit 0.124em below the box top and end 0.124em above its bottom */
   .ea-name {
     --ea-mask-top: 0.115em;
@@ -3371,8 +3513,15 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   .ea-layer-base .ea-name-first,
   .ea-layer-base .ea-name-last,
   .ea-portrait,
-  .ea-scan-portrait {
+  .ea-scan-portrait,
+  .ea-spot-glow-core,
+  .ea-scroll-cue-line span {
     animation: none;
+  }
+
+  .ea-spot-glow-core,
+  .ea-spot-glow-ring {
+    display: none;
   }
 }
 
