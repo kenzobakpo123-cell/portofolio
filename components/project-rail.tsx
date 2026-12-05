@@ -72,6 +72,20 @@ export function ProjectRail() {
     };
   }, []);
 
+  // Scales each card by its distance from the active slide so the rail reads like a filmstrip
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const cards = Array.from(track.querySelectorAll<HTMLElement>(":scope > .rail-card"));
+    cards.forEach((card, cardIndex) => {
+      const distance = Math.abs(cardIndex - index);
+      const focus = distance === 0 ? 1 : distance === 1 ? 0.72 : 0.45;
+      card.style.setProperty("--focus", focus.toFixed(3));
+    });
+  }, [index]);
+
   // Only advances while the rail is actually on screen, and never under reduced motion
   useEffect(() => {
     const track = trackRef.current;
@@ -95,7 +109,7 @@ export function ProjectRail() {
   }, [goTo, inView, index, paused]);
 
   return (
-    <div className={`pro-rail${paused ? " is-paused" : ""}`}>
+    <div className={`pro-rail${paused || !inView ? " is-paused" : ""}`}>
       <div
         ref={trackRef}
         className="pro-rail-track"
@@ -124,6 +138,7 @@ export function ProjectRail() {
             <article
               className="rail-card"
               key={project.slug}
+              data-spot
               style={{ "--rail-accent": project.accent } as CSSProperties}
             >
               <div className="rail-card-top">

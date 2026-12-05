@@ -2,8 +2,8 @@ import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { CopyEmail } from "@/components/copy-email";
 import { KafaAuthorHero } from "@/components/kafa-author-hero";
+import { PageMotion } from "@/components/page-motion";
 import { ProjectRail } from "@/components/project-rail";
-import { RevealObserver } from "@/components/reveal-observer";
 import { SocialRow } from "@/components/social-row";
 import { liveShots, profilePhoto } from "@/lib/media";
 import { certifications, internships, schools, skills, socials } from "@/lib/profile";
@@ -11,6 +11,15 @@ import { featuredProjects, projects, totalLiveProjects, type Project } from "@/l
 import { site } from "@/lib/site";
 
 const technologies = Array.from(new Set(projects.flatMap((project) => project.stack))).slice(0, 10);
+
+const marqueeItems = [
+  "Web development",
+  "IT support",
+  "Next.js",
+  "Flask",
+  "Semarang",
+  "Terbuka untuk magang",
+];
 
 function SectionHead({
   index,
@@ -29,7 +38,9 @@ function SectionHead({
         <span className="pro-index">{index}</span>
         {eyebrow}
       </p>
-      <h2 className="pro-title">{title}</h2>
+      <h2 className="pro-title" data-split>
+        {title}
+      </h2>
       {description ? <p className="pro-lead">{description}</p> : null}
     </header>
   );
@@ -45,7 +56,14 @@ function LiveAppCard({ project, index }: { project: Project; index: number }) {
       href={project.live}
       target="_blank"
       rel="noreferrer"
-      style={{ "--app-accent": project.accent } as CSSProperties}
+      data-reveal
+      data-spot
+      style={
+        {
+          "--app-accent": project.accent,
+          "--reveal-delay": `${index * 0.09}s`,
+        } as CSSProperties
+      }
     >
       <span className="bento-app-window">
         <span className="bento-app-bar" aria-hidden="true">
@@ -83,7 +101,7 @@ function LiveAppCard({ project, index }: { project: Project; index: number }) {
 export default function HomePage() {
   return (
     <div className="pro-page">
-      <RevealObserver />
+      <PageMotion />
 
       <div id="beranda" className="pro-hero-wrap">
         <KafaAuthorHero />
@@ -101,7 +119,7 @@ export default function HomePage() {
               <span className="pro-index">00</span>
               Bukti cepat
             </p>
-            <h2 className="pro-title" id="proof-title">
+            <h2 className="pro-title" id="proof-title" data-split>
               Empat aplikasi yang <em>bisa langsung dicoba.</em>
             </h2>
             <p className="pro-lead">
@@ -110,7 +128,7 @@ export default function HomePage() {
           </header>
 
           <div className="bento">
-            <div className="bento-apps" data-reveal style={{ "--reveal-delay": "0.08s" } as CSSProperties}>
+            <div className="bento-apps">
               {featuredProjects.map((project, index) => (
                 <LiveAppCard key={project.slug} project={project} index={index} />
               ))}
@@ -133,15 +151,21 @@ export default function HomePage() {
 
               <article className="bento-card bento-stats" aria-label="Angka singkat">
                 <div>
-                  <strong>{String(projects.length).padStart(2, "0")}</strong>
+                  <strong data-count={projects.length} data-count-pad="2">
+                    {String(projects.length).padStart(2, "0")}
+                  </strong>
                   <small>repo GitHub</small>
                 </div>
                 <div>
-                  <strong>{String(totalLiveProjects).padStart(2, "0")}</strong>
+                  <strong data-count={totalLiveProjects} data-count-pad="2">
+                    {String(totalLiveProjects).padStart(2, "0")}
+                  </strong>
                   <small>aplikasi live</small>
                 </div>
                 <div>
-                  <strong>{String(certifications.length).padStart(2, "0")}</strong>
+                  <strong data-count={certifications.length} data-count-pad="2">
+                    {String(certifications.length).padStart(2, "0")}
+                  </strong>
                   <small>sertifikat</small>
                 </div>
               </article>
@@ -279,13 +303,14 @@ export default function HomePage() {
               <article className="about-block certificate-panel">
                 <h3>Sertifikat · {certifications.length}</h3>
                 <div className="certificate-grid">
-                  {certifications.map((certificate) => (
+                  {certifications.map((certificate, index) => (
                     <a
                       className="cert-row"
                       key={certificate.title}
                       href={certificate.image}
                       target="_blank"
                       rel="noreferrer"
+                      style={{ "--row": index } as CSSProperties}
                     >
                       <strong>{certificate.title}</strong>
                       <small>{certificate.issuer}</small>
@@ -311,15 +336,20 @@ export default function HomePage() {
               <span className="pro-index">02</span>
               Pengalaman
             </p>
-            <h2 className="pro-title" id="experience-title">
+            <h2 className="pro-title" id="experience-title" data-split>
               Dua pengalaman <em>magang.</em>
             </h2>
             <p className="pro-lead">Dua magang, dua situasi beda. Sertifikatnya bisa dibuka kok.</p>
           </header>
 
-          <div className="experience-grid experience-grid-simple" data-reveal style={{ "--reveal-delay": "0.1s" } as CSSProperties}>
+          <div className="experience-grid experience-grid-simple">
             {internships.map((item, index) => (
-              <article className="experience-card" key={item.place}>
+              <article
+                className="experience-card"
+                key={item.place}
+                data-reveal
+                style={{ "--reveal-delay": `${index * 0.11}s` } as CSSProperties}
+              >
                 <div className="experience-top">
                   <span className="experience-mark">
                     {item.logo ? (
@@ -364,7 +394,7 @@ export default function HomePage() {
               <span className="pro-index">03</span>
               Karya
             </p>
-            <h2 className="pro-title" id="work-title">
+            <h2 className="pro-title" id="work-title" data-split>
               Sembilan repo, empat <em>bisa dibuka.</em>
             </h2>
             <p className="pro-lead">
@@ -391,7 +421,7 @@ export default function HomePage() {
               <span className="pro-index">04</span>
               Arsip
             </p>
-            <h2 className="pro-title" id="archive-title">
+            <h2 className="pro-title" id="archive-title" data-split>
               Semua repo <em>GitHub.</em>
             </h2>
             <p className="pro-lead">Empat di antaranya bisa dibuka langsung. Sisanya tetap kusimpan sebagai catatan kerja.</p>
@@ -412,7 +442,12 @@ export default function HomePage() {
               <span>Link</span>
             </div>
             {projects.map((project, index) => (
-              <div className="project-index-row" role="row" key={project.slug}>
+              <div
+                className="project-index-row"
+                role="row"
+                key={project.slug}
+                style={{ "--row": index } as CSSProperties}
+              >
                 <span>{String(index + 1).padStart(2, "0")}</span>
                 <strong>{project.name}</strong>
                 <span>{project.category}</span>
@@ -443,7 +478,7 @@ export default function HomePage() {
                 <span className="pro-index">05</span>
                 Kontak
               </p>
-              <h2 className="contact-title" id="contact-title">
+              <h2 className="contact-title" id="contact-title" data-split>
                 Mau kerja <em>bareng?</em>
               </h2>
               <p className="contact-lead">
@@ -463,6 +498,21 @@ export default function HomePage() {
                 </a>
               ))}
               <CopyEmail />
+            </div>
+          </div>
+
+          <div className="pro-marquee" aria-hidden="true">
+            <div className="pro-marquee-track">
+              {[0, 1].map((copy) => (
+                <div className="pro-marquee-group" key={copy}>
+                  {marqueeItems.map((item) => (
+                    <span key={item}>
+                      {item}
+                      <i aria-hidden="true">✦</i>
+                    </span>
+                  ))}
+                </div>
+              ))}
             </div>
           </div>
 

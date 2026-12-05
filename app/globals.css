@@ -4231,3 +4231,459 @@ body:has([data-slot="elias"]) .board {
     transform: none;
   }
 }
+
+/* ===== Cinematic motion layer ===== */
+
+/* Scroll progress — a thin cinematic head on top of the page */
+.pro-progress {
+  position: fixed;
+  z-index: 45;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgb(227 225 212 / 6%);
+  pointer-events: none;
+}
+
+.pro-progress > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--gold) 55%, #f4eba7);
+  box-shadow: 0 0 12px rgb(202 186 80 / 55%);
+  transform: scaleX(var(--page-progress, 0));
+  transform-origin: left;
+}
+
+/* Side beads — a quiet chapter index on wide screens */
+.pro-beads {
+  position: fixed;
+  z-index: 40;
+  top: 50%;
+  right: 9px;
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  transform: translateY(-50%);
+}
+
+.pro-beads-line {
+  position: absolute;
+  z-index: -1;
+  top: 12px;
+  right: 5px;
+  bottom: 12px;
+  width: 1px;
+  background: var(--line);
+  pointer-events: none;
+}
+
+.pro-beads-line i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(var(--gold), var(--blue-soft));
+  transform: scaleY(var(--page-progress, 0));
+  transform-origin: top;
+}
+
+.pro-beads a {
+  position: relative;
+  display: flex;
+  width: 12px;
+  min-height: 30px;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding-left: 0;
+  color: var(--muted);
+}
+
+.pro-beads-label {
+  position: absolute;
+  top: 50%;
+  right: 28px;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgb(7 9 17 / 82%);
+  font-family: var(--mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translate(6px, -50%);
+  transition: opacity 220ms ease, transform 260ms cubic-bezier(0.16, 1, 0.3, 1), color 220ms ease;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+.pro-beads-index {
+  position: absolute;
+  top: 50%;
+  right: 11px;
+  min-width: 14px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.46rem;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity 220ms ease, color 220ms ease;
+}
+
+.pro-beads-dot {
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--ink);
+  transition:
+    height 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 260ms ease,
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.pro-beads a:hover .pro-beads-label,
+.pro-beads a:focus-visible .pro-beads-label,
+.pro-beads a:hover .pro-beads-index,
+.pro-beads a:focus-visible .pro-beads-index {
+  opacity: 1;
+  transform: translate(0, -50%);
+  color: var(--cream);
+}
+
+.pro-beads a.is-active .pro-beads-dot {
+  height: 18px;
+  border-color: var(--gold);
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgb(202 186 80 / 13%);
+}
+
+.pro-beads a.is-active .pro-beads-index {
+  opacity: 1;
+  color: var(--gold);
+}
+
+@media (min-width: 1200px) {
+  .pro-beads {
+    display: flex;
+  }
+}
+
+/* Hero exit — the stage sinks and dims while the next scene scrolls in */
+.pro-hero-wrap {
+  --hero-progress: 0;
+}
+
+.pro-hero-wrap .ea-stage {
+  transform: translate3d(0, calc(var(--hero-progress, 0) * -7vh), 0) scale(calc(1 - var(--hero-progress, 0) * 0.055));
+  opacity: calc(1 - var(--hero-progress, 0) * 0.85);
+  transform-origin: 50% 40%;
+}
+
+.pro-hero-wrap .ea-nav {
+  opacity: calc(1 - var(--hero-progress, 0) * 1.6);
+  transform: translate3d(0, calc(var(--hero-progress, 0) * -18px), 0);
+}
+
+/* Section depth — the accent glow drifts with the scroll and the hairline draws itself */
+.pro-section::before {
+  inset: -16% 0;
+  transform: translate3d(0, calc((var(--section-progress, 0) - 0.5) * -90px), 0);
+}
+
+.pro-section::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--section-accent) 72%, transparent), transparent);
+  opacity: 0.85;
+  transform: scaleX(var(--section-progress, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* Title words rise in one by one once the section head is revealed */
+.split-ready [data-split] .word {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  vertical-align: bottom;
+}
+
+.split-ready [data-split] .word-inner {
+  display: inline-block;
+  transition:
+    transform 900ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--w, 0) * 42ms),
+    opacity 620ms ease calc(var(--w, 0) * 42ms);
+}
+
+.split-ready [data-reveal]:not(.is-revealed) [data-split] .word-inner {
+  opacity: 0;
+  transform: translate3d(0, 115%, 0) rotate(5deg);
+}
+
+/* A little more depth on the shared reveal */
+.reveal-ready [data-reveal]:not(.is-revealed) {
+  transform: translate3d(0, 30px, 0) scale(0.992);
+}
+
+/* Bento cards — pointer spotlight plus a subtle 3D window tilt */
+.bento-app::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--app-accent, var(--gold)) 16%, transparent),
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 320ms ease;
+  pointer-events: none;
+}
+
+.bento-app:hover::before {
+  opacity: 1;
+}
+
+.bento-app-window {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 220ms ease-out, border-color 340ms ease;
+  transform-style: preserve-3d;
+}
+
+.bento-card {
+  transition: transform 340ms cubic-bezier(0.16, 1, 0.3, 1), border-color 340ms ease;
+}
+
+.bento-card:hover {
+  border-color: color-mix(in srgb, var(--section-accent) 32%, var(--line));
+  transform: translateY(-3px);
+}
+
+.bento-stats strong {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Experience cards arrive from their own side. The section clips so their pre-reveal offset can never widen the page */
+.pro-experience {
+  overflow-x: clip;
+}
+
+.reveal-ready .experience-card[data-reveal]:not(.is-revealed):nth-child(odd) {
+  transform: translate3d(-34px, 24px, 0) rotate(-0.8deg);
+}
+
+.reveal-ready .experience-card[data-reveal]:not(.is-revealed):nth-child(even) {
+  transform: translate3d(34px, 24px, 0) rotate(0.8deg);
+}
+
+/* About — portrait breathes with the scroll while the body stacks in */
+.about-portrait-frame img {
+  transform: translate3d(0, calc((var(--section-progress, 0.5) - 0.5) * 26px), 0) scale(1.035);
+}
+
+.about-portrait-glow {
+  transform: rotate(calc(var(--section-progress, 0.5) * 24deg)) scale(calc(1 + var(--section-progress, 0.5) * 0.08));
+}
+
+.about-body > * {
+  transition:
+    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-ready .about-body:not(.is-revealed) > * {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+.about-body > *:nth-child(2) {
+  transition-delay: 60ms;
+}
+
+.about-body > *:nth-child(3) {
+  transition-delay: 110ms;
+}
+
+.about-body > *:nth-child(4) {
+  transition-delay: 160ms;
+}
+
+.about-body > *:nth-child(5) {
+  transition-delay: 210ms;
+}
+
+.about-body > *:nth-child(6) {
+  transition-delay: 260ms;
+}
+
+.cert-row {
+  transition:
+    opacity 560ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--row, 0) * 45ms),
+    transform 560ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--row, 0) * 45ms),
+    border-color 200ms ease,
+    background 200ms ease;
+}
+
+.reveal-ready .about-body:not(.is-revealed) .cert-row {
+  opacity: 0;
+  transform: translate3d(-12px, 0, 0);
+}
+
+/* Archive rows tick in under the table head */
+.project-index .project-index-row {
+  transition:
+    opacity 560ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--row, 0) * 42ms),
+    transform 560ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--row, 0) * 42ms),
+    background 200ms ease;
+}
+
+.reveal-ready .project-index:not(.is-revealed) .project-index-row {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+
+/* Rail — centre cards lift forward like frames on a filmstrip */
+.rail-card {
+  transform: scale(calc(0.972 + var(--focus, 0.5) * 0.028));
+  opacity: calc(0.9 + var(--focus, 0.5) * 0.1);
+}
+
+.rail-card:hover {
+  transform: translateY(-5px) scale(1.006);
+  opacity: 1;
+}
+
+.rail-card::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--rail-accent) 15%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 320ms ease;
+  pointer-events: none;
+}
+
+.rail-card:hover::before {
+  opacity: 1;
+}
+
+.rail-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.rail-card-art {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 220ms ease-out;
+}
+
+/* Contact marquee — slow ambient band above the footer */
+.pro-marquee {
+  position: relative;
+  margin-top: clamp(48px, 7vw, 92px);
+  padding: 15px 0;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.pro-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: pro-marquee 46s linear infinite;
+}
+
+.pro-marquee-group {
+  display: flex;
+}
+
+.pro-marquee span {
+  display: inline-flex;
+  align-items: center;
+  gap: 26px;
+  padding-right: 26px;
+  color: color-mix(in srgb, var(--cream) 46%, transparent);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pro-marquee i {
+  color: var(--gold);
+  font-size: 0.5rem;
+  font-style: normal;
+}
+
+@keyframes pro-marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (max-width: 900px) {
+  .pro-hero-wrap .ea-stage {
+    transform: translate3d(0, calc(var(--hero-progress, 0) * -26px), 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pro-hero-wrap .ea-stage,
+  .pro-hero-wrap .ea-nav {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .pro-section::before {
+    transform: none;
+  }
+
+  .pro-section::after {
+    opacity: 0.35;
+    transform: scaleX(1);
+  }
+
+  .about-portrait-frame img,
+  .about-portrait-glow,
+  .bento-app-window,
+  .rail-card,
+  .rail-card-art {
+    transform: none !important;
+  }
+
+  .rail-card {
+    opacity: 1;
+  }
+
+  .pro-marquee-track {
+    animation: none;
+  }
+
+  .about-body > *,
+  .cert-row,
+  .project-index .project-index-row {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

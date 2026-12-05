@@ -15,7 +15,7 @@
 
 import { createContext, Fragment, useCallback, useContext, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 import type { PointerEvent as ReactPointerEvent, SVGProps } from 'react'
-import { animate, AnimatePresence, domAnimation, LazyMotion, m, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
+import { animate, AnimatePresence, domAnimation, LazyMotion, m, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'motion/react'
 import type { MotionStyle, Transition } from 'motion/react'
 import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react'
 
@@ -216,10 +216,11 @@ const useElias = () => {
   return value
 }
 
-// The visitor's reduced-motion setting, unless the reducedMotion prop forces it
+// The visitor's reduced-motion setting, unless the reducedMotion prop forces it. The media query hook supplies a
+// stable server snapshot, so the first client render matches the SSR markup before the real setting arrives
 const useReduce = () => {
   const { REDUCED } = useElias()
-  const system = useReducedMotion()
+  const system = useMediaQuery(MEDIA.reducedMotion)
 
   return REDUCED ?? system
 }
