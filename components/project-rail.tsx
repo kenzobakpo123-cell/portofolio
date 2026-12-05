@@ -81,7 +81,7 @@ export function ProjectRail() {
     const cards = Array.from(track.querySelectorAll<HTMLElement>(":scope > .rail-card"));
     cards.forEach((card, cardIndex) => {
       const distance = Math.abs(cardIndex - index);
-      const focus = distance === 0 ? 1 : distance === 1 ? 0.6 : 0.28;
+      const focus = distance === 0 ? 1 : distance === 1 ? 0.72 : 0.45;
       card.style.setProperty("--focus", focus.toFixed(3));
     });
   }, [index]);

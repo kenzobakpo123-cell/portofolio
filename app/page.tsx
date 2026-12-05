@@ -33,7 +33,7 @@ function SectionHead({
   description?: string;
 }) {
   return (
-    <header className="pro-head" data-reveal data-chapter={index}>
+    <header className="pro-head" data-reveal>
       <p className="eyebrow">
         <span className="pro-index">{index}</span>
         {eyebrow}
@@ -114,7 +114,7 @@ export default function HomePage() {
         style={{ "--section-accent": "#caba50" } as CSSProperties}
       >
         <div className="shell">
-          <header className="pro-head" data-reveal data-chapter="00">
+          <header className="pro-head" data-reveal>
             <p className="eyebrow">
               <span className="pro-index">00</span>
               Bukti cepat
@@ -331,7 +331,7 @@ export default function HomePage() {
         style={{ "--section-accent": "#7bd88f" } as CSSProperties}
       >
         <div className="shell">
-          <header className="pro-head" data-reveal data-chapter="02">
+          <header className="pro-head" data-reveal>
             <p className="eyebrow">
               <span className="pro-index">02</span>
               Pengalaman
@@ -389,7 +389,7 @@ export default function HomePage() {
         style={{ "--section-accent": "#b39cff" } as CSSProperties}
       >
         <div className="shell">
-          <header className="pro-head" data-reveal data-chapter="03">
+          <header className="pro-head" data-reveal>
             <p className="eyebrow">
               <span className="pro-index">03</span>
               Karya
@@ -416,7 +416,7 @@ export default function HomePage() {
         style={{ "--section-accent": "#ff9f80" } as CSSProperties}
       >
         <div className="shell">
-          <header className="pro-head" data-reveal data-chapter="04">
+          <header className="pro-head" data-reveal>
             <p className="eyebrow">
               <span className="pro-index">04</span>
               Arsip

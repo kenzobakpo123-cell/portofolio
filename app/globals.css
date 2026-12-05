@@ -3266,33 +3266,8 @@ body:has([data-slot="elias"]) .board {
 }
 
 .pro-head {
-  position: relative;
   max-width: 880px;
   margin-bottom: clamp(32px, 4.5vw, 52px);
-}
-
-/* Oversized chapter numeral, revealed with the head and drifting on scroll */
-.pro-head::before {
-  content: attr(data-chapter);
-  position: absolute;
-  z-index: -1;
-  top: clamp(-88px, -6vw, -44px);
-  right: clamp(-6px, 1vw, 16px);
-  color: color-mix(in srgb, var(--section-accent) 9%, transparent);
-  font-family: var(--sans);
-  font-size: clamp(7rem, 15vw, 13rem);
-  font-weight: 900;
-  letter-spacing: -0.09em;
-  line-height: 0.8;
-  opacity: 0;
-  transform: translate3d(0, calc((var(--section-progress, 0.5) - 0.5) * -46px), 0);
-  transition: opacity 900ms cubic-bezier(0.16, 1, 0.3, 1) 120ms;
-  pointer-events: none;
-  user-select: none;
-}
-
-.pro-head.is-revealed::before {
-  opacity: 1;
 }
 
 .pro-index {
@@ -3334,15 +3309,15 @@ body:has([data-slot="elias"]) .board {
 
 .reveal-ready [data-reveal]:not(.is-revealed) {
   opacity: 0;
-  filter: blur(7px);
-  transform: translate3d(0, 32px, 0) scale(0.988);
+  filter: blur(6px);
+  transform: translate3d(0, 26px, 0);
 }
 
 [data-reveal] {
   transition:
-    opacity 880ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s),
-    transform 880ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s),
-    filter 880ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s);
+    opacity 760ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s),
+    transform 760ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s),
+    filter 760ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s);
 }
 
 /* Proof bento */
@@ -3463,11 +3438,6 @@ body:has([data-slot="elias"]) .board {
 
 .bento-app:hover .bento-app-shot img {
   transform: scale(1.04);
-}
-
-/* The screenshot settles from a slight push-in as the card reveals */
-.reveal-ready .bento-app:not(.is-revealed) .bento-app-shot img {
-  transform: scale(1.07);
 }
 
 .bento-app-meta {
@@ -4179,10 +4149,6 @@ body:has([data-slot="elias"]) .board {
   .bento-note {
     grid-column: 1 / -1;
   }
-
-  .pro-head::before {
-    display: none;
-  }
 }
 
 @media (max-width: 900px) {
@@ -4454,18 +4420,18 @@ body:has([data-slot="elias"]) .board {
 .split-ready [data-split] .word-inner {
   display: inline-block;
   transition:
-    transform 1040ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--w, 0) * 52ms),
-    opacity 700ms ease calc(var(--w, 0) * 52ms);
+    transform 900ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--w, 0) * 42ms),
+    opacity 620ms ease calc(var(--w, 0) * 42ms);
 }
 
 .split-ready [data-reveal]:not(.is-revealed) [data-split] .word-inner {
   opacity: 0;
-  transform: translate3d(0, 120%, 0) rotate(6deg);
+  transform: translate3d(0, 115%, 0) rotate(5deg);
 }
 
 /* A little more depth on the shared reveal */
 .reveal-ready [data-reveal]:not(.is-revealed) {
-  transform: translate3d(0, 32px, 0) scale(0.988);
+  transform: translate3d(0, 30px, 0) scale(0.992);
 }
 
 /* Bento cards — pointer spotlight plus a subtle 3D window tilt */
@@ -4514,11 +4480,11 @@ body:has([data-slot="elias"]) .board {
 }
 
 .reveal-ready .experience-card[data-reveal]:not(.is-revealed):nth-child(odd) {
-  transform: translate3d(-44px, 28px, 0) rotate(-1.1deg);
+  transform: translate3d(-34px, 24px, 0) rotate(-0.8deg);
 }
 
 .reveal-ready .experience-card[data-reveal]:not(.is-revealed):nth-child(even) {
-  transform: translate3d(44px, 28px, 0) rotate(1.1deg);
+  transform: translate3d(34px, 24px, 0) rotate(0.8deg);
 }
 
 /* About — portrait breathes with the scroll while the body stacks in */
@@ -4538,78 +4504,64 @@ body:has([data-slot="elias"]) .board {
 
 .reveal-ready .about-body:not(.is-revealed) > * {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
+  transform: translate3d(0, 18px, 0);
 }
 
 .about-body > *:nth-child(2) {
-  transition-delay: 70ms;
+  transition-delay: 60ms;
 }
 
 .about-body > *:nth-child(3) {
-  transition-delay: 135ms;
+  transition-delay: 110ms;
 }
 
 .about-body > *:nth-child(4) {
-  transition-delay: 200ms;
+  transition-delay: 160ms;
 }
 
 .about-body > *:nth-child(5) {
-  transition-delay: 265ms;
+  transition-delay: 210ms;
 }
 
 .about-body > *:nth-child(6) {
-  transition-delay: 330ms;
+  transition-delay: 260ms;
 }
 
 .cert-row {
   transition:
-    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--row, 0) * 50ms),
-    transform 620ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--row, 0) * 50ms),
+    opacity 560ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--row, 0) * 45ms),
+    transform 560ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--row, 0) * 45ms),
     border-color 200ms ease,
     background 200ms ease;
 }
 
 .reveal-ready .about-body:not(.is-revealed) .cert-row {
   opacity: 0;
-  transform: translate3d(-16px, 0, 0);
+  transform: translate3d(-12px, 0, 0);
 }
 
 /* Archive rows tick in under the table head */
 .project-index .project-index-row {
   transition:
-    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--row, 0) * 48ms),
-    transform 620ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--row, 0) * 48ms),
+    opacity 560ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--row, 0) * 42ms),
+    transform 560ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--row, 0) * 42ms),
     background 200ms ease;
 }
 
 .reveal-ready .project-index:not(.is-revealed) .project-index-row {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
+  transform: translate3d(0, 16px, 0);
 }
 
 /* Rail — centre cards lift forward like frames on a filmstrip */
 .rail-card {
-  transform: translate3d(0, calc((1 - var(--focus, 1)) * 14px), 0) scale(calc(0.935 + var(--focus, 0.5) * 0.065));
-  opacity: calc(0.58 + var(--focus, 0.5) * 0.42);
-  transition:
-    transform 560ms cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 460ms ease,
-    border-color 320ms ease,
-    box-shadow 320ms ease;
+  transform: scale(calc(0.972 + var(--focus, 0.5) * 0.028));
+  opacity: calc(0.9 + var(--focus, 0.5) * 0.1);
 }
 
 .rail-card:hover {
   transform: translateY(-5px) scale(1.006);
   opacity: 1;
-}
-
-.rail-card-art img {
-  transform: scale(calc(1 + var(--focus, 0.5) * 0.03));
-}
-
-.rail-card-glow {
-  opacity: calc(0.2 + var(--focus, 0.5) * 0.5);
-  transition: opacity 460ms ease;
 }
 
 .rail-card::before {
@@ -4702,11 +4654,6 @@ body:has([data-slot="elias"]) .board {
     transform: none !important;
   }
 
-  .pro-head::before {
-    transform: none !important;
-    transition: none;
-  }
-
   .pro-section::before {
     transform: none;
   }
@@ -4719,15 +4666,12 @@ body:has([data-slot="elias"]) .board {
   .about-portrait-frame img,
   .about-portrait-glow,
   .bento-app-window,
-  .bento-app-shot img,
   .rail-card,
-  .rail-card-art,
-  .rail-card-art img {
+  .rail-card-art {
     transform: none !important;
   }
 
-  .rail-card,
-  .rail-card-glow {
+  .rail-card {
     opacity: 1;
   }
 
