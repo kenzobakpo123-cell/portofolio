@@ -5,7 +5,7 @@ description: >
   Portofolio Muhammad Noer Kafabik. Gelap, sinematik, dan berbasis bukti:
   hero sinematik, bento aplikasi live, rail karya horizontal, lalu section
   vertikal untuk tentang, pengalaman, arsip, dan kontak.
-updated: 2026-12-05
+updated: 2026-12-06
 source_of_truth:
   tokens: app/globals.css
   identity: lib/site.ts
@@ -135,18 +135,20 @@ motion:
   ease_standard: "ease"
   durations:
     hover: "200ms–340ms"
-    reveal: "760ms"
+    reveal: "880ms"
     dock: "520ms"
     hero_reveal: "800ms–900ms"
     ambient: "2.4s–18s"
   reveal:
-    distance: "26px"
-    blur: "6px"
-    stagger: "60ms–180ms"
+    distance: "32px"
+    blur: "7px"
+    stagger: "52ms–190ms"
     trigger_threshold: 0.12
   rail:
     interval: "7000ms"
     progress: "7s linear"
+    focus_scale: "0.935–1"
+    focus_opacity: "0.58–1"
     snap: "x mandatory"
     wrap_behavior: "snap, never glide across the whole rail"
   rules:
@@ -376,9 +378,10 @@ Token:
 
 - Ease utama: `cubic-bezier(0.16, 1, 0.3, 1)`.
 - Hover: `200ms–340ms`.
-- Reveal on-scroll: `760ms`, jarak `26px`, blur `6px`, stagger `60–180ms`.
+- Reveal on-scroll: `880ms`, jarak `32px`, blur `7px`, stagger `52–190ms`.
+- Judul section: kata naik bergantian `1040ms`, langkah `52ms`.
+- Rail: interval `7000ms`, progress `7s linear`, fokus kartu `0.935–1` skala / `0.58–1` opacity.
 - Dock: `520ms`.
-- Rail: interval `7000ms`, progress `7s linear`.
 - Ambient: pulse `2.4s`, aurora `18s`.
 
 Aturan:
@@ -391,6 +394,7 @@ Aturan:
 - Untuk animasi baru yang lebih berani (parallax, teks pecah, transisi section), tetap patuhi aturan di atas dan sediakan fallback reduced motion.
 - Setiap kontrol animasi harus punya `aria-label` yang jelas dan bisa dioperasikan keyboard.
 - Hero punya timing sendiri (splash, reveal, spotlight) yang ter-scope di komponennya. Jangan menyalin angka hero ke section lain tanpa alasan.
+- Nomor bab raksasa di belakang section head adalah lapisan dekoratif (`::before` + `data-chapter`), ikut reveal dan parallax halus; disembunyikan di bawah `1080px`.
 
 ## Imagery
 
