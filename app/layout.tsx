@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: `%s — ${site.shortName}`,
   },
   description:
-    "Portofolio Muhammad Noer Kafabik — Web Developer & IT Support. Proyek GitHub, sertifikat BNSP, pengalaman magang, dan bukti visual aslinya.",
+    "Portofolio Muhammad Noer Kafabik — Web Developer & IT Support. Aplikasi live, sertifikat BNSP, pengalaman magang, dan bukti visual aslinya.",
   applicationName: "Portofolio Muhammad Noer Kafabik",
   authors: [{ name: site.name, url: site.github }],
   alternates: { canonical: "/" },
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     siteName: "Portofolio Muhammad Noer Kafabik",
     title: `${site.name} | Portofolio`,
     description:
-      "Sembilan repo GitHub, enam sertifikat, dua pengalaman magang, dan galeri aset asli dari repo.",
+      "Empat aplikasi live, enam sertifikat, dua pengalaman magang, dan bukti visual aslinya.",
   },
   twitter: {
     card: "summary_large_image",

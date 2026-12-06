@@ -6,9 +6,7 @@ const SECTIONS = [
   { id: "bukti", index: "00", label: "Bukti" },
   { id: "tentang", index: "01", label: "Tentang" },
   { id: "pengalaman", index: "02", label: "Pengalaman" },
-  { id: "kerja", index: "03", label: "Karya" },
-  { id: "arsip", index: "04", label: "Arsip" },
-  { id: "kontak", index: "05", label: "Kontak" },
+  { id: "kontak", index: "03", label: "Kontak" },
 ];
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));

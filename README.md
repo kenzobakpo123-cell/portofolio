@@ -1,6 +1,6 @@
 # Portofolio — Muhammad Noer Kafabik
 
-Portofolio berbentuk **studio visual gelap-elektrik**: intro loader, tipografi besar, foto asli, music player, kartu proyek berbasis gambar, dan galeri aset asli dari repo. Identitas, pendidikan, sertifikat, dan riwayat magang diambil dari portofolio sebelumnya di `https://portokafa.netlify.app/`. Semua proyek GitHub tetap diambil dari repo publik `kenzobakpo123-cell`; empat di antaranya ditampilkan lebih dulu karena sudah live atau punya keputusan teknis yang menarik. Tidak ada metrik, foto, atau screenshot rekaan.
+Portofolio berbentuk **studio visual gelap-elektrik**: intro loader, tipografi besar, foto asli, empat kartu aplikasi live dengan screenshot asli, dan catatan studi kasus per proyek. Identitas, pendidikan, sertifikat, dan riwayat magang diambil dari portofolio sebelumnya di `https://portokafa.netlify.app/`. Semua proyek GitHub tetap diambil dari repo publik `kenzobakpo123-cell`; hanya empat yang sudah live yang tampil sebagai kartu, sisanya lewat satu tautan ke profil GitHub. Tidak ada metrik, foto, atau screenshot rekaan.
 
 - **Live:** https://portofolio-kafa10.vercel.app
 - **GitHub:** https://github.com/kenzobakpo123-cell/portofolio
@@ -13,10 +13,10 @@ Portofolio berbentuk **studio visual gelap-elektrik**: intro loader, tipografi b
 | --- | --- |
 | Hero | intro loader, foto profil, nama lengkap, peran, music player, dan 4 angka bukti |
 | Tentang | bio asli, pendidikan, dua pengalaman magang, data diri, dan bahasa |
-| Pilihan kerja | 4 proyek unggulan GitHub dengan gambar asli + toggle sudut pandang HRD / Tech Lead / Product |
-| Galeri visual | 45 aset dari repo, bisa difilter per proyek dan diperbesar |
-| Catatan & bukti | tab proyek lama, 6 sertifikat asli, magang, dan keahlian |
-| Arsip | 5 repo GitHub lain termasuk latihan dan yang belum punya domain produksi |
+| Bukti live | 4 aplikasi live dengan screenshot asli, langsung bisa dibuka |
+| Galeri visual | aset dari repo, bisa difilter per proyek dan diperbesar |
+| Catatan & bukti | 6 sertifikat asli, magang, dan keahlian |
+| Repo lain | satu tautan ke profil GitHub untuk proyek yang belum live |
 | Studi kasus | halaman `/proyek/[slug]` untuk kesembilan proyek, lengkap dengan aset visual yang tersedia |
 | Kontak | email, LinkedIn, GitHub, Instagram, dan tombol salin email |
 

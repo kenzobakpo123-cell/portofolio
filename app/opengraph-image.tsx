@@ -15,12 +15,12 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#f4efe4",
+          background: "#070911",
           padding: 72,
-          color: "#22201c",
+          color: "#e3e1d4",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28, color: "#8d98ab" }}>
           <span> CATATAN KERJA · 2026 </span>
           <span> {site.handle} </span>
         </div>
@@ -28,11 +28,11 @@ export default function OpenGraphImage() {
           <div style={{ fontSize: 92, lineHeight: 1.02, fontWeight: 700, maxWidth: 980 }}>
             Aplikasi yang bisa dipakai, bukan cuma jalan di localhost.
           </div>
-          <div style={{ marginTop: 28, fontSize: 32, color: "#6a655c" }}>
-            9 repo GitHub · 4 aplikasi live · 54 pasar Semarang
+          <div style={{ marginTop: 28, fontSize: 32, color: "#8d98ab" }}>
+            4 aplikasi live · 6 sertifikat · 54 pasar Semarang
           </div>
         </div>
-        <div style={{ display: "flex", fontSize: 26, color: "#c65f36" }}>
+        <div style={{ display: "flex", fontSize: 26, color: "#caba50" }}>
           {site.url}
         </div>
       </div>

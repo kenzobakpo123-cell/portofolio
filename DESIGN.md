@@ -3,8 +3,8 @@ version: alpha
 name: Kafa — Cinematic Bento
 description: >
   Portofolio Muhammad Noer Kafabik. Gelap, sinematik, dan berbasis bukti:
-  hero sinematik, bento aplikasi live, rail karya horizontal, lalu section
-  vertikal untuk tentang, pengalaman, arsip, dan kontak.
+  hero sinematik, bento empat aplikasi live, lalu section vertikal untuk
+  tentang, pengalaman, dan kontak. Repo lain cukup lewat tautan GitHub.
 updated: 2026-12-05
 source_of_truth:
   tokens: app/globals.css
@@ -37,13 +37,11 @@ colors:
     white-soft: "rgb(255 255 255 / 2%)"
   section_accents:
     proof: "#caba50"
-    about: "#5fd0e6"
-    experience: "#7bd88f"
-    work: "#b39cff"
-    archive: "#ff9f80"
+    about: "#caba50"
+    experience: "#caba50"
     contact: "#caba50"
   status:
-    live: "#7bd88f"
+    live: "#caba50"
     danger: "#ff6b5e"
     warning: "#f5c451"
   project_accents:
@@ -93,8 +91,6 @@ layout:
   bento_aside_rows: "1fr auto 1fr"
   about_columns: "minmax(240px, 320px) minmax(0, 1fr)"
   contact_columns: "minmax(0, 1.2fr) minmax(300px, 0.8fr)"
-  rail_card_width: "clamp(280px, 32vw, 412px)"
-  rail_gap: "16px"
   breakpoints:
     wide: "1080px"
     tablet: "900px"
@@ -144,11 +140,6 @@ motion:
     blur: "6px"
     stagger: "60ms–180ms"
     trigger_threshold: 0.12
-  rail:
-    interval: "7000ms"
-    progress: "7s linear"
-    snap: "x mandatory"
-    wrap_behavior: "snap, never glide across the whole rail"
   rules:
     - "Animasi hanya transform, opacity, dan filter."
     - "Auto-advance berhenti saat tab hidden, hover, fokus, atau reduced motion."
@@ -159,13 +150,12 @@ components:
   dock: "pill, fixed, muncul setelah hero"
   hero: "signature Elias — jangan dibangun ulang"
   bento_app: "window screenshot + nomor + nama + kategori + open"
-  bento_status: "status magang + CTA kontak"
-  bento_stats: "09 repo / 04 live / 06 sertifikat"
+  bento_status: "status kerja + CTA kontak"
+  bento_stats: "04 live / 06 sertifikat / 02 pengalaman"
+  repo_link: "satu tautan 'Semua repo di GitHub' di bawah bento"
   section_head: "index pill + eyebrow + title + lead"
   about: "portrait sticky + fakta + stack + pendidikan + keahlian + sertifikat"
   experience: "2 kartu magang + link sertifikat"
-  rail: "9 kartu proyek, 4 live, dot + panah + progress"
-  archive: "tabel 9 repo"
   contact: "judul besar + sosial + email + copy"
   case_page: "vertikal, kelas case-*, tetap dipertahankan"
 ---
@@ -181,7 +171,7 @@ Karakter visualnya: **gelap, tenang, sinematik, dan rapi** — bukan ramai. Anim
 Prinsip:
 
 1. **Bukti lebih penting dari klaim.** Jangan tambah angka, proyek, atau sertifikat yang tidak ada di sumber data.
-2. **Satu section, satu aksen.** Aksen berganti per section supaya alur terasa hidup, tapi tidak pernah lebih dari satu warna utama.
+2. **Satu bahasa aksen.** Hero dan semua section memakai gold `#caba50` di atas ink `#070911`, supaya halaman terasa satu keluarga dari atas ke bawah.
 3. **Motion mengarahkan, bukan menghalangi.** Tidak ada scroll-jacking. Konten harus tetap terbaca saat animasi dimatikan.
 4. **Konsisten dengan hero.** Hero adalah signature; section lain mengikuti bahasanya, bukan sebaliknya.
 5. **Mobile tetap utuh.** Tidak ada teks terpotong, tidak ada overflow horizontal, target sentuh tetap nyaman.
@@ -204,19 +194,16 @@ Prinsip:
 
 Aksen section:
 
-- **Bukti** — gold `#caba50`
-- **Tentang** — cyan `#5fd0e6`
-- **Pengalaman** — green `#7bd88f`
-- **Karya** — violet `#b39cff`
-- **Arsip** — coral `#ff9f80`
-- **Kontak** — gold `#caba50`
+- **Hero, Bukti, Tentang, Pengalaman, Kontak** — gold `#caba50`
+- Semua section memakai `--section-accent: var(--gold)`; glow radial dan border mengikuti token yang sama.
+- Kartu aplikasi memakai varian hangat (`#ff9f80`, `#d9a441`, `#caba50`, `#e3c98a`) supaya tetap satu keluarga.
 
 Aturan:
 
 - Latar hanya dari keluarga `ink`/`panel`. Jangan pakai putih penuh atau abu terang sebagai latar section.
 - Em/penekanan judul memakai aksen section, bukan gradient text.
 - Aksen proyek hanya untuk status/link/glow kartu proyek, bukan untuk seluruh section.
-- Status live memakai hijau `#7bd88f`; jangan pakai merah untuk hal yang bukan error.
+- Status live memakai gold `#caba50`; jangan pakai merah untuk hal yang bukan error.
 - Kontras teks body minimal 4.5:1. `--muted` hanya untuk teks pendukung, bukan paragraf utama.
 - Glass/blur hanya untuk dock dan tag kecil di atas foto — jangan dipakai di kartu konten.
 
@@ -253,9 +240,9 @@ Struktur beranda:
 2. **Bukti** (`#bukti`) — bento 4 aplikasi live + aside status/statistik/ringkasan.
 3. **Tentang** (`#tentang`) — portrait sticky + isi vertikal.
 4. **Pengalaman** (`#pengalaman`) — 2 kartu magang.
-5. **Karya** (`#kerja`) — rail horizontal 9 proyek.
-6. **Arsip** (`#arsip`) — tabel 9 repo.
-7. **Kontak** (`#kontak`) — CTA + info kontak + footer.
+5. **Kontak** (`#kontak`) — CTA + info kontak + footer.
+
+Repo yang tidak live tidak ditampilkan sebagai kartu; semuanya dirangkum lewat satu tautan ke profil GitHub.
 
 Grid:
 
@@ -263,8 +250,6 @@ Grid:
 - Section: padding `clamp(72px, 8.5vw, 124px) 0`, border-top hairline, `scroll-margin-top: 92px`.
 - Bento: `1.6fr / 0.85fr`; aplikasi 2 kolom; aside 3 baris `1fr auto 1fr` agar tingginya sejajar.
 - Tentang: kolom portrait `240–320px` + isi fleksibel; portrait sticky di desktop.
-- Rail: kartu `clamp(280px, 32vw, 412px)`, gap `16px`, scroll-snap.
-- Arsip: tabel 5 kolom; di mobile kolom jenis/link turun ke baris kedua.
 - Kontak: `1.2fr / 0.8fr`; di bawah `900px` menjadi satu kolom.
 
 Breakpoint:
@@ -272,8 +257,7 @@ Breakpoint:
 - `1080px` — bento jadi satu kolom; aside 2 kolom.
 - `900px` — tentang dan kontak satu kolom; portrait tidak sticky.
 - `760px` — nav dock disembunyikan, sisakan brand + GitHub.
-- `640px` — kartu bento, fakta, dan sertifikat satu kolom; rail card `min(84vw, 340px)`.
-- `520px` — progress rail disembunyikan, kontrol tetap ada.
+- `640px` — kartu bento, fakta, dan sertifikat satu kolom.
 
 ## Elevation and Depth
 
@@ -318,20 +302,20 @@ Kedalaman dibangun dari **garis tipis + gradient gelap + glow aksen**, bukan dro
 
 ### Kartu aside
 
-- **Status**: dot hijau berdenyut, “Terbuka untuk magang”, salinan singkat, link ke kontak di bawah.
-- **Statistik**: 3 angka (`09`, `04`, `06`) dengan label mono; angka harus dihitung dari data, bukan hardcode baru.
+- **Status**: dot gold berdenyut, “Terbuka untuk kerja”, salinan singkat, link ke kontak di bawah.
+- **Statistik**: 3 angka (`04` aplikasi live, `06` sertifikat, `02` pengalaman) dengan label mono; angka harus dihitung dari data, bukan hardcode baru.
 - **Sekilas**: ringkasan 2–3 baris + link ke tentang.
 
 ### Section head
 
-- Anatomi: pill index (`00`–`05`) + eyebrow mono + judul + lead.
+- Anatomi: pill index (`00`–`03`) + eyebrow mono + judul + lead.
 - Satu `<em>` aksen per judul.
 - Lead maksimal `68ch`, warna `--muted`.
 
 ### Tentang
 
 - Portrait sticky di desktop, frame 4:5, cutout contain di bawah.
-- Tag “Open to internship” dan catatan lokasi.
+- Tag “Open to work” dan catatan lokasi.
 - Kutipan motto dalam kartu kecil.
 - Fakta 3 kolom, stack chip, kartu pendidikan + keahlian, lalu panel sertifikat 2 kolom.
 
@@ -340,20 +324,12 @@ Kedalaman dibangun dari **garis tipis + gradient gelap + glow aksen**, bukan dro
 - Dua kartu, border kiri gold, mark institusi, periode mono, ringkasan, link sertifikat.
 - Jangan menambah pengalaman fiktif.
 
-### Rail karya
+### Tautan repo
 
-- 9 kartu: 4 live (punya screenshot) + 5 repo (monogram).
-- Kontrol: panah kiri/kanan, dot, counter `01/09`, progress bar.
-- Auto-advance `7s` hanya saat rail terlihat; pause saat hover/focus; berhenti saat tab hidden.
-- Reduced motion: tidak auto-advance, progress tidak beranimasi.
-- Keyboard: `ArrowLeft` / `ArrowRight` pada track.
-- Tidak ada tombol play/pause.
-
-### Arsip
-
-- Tabel 9 repo: nomor, nama, jenis, status, link.
-- Link: Aplikasi (jika live), GitHub, Catatan.
-- Status live gold, repo muted.
+- Hanya 4 aplikasi live yang tampil sebagai kartu, semuanya memakai screenshot asli.
+- Di bawah bento ada satu baris `Repo lain yang belum live kutaruh di GitHub ↗`.
+- Tidak ada rail 9 kartu, tidak ada tabel arsip, dan tidak ada hitungan repo di statistik.
+- Halaman `/proyek/[slug]` tetap tersedia untuk catatan tiap proyek, termasuk yang tidak live.
 
 ### Kontak & footer
 
@@ -378,14 +354,13 @@ Token:
 - Hover: `200ms–340ms`.
 - Reveal on-scroll: `760ms`, jarak `26px`, blur `6px`, stagger `60–180ms`.
 - Dock: `520ms`.
-- Rail: interval `7000ms`, progress `7s linear`.
-- Ambient: pulse `2.4s`, aurora `18s`.
+- Ambient: pulse `2.4s`, aurora `18s`, marquee `pro-marquee`.
 
 Aturan:
 
 - Hanya `transform`, `opacity`, dan `filter` yang dianimasikan.
 - Reveal hanya aktif setelah JS berjalan; tanpa JS konten tetap terlihat.
-- `prefers-reduced-motion: reduce` → semua reveal langsung tampil, animasi dekoratif `none`, auto-advance berhenti.
+- `prefers-reduced-motion: reduce` → semua reveal langsung tampil, animasi dekoratif `none`, marquee berhenti.
 - Hentikan timer saat `document.hidden`.
 - Jangan mengunci scroll pengguna. Jangan membuat animasi yang menunda akses ke konten.
 - Untuk animasi baru yang lebih berani (parallax, teks pecah, transisi section), tetap patuhi aturan di atas dan sediakan fallback reduced motion.
@@ -406,7 +381,6 @@ Aturan:
 - Skip link ke `#main` di semua halaman.
 - Fokus terlihat: outline `2px solid var(--gold)`, offset `3px`.
 - Dock tersembunyi memakai `inert` + `aria-hidden`, bukan hanya opacity.
-- Rail bisa difokuskan dan dioperasikan dengan tombol panah.
 - Tombol ikon wajib punya `aria-label`.
 - Jangan mengandalkan warna saja untuk status; sertakan teks “Live”/“Repo”.
 - Hormati `prefers-reduced-motion`.
@@ -450,7 +424,7 @@ Aturan:
 - Pendidikan, magang, sertifikat, skill, sosial: `lib/profile.ts`.
 - Path gambar: `lib/media.ts`.
 - Gaya hero ter-scope di `components/ui/elias-author-hero.tsx`; jangan timpa tanpa alasan.
-- Kelas beranda memakai prefix `pro-*`, `bento-*`, `rail-*`, `about-*`.
+- Kelas beranda memakai prefix `pro-*`, `bento-*`, `about-*`.
 - Kelas studi kasus memakai prefix `case-*`.
 - Sebelum deploy: `npm run lint`, `npm run typecheck`, `npm run build`, lalu cek 390px / 820px / 1440px dan mode reduced motion.
 

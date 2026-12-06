@@ -3,14 +3,16 @@ import type { CSSProperties, ReactNode } from "react";
 import { CopyEmail } from "@/components/copy-email";
 import { KafaAuthorHero } from "@/components/kafa-author-hero";
 import { PageMotion } from "@/components/page-motion";
-import { ProjectRail } from "@/components/project-rail";
 import { SocialRow } from "@/components/social-row";
 import { liveShots, profilePhoto } from "@/lib/media";
 import { certifications, internships, schools, skills, socials } from "@/lib/profile";
-import { featuredProjects, projects, totalLiveProjects, type Project } from "@/lib/projects";
+import { featuredProjects, type Project } from "@/lib/projects";
 import { site } from "@/lib/site";
 
-const technologies = Array.from(new Set(projects.flatMap((project) => project.stack))).slice(0, 10);
+const technologies = Array.from(new Set(featuredProjects.flatMap((project) => project.stack))).slice(0, 10);
+
+// Warm accents keep the live-app cards in the same family as the hero and the sections.
+const appAccents = ["#ff9f80", "#d9a441", "#caba50", "#e3c98a"];
 
 const marqueeItems = [
   "Web development",
@@ -18,7 +20,7 @@ const marqueeItems = [
   "Next.js",
   "Flask",
   "Semarang",
-  "Terbuka untuk magang",
+  "Terbuka untuk kerja",
 ];
 
 function SectionHead({
@@ -60,7 +62,7 @@ function LiveAppCard({ project, index }: { project: Project; index: number }) {
       data-spot
       style={
         {
-          "--app-accent": project.accent,
+          "--app-accent": appAccents[index % appAccents.length],
           "--reveal-delay": `${index * 0.09}s`,
         } as CSSProperties
       }
@@ -111,7 +113,6 @@ export default function HomePage() {
         id="bukti"
         className="pro-section pro-proof"
         aria-labelledby="proof-title"
-        style={{ "--section-accent": "#caba50" } as CSSProperties}
       >
         <div className="shell">
           <header className="pro-head" data-reveal>
@@ -139,7 +140,7 @@ export default function HomePage() {
                 <p className="mono-label">Status</p>
                 <p className="bento-status-line">
                   <span className="bento-dot" aria-hidden="true" />
-                  Terbuka untuk magang
+                  Terbuka untuk kerja
                 </p>
                 <p className="bento-status-copy">
                   Web development atau IT support. Aku siap belajar, ikut kerja tim, dan bantu sampai pekerjaannya jalan.
@@ -151,14 +152,8 @@ export default function HomePage() {
 
               <article className="bento-card bento-stats" aria-label="Angka singkat">
                 <div>
-                  <strong data-count={projects.length} data-count-pad="2">
-                    {String(projects.length).padStart(2, "0")}
-                  </strong>
-                  <small>repo GitHub</small>
-                </div>
-                <div>
-                  <strong data-count={totalLiveProjects} data-count-pad="2">
-                    {String(totalLiveProjects).padStart(2, "0")}
+                  <strong data-count={featuredProjects.length} data-count-pad="2">
+                    {String(featuredProjects.length).padStart(2, "0")}
                   </strong>
                   <small>aplikasi live</small>
                 </div>
@@ -167,6 +162,12 @@ export default function HomePage() {
                     {String(certifications.length).padStart(2, "0")}
                   </strong>
                   <small>sertifikat</small>
+                </div>
+                <div>
+                  <strong data-count={internships.length} data-count-pad="2">
+                    {String(internships.length).padStart(2, "0")}
+                  </strong>
+                  <small>pengalaman</small>
                 </div>
               </article>
 
@@ -182,6 +183,13 @@ export default function HomePage() {
               </article>
             </aside>
           </div>
+
+          <p className="pro-more" data-reveal style={{ "--reveal-delay": "0.24s" } as CSSProperties}>
+            Repo lain yang belum live kutaruh di{" "}
+            <a href={site.github} target="_blank" rel="noreferrer">
+              GitHub ↗
+            </a>
+          </p>
         </div>
       </section>
 
@@ -189,7 +197,6 @@ export default function HomePage() {
         id="tentang"
         className="pro-section pro-about"
         aria-labelledby="about-title"
-        style={{ "--section-accent": "#5fd0e6" } as CSSProperties}
       >
         <div className="shell">
           <SectionHead
@@ -220,7 +227,7 @@ export default function HomePage() {
                   style={{ objectFit: "contain", objectPosition: "bottom center" }}
                 />
                 <span className="about-portrait-tag">
-                  <i aria-hidden="true" /> Open to internship
+                  <i aria-hidden="true" /> Open to work
                 </span>
               </div>
               <p className="about-portrait-note">{site.base} · Siap belajar dan kerja tim.</p>
@@ -254,8 +261,8 @@ export default function HomePage() {
                 </div>
                 <div>
                   <span className="mono-label">Sekarang</span>
-                  <strong>Cari magang</strong>
-                  <small>Web dev / IT support</small>
+                  <strong>Cari kerja</strong>
+                  <small>Full-time / kontrak</small>
                 </div>
               </div>
 
@@ -287,7 +294,7 @@ export default function HomePage() {
                       </div>
                     </div>
                   ))}
-                  <p className="about-note">Cari magang web development atau IT support. Kalau ada project menarik, aku siap ikut.</p>
+                  <p className="about-note">Cari kerja web development atau IT support. Kalau ada project menarik, aku siap ikut.</p>
                 </article>
 
                 <article className="about-block">
@@ -328,7 +335,6 @@ export default function HomePage() {
         id="pengalaman"
         className="pro-section pro-experience"
         aria-labelledby="experience-title"
-        style={{ "--section-accent": "#7bd88f" } as CSSProperties}
       >
         <div className="shell">
           <header className="pro-head" data-reveal>
@@ -339,7 +345,7 @@ export default function HomePage() {
             <h2 className="pro-title" id="experience-title" data-split>
               Dua pengalaman <em>magang.</em>
             </h2>
-            <p className="pro-lead">Dua magang, dua situasi beda. Sertifikatnya bisa dibuka kok.</p>
+            <p className="pro-lead">Dua magang, dua situasi beda. Sekarang aku cari posisi penuh waktu; sertifikatnya bisa dibuka kok.</p>
           </header>
 
           <div className="experience-grid experience-grid-simple">
@@ -383,106 +389,22 @@ export default function HomePage() {
       </section>
 
       <section
-        id="kerja"
-        className="pro-section pro-work"
-        aria-labelledby="work-title"
-        style={{ "--section-accent": "#b39cff" } as CSSProperties}
-      >
-        <div className="shell">
-          <header className="pro-head" data-reveal>
-            <p className="eyebrow">
-              <span className="pro-index">03</span>
-              Karya
-            </p>
-            <h2 className="pro-title" id="work-title" data-split>
-              Sembilan repo, empat <em>bisa dibuka.</em>
-            </h2>
-            <p className="pro-lead">
-              Slide-nya jalan sendiri, tapi bisa juga digeser manual. Empat aplikasi live pakai screenshot asli; sisanya
-              catatan kerja di GitHub.
-            </p>
-          </header>
-
-          <div data-reveal style={{ "--reveal-delay": "0.1s" } as CSSProperties}>
-            <ProjectRail />
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="arsip"
-        className="pro-section pro-archive"
-        aria-labelledby="archive-title"
-        style={{ "--section-accent": "#ff9f80" } as CSSProperties}
-      >
-        <div className="shell">
-          <header className="pro-head" data-reveal>
-            <p className="eyebrow">
-              <span className="pro-index">04</span>
-              Arsip
-            </p>
-            <h2 className="pro-title" id="archive-title" data-split>
-              Semua repo <em>GitHub.</em>
-            </h2>
-            <p className="pro-lead">Empat di antaranya bisa dibuka langsung. Sisanya tetap kusimpan sebagai catatan kerja.</p>
-          </header>
-
-          <div
-            className="project-index"
-            role="table"
-            aria-label="Daftar proyek"
-            data-reveal
-            style={{ "--reveal-delay": "0.1s" } as CSSProperties}
-          >
-            <div className="project-index-head" role="row">
-              <span>#</span>
-              <span>Proyek</span>
-              <span>Jenis</span>
-              <span>Status</span>
-              <span>Link</span>
-            </div>
-            {projects.map((project, index) => (
-              <div
-                className="project-index-row"
-                role="row"
-                key={project.slug}
-                style={{ "--row": index } as CSSProperties}
-              >
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <strong>{project.name}</strong>
-                <span>{project.category}</span>
-                <span className={project.live ? "status-live" : "status-repo"}>
-                  {project.live ? "Live" : "Repo"}
-                </span>
-                <span className="project-index-links">
-                  {project.live ? <a href={project.live} target="_blank" rel="noreferrer">Aplikasi ↗</a> : null}
-                  <a href={project.repo} target="_blank" rel="noreferrer">GitHub ↗</a>
-                  <a href={`/proyek/${project.slug}`}>Catatan →</a>
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section
         id="kontak"
         className="pro-section pro-contact"
         aria-labelledby="contact-title"
-        style={{ "--section-accent": "#caba50" } as CSSProperties}
       >
         <div className="shell">
           <div className="contact-inner pro-contact-inner">
             <div className="contact-main" data-reveal>
               <p className="eyebrow">
-                <span className="pro-index">05</span>
+                <span className="pro-index">03</span>
                 Kontak
               </p>
               <h2 className="contact-title" id="contact-title" data-split>
                 Mau kerja <em>bareng?</em>
               </h2>
               <p className="contact-lead">
-                Cari magang web development atau IT support. Kirim email aja, atau lewat LinkedIn dan GitHub.
+                Cari kerja web development atau IT support. Kirim email aja, atau lewat LinkedIn dan GitHub.
               </p>
               <SocialRow />
             </div>

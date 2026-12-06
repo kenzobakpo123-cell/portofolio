@@ -11,7 +11,7 @@ export function SiteFooter() {
             <span aria-hidden="true">K.</span> {site.name.toUpperCase()}
           </p>
           <p className="footer-note">
-            Portofolio ini merangkum repo GitHub, sertifikat, magang, dan aset visual yang benar-benar tersedia.
+            Portofolio ini merangkum aplikasi live, sertifikat, magang, dan aset visual yang benar-benar tersedia.
           </p>
         </div>
         <div className="footer-links">
@@ -20,7 +20,7 @@ export function SiteFooter() {
               {item.label} ↗
             </a>
           ))}
-          <Link href="/#kerja">Lihat proyek</Link>
+          <Link href="/#bukti">Lihat aplikasi</Link>
         </div>
         <div className="footer-meta">
           <a href={`mailto:${site.email}`}>{site.email}</a>

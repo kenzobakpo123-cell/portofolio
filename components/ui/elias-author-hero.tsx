@@ -3541,9 +3541,9 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 [data-slot='elias'] .ea-hero {
   background:
-    radial-gradient(circle at 16% 12%, rgb(95 208 230 / 16%), transparent 34%),
-    radial-gradient(circle at 84% 76%, rgb(179 156 255 / 14%), transparent 38%),
-    radial-gradient(circle at 50% 100%, rgb(202 186 80 / 9%), transparent 42%),
+    radial-gradient(circle at 16% 12%, rgb(202 186 80 / 14%), transparent 34%),
+    radial-gradient(circle at 84% 76%, rgb(255 159 128 / 9%), transparent 38%),
+    radial-gradient(circle at 50% 100%, rgb(202 186 80 / 10%), transparent 42%),
     #070911 !important;
   animation: ea-aurora 18s ease-in-out infinite alternate;
 }
@@ -3555,8 +3555,8 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 [data-slot='elias'] .ea-splash {
   background:
-    radial-gradient(circle at 20% 20%, rgb(95 208 230 / 14%), transparent 34%),
-    radial-gradient(circle at 80% 80%, rgb(202 186 80 / 12%), transparent 38%),
+    radial-gradient(circle at 20% 20%, rgb(255 159 128 / 12%), transparent 34%),
+    radial-gradient(circle at 80% 80%, rgb(202 186 80 / 14%), transparent 38%),
     #070911 !important;
 }
 

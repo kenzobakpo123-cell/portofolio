@@ -3533,8 +3533,8 @@ body:has([data-slot="elias"]) .board {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #7bd88f;
-  box-shadow: 0 0 0 4px rgb(123 216 143 / 18%);
+  background: #caba50;
+  box-shadow: 0 0 0 4px rgb(202 186 80 / 18%);
   animation: bento-pulse 2.4s ease-in-out infinite;
 }
 
@@ -3603,6 +3603,30 @@ body:has([data-slot="elias"]) .board {
   line-height: 1.72;
 }
 
+.pro-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 22px 2px 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+}
+
+.pro-more a {
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.pro-more a:hover {
+  color: #e3c98a;
+  border-color: #e3c98a;
+}
+
 /* About */
 
 .about-layout {
@@ -3668,8 +3692,8 @@ body:has([data-slot="elias"]) .board {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #7bd88f;
-  box-shadow: 0 0 10px rgb(123 216 143 / 70%);
+  background: #caba50;
+  box-shadow: 0 0 10px rgb(202 186 80 / 70%);
 }
 
 .about-portrait-note {

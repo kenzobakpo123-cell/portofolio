@@ -13,9 +13,9 @@ const coverLines: Record<string, string[]> = {
 
 const coverColors: Record<string, { cover: string; type: string; spine: string }> = {
   "harga-pasar": { cover: "#121c2f", type: "#e3e1d4", spine: "#ff9f80" },
-  saji: { cover: "#121c2f", type: "#e3e1d4", spine: "#b8842f" },
-  kasirku: { cover: "#121c2f", type: "#e3e1d4", spine: "#5fd0e6" },
-  finwise: { cover: "#121c2f", type: "#e3e1d4", spine: "#b39cff" },
+  saji: { cover: "#121c2f", type: "#e3e1d4", spine: "#d9a441" },
+  kasirku: { cover: "#121c2f", type: "#e3e1d4", spine: "#caba50" },
+  finwise: { cover: "#121c2f", type: "#e3e1d4", spine: "#e3c98a" },
 };
 
 const coverArt: Record<string, NonNullable<EliasProps["books"]>[number]["art"]> = {
@@ -49,12 +49,11 @@ const props: EliasProps = {
   navLinks: {
     left: [
       { label: "Beranda", href: "#beranda", active: true },
+      { label: "Bukti", href: "#bukti" },
       { label: "Tentang", href: "#tentang" },
-      { label: "Pengalaman", href: "#pengalaman" },
     ],
     right: [
-      { label: "Karya", href: "#kerja" },
-      { label: "Arsip", href: "#arsip" },
+      { label: "Pengalaman", href: "#pengalaman" },
       { label: "Kontak", href: "#kontak" },
     ],
   },
@@ -64,7 +63,7 @@ const props: EliasProps = {
     roles: ["Web Developer", "IT Support"],
     headline: ["Aku bikin aplikasi.", "Aku cek sampai jalan.", "Lalu aku serahin."],
     description:
-      `Kafa dari ${site.location.split(",")[0]}. Cari magang web development atau IT support. Empat aplikasi di sini bisa langsung dicoba.`,
+      `Kafa dari ${site.location.split(",")[0]}. Cari kerja web development atau IT support. Empat aplikasi di sini bisa langsung dicoba.`,
   },
   portrait: {
     src: profilePhoto,
@@ -75,7 +74,7 @@ const props: EliasProps = {
   },
   books,
   bookCard: {
-    href: "#kerja",
+    href: "#bukti",
     open: "Buka proyek",
     close: "Tutup",
     folio: "1",
@@ -88,7 +87,7 @@ const props: EliasProps = {
     seal: "K",
     sealing: "Terkirim",
     messages: [
-      "Cari magang web development atau IT support.",
+      "Cari kerja web development atau IT support.",
       "Empat aplikasi bisa langsung dicoba.",
       "Sertifikat dan catatan kerjaku ada di sini.",
       site.motto,

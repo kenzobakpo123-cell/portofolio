@@ -48,8 +48,8 @@ export default async function ProjectPage({ params }: PageProps) {
   return (
     <article className="case-page" style={{ "--accent": project.accent } as CSSProperties}>
       <div className="shell">
-        <Link className="back-link" href="/#kerja">
-          ← Kembali ke karya
+        <Link className="back-link" href="/#bukti">
+          ← Kembali ke aplikasi live
         </Link>
 
         <header className="case-hero">

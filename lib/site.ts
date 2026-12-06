@@ -12,7 +12,7 @@ export const site = {
   instagram: "https://www.instagram.com/kaffffffabik/",
   url: "https://portofolio-kafa10.vercel.app",
   previousUrl: "https://portokafa.netlify.app/",
-  availability: "Mencari kesempatan magang web development atau IT support",
+  availability: "Mencari kesempatan kerja web development atau IT support",
   focus: "Web, Android, IT support, dan monitoring real-time",
   languages: "Indonesia (fasih) · Inggris (menengah)",
   education: "S1 Teknik Informatika · Universitas Dian Nuswantoro",

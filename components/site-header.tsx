@@ -6,10 +6,9 @@ import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
 
 const nav = [
+  { href: "/#bukti", label: "Bukti" },
   { href: "/#tentang", label: "Tentang" },
   { href: "/#pengalaman", label: "Pengalaman" },
-  { href: "/#kerja", label: "Karya" },
-  { href: "/#arsip", label: "Arsip" },
   { href: "/#kontak", label: "Kontak" },
 ];
 
