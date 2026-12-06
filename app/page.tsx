@@ -6,7 +6,7 @@ import { PageMotion } from "@/components/page-motion";
 import { SocialRow } from "@/components/social-row";
 import { liveShots, profilePhoto } from "@/lib/media";
 import { certifications, internships, schools, skills, socials } from "@/lib/profile";
-import { featuredProjects, type Project } from "@/lib/projects";
+import { featuredProjects, projects, type Project } from "@/lib/projects";
 import { site } from "@/lib/site";
 
 const technologies = Array.from(new Set(featuredProjects.flatMap((project) => project.stack))).slice(0, 10);
@@ -183,13 +183,6 @@ export default function HomePage() {
               </article>
             </aside>
           </div>
-
-          <p className="pro-more" data-reveal style={{ "--reveal-delay": "0.24s" } as CSSProperties}>
-            Repo lain yang belum live kutaruh di{" "}
-            <a href={site.github} target="_blank" rel="noreferrer">
-              GitHub ↗
-            </a>
-          </p>
         </div>
       </section>
 
@@ -389,6 +382,61 @@ export default function HomePage() {
       </section>
 
       <section
+        id="arsip"
+        className="pro-section pro-archive"
+        aria-labelledby="archive-title"
+      >
+        <div className="shell">
+          <header className="pro-head" data-reveal>
+            <p className="eyebrow">
+              <span className="pro-index">03</span>
+              Arsip
+            </p>
+            <h2 className="pro-title" id="archive-title" data-split>
+              Semua repo <em>GitHub.</em>
+            </h2>
+            <p className="pro-lead">Empat di antaranya bisa dibuka langsung. Sisanya tetap kusimpan sebagai catatan kerja.</p>
+          </header>
+
+          <div
+            className="project-index"
+            role="table"
+            aria-label="Daftar proyek"
+            data-reveal
+            style={{ "--reveal-delay": "0.1s" } as CSSProperties}
+          >
+            <div className="project-index-head" role="row">
+              <span>#</span>
+              <span>Proyek</span>
+              <span>Jenis</span>
+              <span>Status</span>
+              <span>Link</span>
+            </div>
+            {projects.map((project, index) => (
+              <div
+                className="project-index-row"
+                role="row"
+                key={project.slug}
+                style={{ "--row": index } as CSSProperties}
+              >
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <strong>{project.name}</strong>
+                <span>{project.category}</span>
+                <span className={project.live ? "status-live" : "status-repo"}>
+                  {project.live ? "Live" : "Repo"}
+                </span>
+                <span className="project-index-links">
+                  {project.live ? <a href={project.live} target="_blank" rel="noreferrer">Aplikasi ↗</a> : null}
+                  <a href={project.repo} target="_blank" rel="noreferrer">GitHub ↗</a>
+                  <a href={`/proyek/${project.slug}`}>Catatan →</a>
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
         id="kontak"
         className="pro-section pro-contact"
         aria-labelledby="contact-title"
@@ -397,7 +445,7 @@ export default function HomePage() {
           <div className="contact-inner pro-contact-inner">
             <div className="contact-main" data-reveal>
               <p className="eyebrow">
-                <span className="pro-index">03</span>
+                <span className="pro-index">04</span>
                 Kontak
               </p>
               <h2 className="contact-title" id="contact-title" data-split>

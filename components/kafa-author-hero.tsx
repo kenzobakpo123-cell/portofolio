@@ -54,6 +54,7 @@ const props: EliasProps = {
     ],
     right: [
       { label: "Pengalaman", href: "#pengalaman" },
+      { label: "Arsip", href: "#arsip" },
       { label: "Kontak", href: "#kontak" },
     ],
   },

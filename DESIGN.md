@@ -4,7 +4,7 @@ name: Kafa — Cinematic Bento
 description: >
   Portofolio Muhammad Noer Kafabik. Gelap, sinematik, dan berbasis bukti:
   hero sinematik, bento empat aplikasi live, lalu section vertikal untuk
-  tentang, pengalaman, dan kontak. Repo lain cukup lewat tautan GitHub.
+  tentang, pengalaman, arsip, dan kontak.
 updated: 2026-12-05
 source_of_truth:
   tokens: app/globals.css
@@ -156,6 +156,7 @@ components:
   section_head: "index pill + eyebrow + title + lead"
   about: "portrait sticky + fakta + stack + pendidikan + keahlian + sertifikat"
   experience: "2 kartu magang + link sertifikat"
+  archive: "tabel 9 repo: status live/repo + link aplikasi, GitHub, catatan"
   contact: "judul besar + sosial + email + copy"
   case_page: "vertikal, kelas case-*, tetap dipertahankan"
 ---
@@ -194,7 +195,7 @@ Prinsip:
 
 Aksen section:
 
-- **Hero, Bukti, Tentang, Pengalaman, Kontak** — gold `#caba50`
+- **Hero, Bukti, Tentang, Pengalaman, Arsip, Kontak** — gold `#caba50`
 - Semua section memakai `--section-accent: var(--gold)`; glow radial dan border mengikuti token yang sama.
 - Kartu aplikasi memakai varian hangat (`#ff9f80`, `#d9a441`, `#caba50`, `#e3c98a`) supaya tetap satu keluarga.
 
@@ -240,9 +241,10 @@ Struktur beranda:
 2. **Bukti** (`#bukti`) — bento 4 aplikasi live + aside status/statistik/ringkasan.
 3. **Tentang** (`#tentang`) — portrait sticky + isi vertikal.
 4. **Pengalaman** (`#pengalaman`) — 2 kartu magang.
-5. **Kontak** (`#kontak`) — CTA + info kontak + footer.
+5. **Arsip** (`#arsip`) — tabel 9 repo dengan status, link aplikasi, GitHub, dan catatan.
+6. **Kontak** (`#kontak`) — CTA + info kontak + footer.
 
-Repo yang tidak live tidak ditampilkan sebagai kartu; semuanya dirangkum lewat satu tautan ke profil GitHub.
+Rail Karya yang lama tidak dipakai lagi; empat aplikasi live tetap tampil sebagai kartu di bagian Bukti.
 
 Grid:
 
@@ -250,6 +252,7 @@ Grid:
 - Section: padding `clamp(72px, 8.5vw, 124px) 0`, border-top hairline, `scroll-margin-top: 92px`.
 - Bento: `1.6fr / 0.85fr`; aplikasi 2 kolom; aside 3 baris `1fr auto 1fr` agar tingginya sejajar.
 - Tentang: kolom portrait `240–320px` + isi fleksibel; portrait sticky di desktop.
+- Arsip: tabel 5 kolom; di mobile kolom jenis/link turun ke baris kedua.
 - Kontak: `1.2fr / 0.8fr`; di bawah `900px` menjadi satu kolom.
 
 Breakpoint:
@@ -308,7 +311,7 @@ Kedalaman dibangun dari **garis tipis + gradient gelap + glow aksen**, bukan dro
 
 ### Section head
 
-- Anatomi: pill index (`00`–`03`) + eyebrow mono + judul + lead.
+- Anatomi: pill index (`00`–`04`) + eyebrow mono + judul + lead.
 - Satu `<em>` aksen per judul.
 - Lead maksimal `68ch`, warna `--muted`.
 
@@ -324,12 +327,13 @@ Kedalaman dibangun dari **garis tipis + gradient gelap + glow aksen**, bukan dro
 - Dua kartu, border kiri gold, mark institusi, periode mono, ringkasan, link sertifikat.
 - Jangan menambah pengalaman fiktif.
 
-### Tautan repo
+### Arsip
 
-- Hanya 4 aplikasi live yang tampil sebagai kartu, semuanya memakai screenshot asli.
-- Di bawah bento ada satu baris `Repo lain yang belum live kutaruh di GitHub ↗`.
-- Tidak ada rail 9 kartu, tidak ada tabel arsip, dan tidak ada hitungan repo di statistik.
-- Halaman `/proyek/[slug]` tetap tersedia untuk catatan tiap proyek, termasuk yang tidak live.
+- Tabel 9 repo: nomor, nama, jenis, status, link.
+- Empat aplikasi live memakai screenshot asli di bento; tabel tetap memuat semuanya.
+- Link: Aplikasi (jika live), GitHub, Catatan.
+- Status live memakai gold; status repo memakai muted.
+- Rail Karya 9 kartu sudah dihapus, bukan tabel arsipnya.
 
 ### Kontak & footer
 

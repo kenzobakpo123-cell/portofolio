@@ -9,6 +9,7 @@ const nav = [
   { href: "/#bukti", label: "Bukti" },
   { href: "/#tentang", label: "Tentang" },
   { href: "/#pengalaman", label: "Pengalaman" },
+  { href: "/#arsip", label: "Arsip" },
   { href: "/#kontak", label: "Kontak" },
 ];
 

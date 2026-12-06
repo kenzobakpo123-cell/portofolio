@@ -21,6 +21,7 @@ export function SiteFooter() {
             </a>
           ))}
           <Link href="/#bukti">Lihat aplikasi</Link>
+          <Link href="/#arsip">Arsip</Link>
         </div>
         <div className="footer-meta">
           <a href={`mailto:${site.email}`}>{site.email}</a>
