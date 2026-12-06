@@ -19,6 +19,7 @@ Portofolio berbentuk **studio visual gelap-elektrik**: intro loader, tipografi b
 | Arsip | tabel 9 repo: status live/repo, link aplikasi, GitHub, dan catatan |
 | Studi kasus | halaman `/proyek/[slug]` untuk kesembilan proyek, lengkap dengan aset visual yang tersedia |
 | Kontak | email, LinkedIn, GitHub, Instagram, dan tombol salin email |
+| CV | `/cv` — CV bahasa Inggris satu halaman A4, plus tautan unduh PDF |
 
 ## Stack
 
@@ -40,6 +41,26 @@ npm run lint
 npm run typecheck
 npm run build
 ```
+
+## CV bahasa Inggris
+
+`/cv` adalah dokumen terpisah dari beranda: latar terang, aksen gold tipis, tipografi serif untuk nama, dan satu kolom baca yang aman untuk ATS. Isinya hanya data yang sudah ada — 4 aplikasi live, 2 magang, sertifikat BNSP, keahlian, pendidikan, dan bahasa. Tidak ada metrik baru.
+
+- Halaman: `app/cv/page.tsx`, gaya di `app/cv/cv.css` (semua kelas `cv-*` di-scope agar tema gelap tidak berubah).
+- PDF siap kirim: `public/cv/muhammad-noer-kafabik-cv.pdf` (A4, satu halaman, teks bisa dipilih, tautan aktif).
+- QR di halaman mengarah ke portofolio live: `public/cv/qr.svg`.
+- Dock beranda disembunyikan di `/cv`; halaman punya bar sendiri (kembali + unduh PDF).
+- Tautan masuk ada di bagian Kontak beranda dan footer.
+
+Hasilkan ulang PDF setelah mengubah isi CV (butuh Chrome/Chromium dan server lokal):
+
+```bash
+npm run dev
+npm run cv:pdf
+# atau: npm run cv:pdf -- --url http://localhost:3001/cv
+```
+
+Script menolak hasil lebih dari satu halaman. Set `CHROME_PATH` bila Chrome tidak ada di lokasi standar.
 
 ## Menambah atau mengubah proyek
 

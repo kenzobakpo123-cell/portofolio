@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { CopyEmail } from "@/components/copy-email";
 import { KafaAuthorHero } from "@/components/kafa-author-hero";
@@ -467,6 +468,9 @@ export default function HomePage() {
                   {item.label} — {item.handle} ↗
                 </a>
               ))}
+              <Link className="contact-line" href="/cv">
+                CV — English, PDF ↓
+              </Link>
               <CopyEmail />
             </div>
           </div>
@@ -490,6 +494,7 @@ export default function HomePage() {
             <span>
               © {new Date().getFullYear()} {site.shortName} · Dibuat dengan rasa ingin tahu.
             </span>
+            <Link href="/cv">CV — English ↓</Link>
             <a href="#beranda">Kembali ke atas ↑</a>
           </footer>
         </div>

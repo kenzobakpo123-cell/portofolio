@@ -46,6 +46,9 @@ export function SiteHeader() {
     };
   }, [isHome]);
 
+  // The CV is a light, standalone document with its own top bar
+  if (pathname === "/cv") return null;
+
   return (
     <header
       className={`pro-dock${visible ? " is-visible" : ""}`}

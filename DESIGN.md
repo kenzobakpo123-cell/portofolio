@@ -5,7 +5,7 @@ description: >
   Portofolio Muhammad Noer Kafabik. Gelap, sinematik, dan berbasis bukti:
   hero sinematik, bento empat aplikasi live, lalu section vertikal untuk
   tentang, pengalaman, arsip, dan kontak.
-updated: 2026-12-05
+updated: 2026-12-06
 source_of_truth:
   tokens: app/globals.css
   identity: lib/site.ts
@@ -13,6 +13,7 @@ source_of_truth:
   profile: lib/profile.ts
   media: lib/media.ts
   hero: components/ui/elias-author-hero.tsx
+  cv: app/cv/page.tsx
 
 colors:
   base:
@@ -159,6 +160,7 @@ components:
   archive: "tabel 9 repo: status live/repo + link aplikasi, GitHub, catatan"
   contact: "judul besar + sosial + email + copy"
   case_page: "vertikal, kelas case-*, tetap dipertahankan"
+  cv_page: "dokumen terang A4, satu kolom, aksen gold, cetak-aman"
 ---
 
 # DESIGN.md — Kafa, Cinematic Bento
@@ -214,6 +216,7 @@ Dua keluarga saja:
 
 - **Inter** — display, judul, body. Bobot 700–900 untuk judul, 400–600 untuk body.
 - **DM Mono** — label, metadata, nomor, navigasi kecil, status. Selalu uppercase untuk label.
+- **Instrument Serif** — hanya di `/cv`, untuk nama dan aksen italic; bukan bagian dari tema beranda.
 
 Skala:
 
@@ -348,6 +351,20 @@ Kedalaman dibangun dari **garis tipis + gradient gelap + glow aksen**, bukan dro
 - Jangan mengubah struktur `app/proyek/[slug]` hanya untuk kebutuhan beranda.
 - Visual language (warna, border, tipografi) harus sama dengan beranda.
 
+### CV (`/cv`)
+
+Dokumen terpisah yang sengaja **terang**, karena CV dibaca di kertas dan ATS, bukan di tema gelap portofolio.
+
+- Scope: seluruh gaya di `app/cv/cv.css` memakai kelas `cv-*`; `html:has(.cv-page)` menimpa latar gelap hanya di rute ini. `SiteHeader` (dock) mengembalikan `null` di `/cv`.
+- Kertas: A4 `210 × 297 mm`, padding `12/14/10 mm`, satu halaman. Footer menempel di bawah lewat `margin-top: auto`.
+- Warna: kertas `#fbf8ef`, tinta `#17150f`, gold `#9c7c26`, garis `#ded6c3`. Tetap satu aksen gold, tanpa gradient text.
+- Tipografi: Inter untuk body, Instrument Serif untuk nama/italic, DM Mono untuk label. Dimuat lewat `next/font` yang di-scope ke `.cv-page`, bukan `next/font` global.
+- Isi: ringkasan, kontak, 4 aplikasi live (dengan URL), 2 magang, keahlian, sertifikat, pendidikan, bahasa, QR ke portofolio. Hanya data dari `lib/site.ts`, `lib/profile.ts`, dan `lib/projects.ts`.
+- Cetak: `@page { size: A4; margin: 0 }`, `print-color-adjust: exact`, bar layar disembunyikan, dan `break-inside: avoid` untuk entri. Teks tetap bisa dipilih dan tautan tetap aktif.
+- PDF: `public/cv/muhammad-noer-kafabik-cv.pdf`, dihasilkan `npm run cv:pdf` (`scripts/generate-cv-pdf.mjs`) memakai Chrome headless. Script gagal bila hasilnya bukan tepat satu halaman.
+- QR: `public/cv/qr.svg`, mengarah ke `https://portofolio-kafa10.vercel.app`.
+- Jangan menambah angka, proyek, atau sertifikat baru khusus CV. Perbarui sumber data dulu, lalu cetak ulang PDF.
+
 ## Motion
 
 Motion adalah bagian dari identitas, tetapi harus terasa **mahal dan tenang**.
@@ -430,6 +447,7 @@ Aturan:
 - Gaya hero ter-scope di `components/ui/elias-author-hero.tsx`; jangan timpa tanpa alasan.
 - Kelas beranda memakai prefix `pro-*`, `bento-*`, `about-*`.
 - Kelas studi kasus memakai prefix `case-*`.
+- Kelas CV memakai prefix `cv-*`; jangan pakai token gelap di dalam `.cv-page`.
 - Sebelum deploy: `npm run lint`, `npm run typecheck`, `npm run build`, lalu cek 390px / 820px / 1440px dan mode reduced motion.
 
 Checklist section baru:
