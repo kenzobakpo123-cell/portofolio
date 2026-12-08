@@ -4,6 +4,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { CopyEmail } from "@/components/copy-email";
 import { KafaAuthorHero } from "@/components/kafa-author-hero";
 import { PageMotion } from "@/components/page-motion";
+import { ProjectGallery } from "@/components/project-gallery";
 import { SocialRow } from "@/components/social-row";
 import { liveShots, profilePhoto } from "@/lib/media";
 import { certifications, internships, schools, skills, socials } from "@/lib/profile";
@@ -29,11 +30,13 @@ function SectionHead({
   eyebrow,
   title,
   description,
+  titleId,
 }: {
   index: string;
   eyebrow: string;
   title: ReactNode;
   description?: string;
+  titleId?: string;
 }) {
   return (
     <header className="pro-head" data-reveal>
@@ -41,7 +44,7 @@ function SectionHead({
         <span className="pro-index">{index}</span>
         {eyebrow}
       </p>
-      <h2 className="pro-title" data-split>
+      <h2 className="pro-title" id={titleId} data-split>
         {title}
       </h2>
       {description ? <p className="pro-lead">{description}</p> : null}
@@ -188,14 +191,36 @@ export default function HomePage() {
       </section>
 
       <section
+        id="galeri"
+        className="pro-section pro-gallery"
+        aria-labelledby="gallery-title"
+      >
+        <div className="shell">
+          <SectionHead
+            index="01"
+            eyebrow="Galeri"
+            titleId="gallery-title"
+            title={
+              <>
+                Lihat <em>lebih dekat.</em>
+              </>
+            }
+            description="Objek tiga dimensi ini bisa diputar. Di sebelahnya ada potongan aset asli dari aplikasi dan riset yang kubuat: tangkapan layar, foto lapangan, sampai ilustrasi."
+          />
+          <ProjectGallery />
+        </div>
+      </section>
+
+      <section
         id="tentang"
         className="pro-section pro-about"
         aria-labelledby="about-title"
       >
         <div className="shell">
           <SectionHead
-            index="01"
+            index="02"
             eyebrow="Tentang"
+            titleId="about-title"
             title={
               <>
                 Halo, aku <em>Kafa.</em>
@@ -333,7 +358,7 @@ export default function HomePage() {
         <div className="shell">
           <header className="pro-head" data-reveal>
             <p className="eyebrow">
-              <span className="pro-index">02</span>
+              <span className="pro-index">03</span>
               Pengalaman
             </p>
             <h2 className="pro-title" id="experience-title" data-split>
@@ -390,7 +415,7 @@ export default function HomePage() {
         <div className="shell">
           <header className="pro-head" data-reveal>
             <p className="eyebrow">
-              <span className="pro-index">03</span>
+              <span className="pro-index">04</span>
               Arsip
             </p>
             <h2 className="pro-title" id="archive-title" data-split>
@@ -446,7 +471,7 @@ export default function HomePage() {
           <div className="contact-inner pro-contact-inner">
             <div className="contact-main" data-reveal>
               <p className="eyebrow">
-                <span className="pro-index">04</span>
+                <span className="pro-index">05</span>
                 Kontak
               </p>
               <h2 className="contact-title" id="contact-title" data-split>

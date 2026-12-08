@@ -4,10 +4,11 @@ import { useEffect } from "react";
 
 const SECTIONS = [
   { id: "bukti", index: "00", label: "Bukti" },
-  { id: "tentang", index: "01", label: "Tentang" },
-  { id: "pengalaman", index: "02", label: "Pengalaman" },
-  { id: "arsip", index: "03", label: "Arsip" },
-  { id: "kontak", index: "04", label: "Kontak" },
+  { id: "galeri", index: "01", label: "Galeri" },
+  { id: "tentang", index: "02", label: "Tentang" },
+  { id: "pengalaman", index: "03", label: "Pengalaman" },
+  { id: "arsip", index: "04", label: "Arsip" },
+  { id: "kontak", index: "05", label: "Kontak" },
 ];
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));

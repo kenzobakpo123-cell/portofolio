@@ -7,6 +7,7 @@ import { site } from "@/lib/site";
 
 const nav = [
   { href: "/#bukti", label: "Bukti" },
+  { href: "/#galeri", label: "Galeri" },
   { href: "/#tentang", label: "Tentang" },
   { href: "/#pengalaman", label: "Pengalaman" },
   { href: "/#arsip", label: "Arsip" },
