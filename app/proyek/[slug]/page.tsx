@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
-import { isVector, mediaForSlug, projectCovers } from "@/lib/media";
+import { isVector, liveShots, mediaForSlug, projectCovers } from "@/lib/media";
 import { getProject, lensLabels, projects, type LensKey } from "@/lib/projects";
 import { site } from "@/lib/site";
 
@@ -23,6 +23,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!project) return { title: "Proyek tidak ditemukan" };
 
   const cover = projectCovers[project.slug];
+  const ogImage = (cover && !isVector(cover) ? cover : liveShots[project.slug]) ?? "/opengraph-image";
 
   return {
     title: project.name,
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: `${project.name} — ${site.handle}`,
       description: project.tagline,
       url: `${site.url}/proyek/${project.slug}`,
-      images: cover && !isVector(cover) ? [{ url: cover, alt: `Aset visual ${project.name}` }] : undefined,
+      images: [{ url: ogImage, alt: `Aset visual ${project.name}` }],
     },
   };
 }
