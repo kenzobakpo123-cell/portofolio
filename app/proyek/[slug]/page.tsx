@@ -22,6 +22,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const project = getProject(slug);
   if (!project) return { title: "Proyek tidak ditemukan" };
 
+  const cover = projectCovers[project.slug];
+
   return {
     title: project.name,
     description: project.tagline,
@@ -30,6 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: `${project.name} — ${site.handle}`,
       description: project.tagline,
       url: `${site.url}/proyek/${project.slug}`,
+      images: cover && !isVector(cover) ? [{ url: cover, alt: `Aset visual ${project.name}` }] : undefined,
     },
   };
 }
@@ -45,8 +48,25 @@ export default async function ProjectPage({ params }: PageProps) {
   const cover = projectCovers[project.slug];
   const gallery = mediaForSlug(project.slug);
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.name,
+    description: project.tagline,
+    url: `${site.url}/proyek/${project.slug}`,
+    codeRepository: project.repo,
+    author: { "@type": "Person", name: site.name, url: site.url },
+    applicationCategory: project.category,
+    programmingLanguage: project.stack,
+    ...(project.live ? { sameAs: [project.live] } : {}),
+  };
+
   return (
     <article className="case-page" style={{ "--accent": project.accent } as CSSProperties}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="shell">
         <Link className="back-link" href="/#arsip">
           ← Kembali ke arsip
@@ -69,6 +89,26 @@ export default async function ProjectPage({ params }: PageProps) {
                 Lihat kode ↗
               </a>
             </div>
+
+            <p className="case-hero-result">
+              <span aria-hidden="true">✓</span>
+              {project.result[0]}
+            </p>
+
+            <dl className="case-facts">
+              <div>
+                <dt>Status</dt>
+                <dd>{project.live ? "Live" : "Repo"}</dd>
+              </div>
+              <div>
+                <dt>Peran</dt>
+                <dd>{project.role}</dd>
+              </div>
+              <div>
+                <dt>Diperbarui</dt>
+                <dd>{project.updated}</dd>
+              </div>
+            </dl>
           </div>
 
           <div className="case-hero-visual">
@@ -85,6 +125,7 @@ export default async function ProjectPage({ params }: PageProps) {
             ) : (
               <span aria-hidden="true">{project.monogram}</span>
             )}
+            <div className="case-hero-badge">{project.live ? "Live" : "Repo"}</div>
           </div>
         </header>
 

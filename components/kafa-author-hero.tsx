@@ -1,6 +1,7 @@
 import Elias from "@/components/ui/elias-author-hero";
 import type { EliasProps } from "@/components/ui/elias-author-hero";
 import { profilePhoto, profileSpotlight } from "@/lib/media";
+import { certifications, internships } from "@/lib/profile";
 import { featuredProjects } from "@/lib/projects";
 import { site } from "@/lib/site";
 
@@ -66,6 +67,15 @@ const props: EliasProps = {
     description:
       `Kafa dari ${site.location.split(",")[0]}. Cari kerja web development atau IT support. Empat aplikasi di sini bisa langsung dicoba.`,
   },
+  introActions: [
+    { label: "Lihat proyek", href: "#bukti", solid: true },
+    { label: "Lihat CV", href: "/cv" },
+  ],
+  introStats: [
+    { value: String(featuredProjects.length), label: "aplikasi live" },
+    { value: String(certifications.length), label: "sertifikat" },
+    { value: String(internships.length), label: "magang" },
+  ],
   portrait: {
     src: profilePhoto,
     spotlightSrc: profileSpotlight,

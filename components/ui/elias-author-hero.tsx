@@ -133,6 +133,10 @@ export interface EliasProps {
   name?: { first: string; last: string }
   /** Roles, the hand-broken headline lines and the description under them. Default: empty */
   intro?: { roles: string[]; headline: string[]; description: string }
+  /** Primary calls to action under the intro copy. Default: none */
+  introActions?: Array<{ label: string; href: string; solid?: boolean }>
+  /** A short proof row under the intro copy, e.g. live apps, certificates. Default: none */
+  introStats?: Array<{ value: string; label: string }>
   /** The cut-out portrait (transparent, cropped at the waist); omit to render without one */
   portrait?: { src: string; spotlightSrc?: string; alt: string; width: number; height: number }
   /** Books shown one at a time in the book card; omit to hide the card. Default: none */
@@ -194,6 +198,8 @@ interface EliasContextValue {
   NAV_STATUS: { label: string; detail: string }
   NAME: { first: string; last: string }
   INTRO: { roles: string[]; headline: string[]; description: string }
+  INTRO_ACTIONS: Array<{ label: string; href: string; solid?: boolean }>
+  INTRO_STATS: Array<{ value: string; label: string }>
   IMAGES: { portrait: { src: string; spotlightSrc?: string; alt: string; width: number; height: number } | undefined }
   BOOKS: EliasBook[]
   BOOK_CARD: { href: string; open: string; close: string; folio: string }
@@ -981,7 +987,7 @@ const WRITTEN = {
 
 const AuthorIntro = () => {
   // Hooks
-  const { INTRO, MOTION } = useElias()
+  const { INTRO, INTRO_ACTIONS, INTRO_STATS, MOTION } = useElias()
   const reduceMotion = useReduce()
   const started = useIntroStarted()
 
@@ -1038,6 +1044,40 @@ const AuthorIntro = () => {
       >
         {INTRO.description}
       </m.p>
+
+      {INTRO_ACTIONS.length > 0 && (
+        <m.div
+          className='ea-intro-actions'
+          initial={{ opacity: 0, transform: 'translateY(10px)' }}
+          animate={started ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
+          transition={reveal(reduceMotion, start + 0.68, 0.9)}
+        >
+          {INTRO_ACTIONS.map((action) => (
+            <InkButton
+              key={action.label}
+              label={action.label}
+              href={action.href}
+              className={action.solid ? 'ea-intro-action-solid' : undefined}
+            />
+          ))}
+        </m.div>
+      )}
+
+      {INTRO_STATS.length > 0 && (
+        <m.ul
+          className='ea-intro-stats'
+          initial={{ opacity: 0, transform: 'translateY(8px)' }}
+          animate={started ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
+          transition={reveal(reduceMotion, start + 0.8, 0.9)}
+        >
+          {INTRO_STATS.map((stat) => (
+            <li key={stat.label}>
+              <strong>{stat.value}</strong>{" "}
+              <span>{stat.label}</span>
+            </li>
+          ))}
+        </m.ul>
+      )}
     </div>
   )
 }
@@ -2466,6 +2506,74 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   line-height: 1.55;
 }
 
+.ea-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ea-intro-actions .ea-cta {
+  --ea-cta-mark: 28px;
+  gap: 10px;
+  height: 38px;
+  padding-inline: 14px 4px;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+}
+
+.ea-intro-action-solid {
+  border-color: var(--color-ea-ink);
+  background: var(--color-ea-ink);
+  color: var(--color-ea-page);
+}
+
+.ea-intro-action-solid::before {
+  background: var(--color-ea-accent);
+}
+
+@media (hover: hover) {
+  .ea-intro-action-solid:not(:disabled):hover {
+    border-color: var(--color-ea-accent);
+    color: var(--color-ea-ink);
+  }
+}
+
+.ea-intro-action-solid:focus-visible {
+  border-color: var(--color-ea-accent);
+  color: var(--color-ea-ink);
+}
+
+.ea-intro-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ea-intro-stats li {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.ea-intro-stats strong {
+  color: var(--color-ea-ink);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ea-intro-stats span {
+  color: var(--color-ea-muted);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .ea-book {
   grid-area: book;
 }
@@ -3627,6 +3735,8 @@ const Elias = ({
   navStatus = { label: '', detail: '' },
   name = { first: '', last: '' },
   intro = { roles: [], headline: [], description: '' },
+  introActions = [],
+  introStats = [],
   portrait,
   books = [],
   bookCard = { href: '#', open: 'Open', close: 'Close and show the next book', folio: '1' },
@@ -3644,6 +3754,8 @@ const Elias = ({
     NAV_STATUS: navStatus,
     NAME: name,
     INTRO: intro,
+    INTRO_ACTIONS: introActions,
+    INTRO_STATS: introStats,
     IMAGES: { portrait },
     BOOKS: books,
     BOOK_CARD: bookCard,

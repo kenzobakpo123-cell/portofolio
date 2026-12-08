@@ -13,6 +13,23 @@ import { site } from "@/lib/site";
 
 const technologies = Array.from(new Set(featuredProjects.flatMap((project) => project.stack))).slice(0, 10);
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.role,
+  url: site.url,
+  email: site.email,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Semarang",
+    addressRegion: "Jawa Tengah",
+    addressCountry: "ID",
+  },
+  sameAs: [site.github, site.linkedin, site.instagram],
+  knowsAbout: technologies,
+};
+
 // Warm accents keep the live-app cards in the same family as the hero and the sections.
 const appAccents = ["#ff9f80", "#d9a441", "#caba50", "#e3c98a"];
 
@@ -107,6 +124,10 @@ function LiveAppCard({ project, index }: { project: Project; index: number }) {
 export default function HomePage() {
   return (
     <div className="pro-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+      />
       <PageMotion />
 
       <div id="beranda" className="pro-hero-wrap">
