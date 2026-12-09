@@ -2508,8 +2508,10 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 .ea-intro-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
+  width: max-content;
+  max-width: none;
   margin-top: 12px;
 }
 
@@ -2546,8 +2548,10 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 .ea-intro-stats {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px 12px;
+  width: max-content;
+  max-width: none;
   margin: 10px 0 0;
   padding: 0;
   list-style: none;
@@ -2944,8 +2948,9 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     --ea-head: calc(55 * var(--ea-u));
     --ea-portrait-max: max(738 * var(--ea-u), 640px);
 
-    /* The portrait keeps its place against MONROE (which is set from the right edge), never nearer than 221px */
-    --ea-portrait-left: max(100cqw - 1070 * var(--ea-u), 221px);
+    /* The portrait keeps its place against MONROE (which is set from the right edge), never nearer than 258px
+       so the intro's CTA row and proof stats never sit on top of the figure */
+    --ea-portrait-left: max(calc(100cqw - 1020 * var(--ea-u)), 258px);
     --ea-top: max(10 * var(--ea-u) + var(--ea-slack) * 0.15, 100cqh - var(--ea-portrait-max) - var(--ea-head));
     --ea-portrait-h: min(100cqh - var(--ea-top) - var(--ea-head), var(--ea-portrait-max));
     /* "Muhammad" is the long line, so its size follows the container instead of running past the right edge */
@@ -3199,7 +3204,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     z-index: 3;
     top: calc(var(--ea-last-top) + 44 * var(--ea-u));
     left: 0;
-    width: calc(250 * var(--ea-u));
+    width: max(calc(250 * var(--ea-u)), 250px);
   }
 
   /* Spacing grows down the stack: label to heading, then heading to rule and rule to description */
@@ -3222,7 +3227,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   }
 
   .ea-intro-description {
-    max-width: calc(240 * var(--ea-u));
+    max-width: max(calc(240 * var(--ea-u)), 232px);
     font-size: max(14px, 15.5 * var(--ea-u));
     line-height: 1.6;
     text-wrap: pretty;
